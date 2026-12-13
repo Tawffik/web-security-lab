@@ -1,7 +1,9 @@
-# Security Lab — one app, nine features, two builds each
+# Security Lab — one app, thirteen features, two builds each
 
 This is the app the series builds. It is a small shop called NileShop, and it
-grows one feature per episode. Every feature ships **twice**: a **vulnerable**
+grows one feature per episode. A second, deliberately vulnerable app
+(`target/`, TicketBox) stands in for "an application that is not his" for the
+transfer episode. Every feature ships **twice**: a **vulnerable**
 build and a **fixed** build. You pick which one answers, so an episode can run
 the attack and then the fix against the same code, on the same data, one after
 the other.
@@ -84,26 +86,28 @@ To start over with a clean database: `npm run reset`.
 npm test
 ```
 
-That starts its own server on port 3100 with a throwaway database, then runs
-every control and every attack against both builds and prints a PASS/FAIL line
-for each. On a clean checkout it prints `59/59 passed`. If a line fails, the
+That starts its own server on port 3100 with a throwaway database, starts the
+target app on 4100, then runs every control and every attack against both builds
+and prints a PASS/FAIL line for each. On a clean checkout it prints
+`87/87 passed`. If a line fails, the
 build is broken; the test names the feature and the expectation.
 
-There is also a shell version for the first two features, written as the
-commands you would type on camera:
+There are also shell versions, written as the commands you would type on camera:
 
 ```bash
-bash scripts/proof-s1-s2.sh
+bash scripts/proof-s1-s2.sh     # stations 1 and 2
+bash scripts/proof-s10-s13.sh   # stations 10 to 13, plus the target app
 ```
 
-Its output is saved in `proofs/s1-s2-proof.txt`, and `PROOF.md` explains what
-each line proves.
+Their output is saved in `proofs/`, and `PROOF.md` explains what each line
+proves.
 
 ---
 
-## 4. The nine features
+## 4. The features
 
-The order is the order the series adds them. Each one is a file in
+The order is the order the series adds them. Stations 1 to 9 are the original
+nine; 10 to 13 are the later classes the plan's mapping puts after them. Each one is a file in
 `src/features/`, and each one carries its vulnerable and fixed branch next to
 each other, with a comment naming the missing check.
 
@@ -118,9 +122,23 @@ each other, with a comment naming the missing check.
 | s7 | API and database | SQL injection, SSRF to an internal service, path traversal | [tasks/s7.md](tasks/s7.md) |
 | s8 | Client-side security | Stored XSS, prototype pollution | [tasks/s8.md](tasks/s8.md) |
 | s9 | Hunting workflow | What recon finds: robots.txt, a backup, a version header | [tasks/s9.md](tasks/s9.md) |
+| s10 | File upload | Filename traversal, and an uploaded .html served as a page | [tasks/s10.md](tasks/s10.md) |
+| s11 | WebSocket | No Origin check on the handshake, no owner on the channel | [tasks/s11.md](tasks/s11.md) |
+| s12 | GraphQL | Any object by id, and the client picks the fields (password_hash) | [tasks/s12.md](tasks/s12.md) |
+| s13 | JWT | `alg: none`, a missing signature accepted, exp never read | [tasks/s13.md](tasks/s13.md) |
 
 Each task file is the viewer's copy of the exercise: what to break, the control
 that must pass first, the proof pair, and the fix.
+
+### The third-party target
+
+`npm run target` starts **TicketBox** on <http://127.0.0.1:4000>: a small
+support-ticket app with three of the same classes in a different shape. It is
+original code written for this lab, it is deliberately vulnerable, it binds to
+`127.0.0.1` only, and it is not a copy of or a client for any real product or
+host. The exercise is in [tasks/transfer.md](tasks/transfer.md); the fixes are in
+that task sheet as diffs, not in the target's source, because the point is to
+hunt an app that is not yours.
 
 ---
 
@@ -134,11 +152,15 @@ src/lab.js             which build answers: vuln or fixed, per feature.
 src/db.js              the schema and the seed, as plain SQL.
 src/util.js            hashing, cookies, HTML escaping, body reading.
 src/http.js            response helpers and the one page layout.
-src/features/s1..s9.js one feature per file, both builds in it.
+src/features/s1..s13.js one feature per file, both builds in it.
+target/server.js       TicketBox, the deliberately vulnerable third-party app.
+                       A separate program: it does not import from src/.
 public/app.js          the client-side JavaScript (station 2 reads this file).
 tasks/                 one exercise per feature.
-test/run-tests.js      every proof pair, automated.
-scripts/               the shell proof for s1 and s2.
+test/run-tests.js      the proof pairs for stations 1 to 9, automated.
+test/checks-extra.js   stations 10 to 13 and the target app.
+test/ws-client.js      a WebSocket client, hand-rolled, for station 11.
+scripts/               the shell proofs (s1-s2, s10-s13).
 ```
 
 Three rules hold everywhere:
@@ -155,22 +177,26 @@ Three rules hold everywhere:
 
 ## 6. What is built and what is not
 
-Built and running: all nine features, each with a vulnerable and a fixed build,
-the lab panel, the fake inbox, the seed, and the automated proof pairs
-(`npm test` → 59/59).
+Built and running: thirteen features, each with a vulnerable and a fixed build,
+the lab panel, the fake inbox, the seed, the third-party target, and the
+automated proof pairs (`npm test` → 87/87).
 
 Not built yet, and named here so it is not mistaken for done:
 
-- **No file upload.** Station 7's episode mentions one; the app has the download
-  side (path traversal) and not the upload side.
-- **No WebSocket, no GraphQL, no JWT.** They belong to stations 3, 4 and 7 in
-  the plan's mapping but this build does not carry them; the sessions are plain
-  cookies and the tokens are plain random codes.
-- **No real mail, no real OAuth, no external anything.** By design.
-- **No persistence of sessions across restarts.** Restarting the server logs
-  everyone out; that is deliberate, so the state stays visible.
-- **One process, one port.** Nothing here is a production server and none of it
-  should be exposed beyond localhost.
+- **No CSRF lab, no OAuth lab, no rate limiting, no CSP/security headers lab.**
+  CSRF is named in the plan's mapping under station 8; the app has no
+  cross-site form flow of its own, and a SameSite cookie makes the demo flat.
+- **No deserialization, SSTI, request smuggling, cache deception, NoSQL, command
+  injection, XXE.** They are in the plan's class list but not in this build. The
+  shapes are close to s7 and s10; each would be a new station file.
+- **No MCP or LLM surface.** Episode 10 in the plan covers it; this lab stops at
+  the web.
+- **No real mail, no real OAuth, no external anything.** By design: nothing
+  leaves the machine.
+- **Sessions live in memory.** Restarting logs everyone out, deliberately, so the
+  state stays visible.
+- **One process per app.** The lab and the target are separate programs on
+  separate ports, and neither is a production server.
 
 ---
 
@@ -185,3 +211,7 @@ Not built yet, and named here so it is not mistaken for done:
   <http://localhost:3000/lab/outbox>, and use the newest one.
 - The lab panel will not change a build — check you did not start with
   `npm run vuln` or `npm run fixed`; those set `LAB_MODE` and override the panel.
+- The WebSocket demo does nothing — the `Origin` check in the fixed build only
+  accepts `localhost` and `127.0.0.1` on the port the server was started with.
+- Uploads land in `data/<run>/uploads`. `npm run reset` clears them with the
+  rest of the data.
