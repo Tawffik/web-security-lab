@@ -17,6 +17,26 @@ that is not his" for the transfer episode.
 Nothing here talks to the internet. No accounts, no keys, no analytics, no
 telemetry. It runs on your machine and stores its data in a file next to it.
 
+### One patch on top of the recorded build
+
+The episodes show a build chip reading `bd155a05`. This repository is that build
+plus one safety patch, and nothing else in code: `server.js` binds `127.0.0.1`
+unless you ask it not to. The recorded build called `server.listen(PORT)` with no
+host, which puts a deliberately vulnerable app on every interface of whatever
+machine runs it.
+
+```diff
+ const PORT = Number(process.env.PORT || 3000);
++const HOST = process.env.LAB_HOST || '127.0.0.1';
+-server.listen(PORT, () => {
++server.listen(PORT, HOST, () => {
+```
+
+That is the whole difference. To listen on every interface on purpose,
+`LAB_HOST=0.0.0.0 npm start`, on a machine you control and nowhere else.
+Everything else here is the recorded build; the documentation has moved on since
+it was frozen, and the next freeze picks the documentation up.
+
 ---
 
 ## 1. Run it
@@ -37,8 +57,9 @@ npm start
 Open <http://localhost:3000>. That is the whole setup: no `npm install`, no
 build step, no database server, no Docker.
 
-`npm start` listens on every interface, so on a shared network anyone on it can
-reach the lab. Run it on a machine you control.
+`npm start` binds `127.0.0.1`, so the lab is reachable from this machine and not
+from the network. The one patch on top of the recorded build is what makes that
+the default; see above.
 
 The first time it runs it creates `data/default/lab.sqlite` and fills it with
 the seed: two tenants, two users, two orders.

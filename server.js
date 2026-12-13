@@ -17,6 +17,7 @@ const { send, json, text, html, redirect, page } = require('./src/http');
 const mitigations = require('./src/mitigations');
 
 const PORT = Number(process.env.PORT || 3000);
+const HOST = process.env.LAB_HOST || '127.0.0.1';
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data', 'default');
 const PUBLIC_DIR = path.join(__dirname, 'public');
 
@@ -259,7 +260,7 @@ server.on('upgrade', (req, socket, head) => {
   handleUpgrade(req, socket, head, { db, lab, sessions });
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, HOST, () => {
   console.log(`Security lab on http://localhost:${PORT}`);
   console.log(`  data: ${DATA_DIR}`);
   console.log(`  LAB_MODE: ${lab.forced || '(not set — the /lab panel decides)'}`);
