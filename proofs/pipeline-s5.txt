@@ -47,8 +47,8 @@ mitigations.json is empty at the start: []
 ── 4. PATCH ──────────────────────────────────────────────────────────────
    before.js        in the code   after.js         in the code
 
-   --- /downloads/security-lab/patches/s5/before.js	2026-12-13 03:17:11.001346579 +0200
-   +++ /downloads/security-lab/patches/s5/after.js	2026-12-13 03:17:11.001370819 +0200
+   --- patches/s5/before.js	2026-12-13 03:17:11.001346579 +0200
+   +++ patches/s5/after.js	2026-12-13 03:17:11.001370819 +0200
    @@ -1,2 +1,5 @@
    -    // VULNERABLE: id only. Any logged-in user can name any order.
    -    return db.prepare('SELECT * FROM orders WHERE id = ?').get(id);

@@ -50,8 +50,8 @@ mitigations.json is empty at the start: []
    before-serve.js  in the code   after-serve.js   in the code
    before.js        in the code   after.js         in the code
 
-   --- /downloads/security-lab/patches/s10/before-serve.js	2026-12-13 03:18:20.649967980 +0200
-   +++ /downloads/security-lab/patches/s10/after-serve.js	2026-12-13 03:18:20.649991841 +0200
+   --- patches/s10/before-serve.js	2026-12-13 03:18:20.649967980 +0200
+   +++ patches/s10/after-serve.js	2026-12-13 03:18:20.649991841 +0200
    @@ -1,3 +1,7 @@
    -    // VULNERABLE: the type the uploader claimed, served inline.
    -    const type = claimedTypes.get(name) || 'application/octet-stream';
@@ -63,8 +63,8 @@ mitigations.json is empty at the start: []
    +        'Content-Disposition': `attachment; filename="${path.basename(name)}"`,
    +        'X-Content-Type-Options': 'nosniff'
    +      });
-   --- /downloads/security-lab/patches/s10/before.js	2026-12-13 03:17:11.001437425 +0200
-   +++ /downloads/security-lab/patches/s10/after.js	2026-12-13 03:18:36.938863007 +0200
+   --- patches/s10/before.js	2026-12-13 03:17:11.001437425 +0200
+   +++ patches/s10/after.js	2026-12-13 03:18:36.938863007 +0200
    @@ -1,6 +1,14 @@
    -    // VULNERABLE: the client's name, joined to the folder, with the client's
    -    // type remembered so the download can echo it back.
