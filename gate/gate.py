@@ -23,6 +23,7 @@ import functools
 import hashlib
 import json
 import os
+import re
 import sys
 import tempfile
 import time
@@ -60,6 +61,7 @@ class Options:
     hold_change: float = probe.HOLD_CHANGE_PCT
     frames: str | None = None
     workdir: str | None = None
+    beatspec: str | None = None
     instrument: str | None = None
     takes: str | None = None
     record: str | None = None
@@ -94,7 +96,17 @@ def frames_meta(path: str | None) -> dict | None:
 
 # The instrument names itself. A metric is comparable only to a metric from the same
 # instrument version, and an instrument that cannot name its version cannot be cited.
-GATE_VERSION = "live-gate/1.2.0"
+GATE_VERSION = "live-gate/1.2.2"
+
+# The build places every narration line at beat boundary + LEAD, and the standard says a
+# timeline row's start is the moment its narration begins: section 7's table gives the
+# 0.20 s lead and 0.30 s tail as "what the single-WAV beats already carry, so the two
+# clocks begin and end the same way". The lead is therefore inside the beat, and the
+# gate's sync reference is the declared start. This constant is NOT added to a line's
+# start. What the gate does with it is check the build's own constant against it, so a
+# build whose lead drifts from the standard is named here rather than arriving as a
+# 200 ms sync defect on every beat of every episode.
+LEAD_DOCUMENTED = 0.20
 
 # The classifier's seventeen thresholds have no calibration record: each one is a
 # number carried from the first version, measured on the frames in tests/real/ and
@@ -447,9 +459,21 @@ def run_episode(name: str, episode: str, timeline_path: str | None,
             f"the verdict turns on {live.ambiguous_seconds:.1f} s of ambiguous picture: "
             f"{live.live_pct:.1f}% if none of it is live, {hi_pct:.1f}% if all of it is, "
             f"against a {opts.min_live:.0f}% floor. This is not a verdict.", ""))
+    # A verdict has to say which of its two rules decided it. The ratio and the blank-frame
+    # rule share this check, so at 47.4% against a 45% floor with five blank frames the line
+    # read "47.4% live ... 5.5 s empty" and a reader could only guess that the ratio had passed
+    # and the blanks had failed it. Name the component that failed, in the verdict itself.
+    # Only the ambiguous case gets a prefix: when the ratio itself decides the verdict the
+    # original line already says so, and prefixing it breaks every reader of that line.
+    ratio_ok = live.live_pct >= opts.min_live
+    live_head = ""
+    if ratio_ok and live.empties:
+        live_head = (f"empty {live.empty_seconds:.1f} s in {len(live.empties)} frame(s): the ratio "
+                     f"passes at {live.live_pct:.1f}% against the {opts.min_live:.0f}% floor, and the "
+                     f"blank frames fail it on their own rule; ")
     res["checks"]["live"] = _check(
-        "live", live.live_pct >= opts.min_live and not live.empties, fails, metrics,
-        f"{live.live_pct:.1f}% live, {live.content_pct:.1f}% content "
+        "live", ratio_ok and not live.empties, fails, metrics,
+        f"{live_head}{live.live_pct:.1f}% live, {live.content_pct:.1f}% content "
         f"({live.live_seconds:.1f} s live, "
         f"{live.card_seconds:.1f} s card, {live.empty_seconds:.1f} s empty, "
         f"{live.ambiguous_seconds:.1f} s ambiguous; "
@@ -632,6 +656,42 @@ def probe_live_evidence(live: probe.LiveReport) -> str:
     return report_mod.span_list(live.spans)
 
 
+def _resolve_lead(opts: Options):
+    """The build's lead, checked against the standard's, and where the answer came from.
+
+    Returns (lead, note, failure). The lead is never added to a line's start: the
+    reference is the timeline's declared onset, which is what the standard defines a row
+    to be. Reading the build's constant and refusing a mismatch is what keeps a drifting
+    build visible; moving the reference onto the build would hide exactly the defect the
+    sync check exists to report.
+    """
+    if not opts.beatspec:
+        return LEAD_DOCUMENTED, (f"lead guard not run: no --beatspec given, so the "
+                                 f"standard's {LEAD_DOCUMENTED:.3f} s lead was not checked "
+                                 f"against the build"), None
+    try:
+        with open(opts.beatspec, encoding="utf-8") as f:
+            src = f.read()
+    except OSError as exc:
+        return LEAD_DOCUMENTED, "", checks.Failure("sync", None,
+            f"the build's lead could not be read from {opts.beatspec} ({exc}), so the "
+            f"standard's {LEAD_DOCUMENTED:.3f} s lead is unverified", "")
+    m = re.search(r"const\s+LEAD\s*=\s*([0-9.]+)", src)
+    if not m:
+        return LEAD_DOCUMENTED, "", checks.Failure("sync", None,
+            f"{opts.beatspec} has no LEAD constant, so the standard's "
+            f"{LEAD_DOCUMENTED:.3f} s lead is unverified", "")
+    lead = float(m.group(1))
+    if abs(lead - LEAD_DOCUMENTED) > 1e-9:
+        return LEAD_DOCUMENTED, "", checks.Failure("sync", None,
+            f"the build's lead is {lead:.3f} s and the standard's is "
+            f"{LEAD_DOCUMENTED:.3f} s: the build is placing narration off the declared "
+            f"start, so a sync measured against that start would report the lead as a "
+            f"defect on every beat", "")
+    return lead, (f"lead {lead:.3f} s read from {os.path.basename(opts.beatspec)} and "
+                  f"matches the standard"), None
+
+
 def _sync_check(episode: str, timeline, narration, workdir: str, opts: Options) -> dict:
     join_notes: list[str] = []
     lines = sync.load_lines(timeline, narration, join_notes)
@@ -640,6 +700,11 @@ def _sync_check(episode: str, timeline, narration, workdir: str, opts: Options) 
     fails = [checks.Failure("sync", None,
                             f"narration line {l.id} has no row in the timeline, so it was never scheduled",
                             "") for l in missing]
+    lead, lead_note, lead_fail = _resolve_lead(opts)
+    if lead_fail is not None:
+        fails.append(lead_fail)
+    if lead_note:
+        join_notes.append(lead_note)
     if not lines:
         return _check("sync", False, fails + [checks.Failure("sync", None,
                       "no narration lines could be joined to the timeline", "")],
@@ -654,7 +719,7 @@ def _sync_check(episode: str, timeline, narration, workdir: str, opts: Options) 
                       {}, "audio could not be read")
     try:
         if opts.transcriber.startswith("mock:"):
-            words = sync.load_mock_words(opts.transcriber.split(":", 1)[1])
+            words = sync.load_mock_transcript(opts.transcriber.split(":", 1)[1])
         else:
             words = sync.transcribe(wav, model_size=opts.whisper_model,
                                     language=opts.language)
@@ -688,10 +753,17 @@ def _sync_check(episode: str, timeline, narration, workdir: str, opts: Options) 
                     "tolerance on: " + ", ".join(dis)) if dis else ""
     else:
         summary = "onset per beat: n/a"
+    summary += "; " + ("lead guard: not run (no --beatspec given)" if not opts.beatspec
+                       else (f"lead guard: {lead_note}" if lead_fail is None
+                             else "lead guard FAILED, see the failure above"))
     metrics = rep.as_dict()
     metrics["checkpoints_text"] = summary
     metrics["join_notes"] = join_notes
-    out = _check("sync", len(rep.failures) == 0 and not missing, fails, metrics, summary)
+    # `fails` carries the lead guard as well as the unjoined lines, so it is part of the
+    # verdict: a guard failure that is listed but does not fail the check is a verdict
+    # reported instead of a cause.
+    out = _check("sync", len(rep.failures) == 0 and not missing and not fails,
+                 fails, metrics, summary)
     out["notes"] = join_notes
     return out
 
@@ -822,6 +894,10 @@ def main(argv=None) -> int:
     ap.add_argument("--min-coverage", type=float, default=0.75)
     ap.add_argument("--transcriber", default="whisper",
                     help="whisper, or mock:/path/words.json for tests")
+    ap.add_argument("--beatspec", default=None,
+                    help="path to beatspec.mjs: the gate reads the build's LEAD and fails "
+                         "sync if it differs from the standard's 0.20 s. The lead is not "
+                         "added to the sync reference, which is the timeline's declared start")
     ap.add_argument("--takes", default=None,
                     help="the takes manifest: which take of each line the "
                          "assembly consumed, and which takes supersede which")
@@ -845,6 +921,7 @@ def main(argv=None) -> int:
                    frame_width=args.frame_width, content_margin=args.content_margin,
                    whisper_model=args.whisper_model, language=args.language or None,
                    tessdata=args.tessdata, transcriber=args.transcriber,
+                   beatspec=args.beatspec,
                    min_match=args.min_match, min_coverage=args.min_coverage,
                    frames=args.frames, workdir=args.workdir, keep_frames=args.keep_frames,
                    instrument=args.instrument,
