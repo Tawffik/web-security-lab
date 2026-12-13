@@ -59,16 +59,55 @@ def check_duration(file_seconds: float, planned_seconds: float, tol: float = 0.0
                           "diff_seconds": round(diff, 3), "tolerance": tol}
 
 
-def derived_total(timeline) -> float:
+ROW_SUM_TOL = 0.01  # three decimals per row, thirteen rows: the rounding is this size
+
+
+def row_lengths(timeline) -> tuple[list[float], list[float]]:
+    """Each row's start and its own length, from whichever fields the assembler wrote."""
     import sync as sync_mod
 
     entries, _shape = sync_mod.timeline_entries(timeline)
-    end = 0.0
+    starts, lengths = [], []
     for i, e in enumerate(entries):
         nxt = entries[i + 1].get("start") if i + 1 < len(entries) else None
-        _start, e_end = sync_mod.entry_times(e, nxt)
-        end = max(end, e_end)
-    return end
+        start, end = sync_mod.entry_times(e, nxt)
+        starts.append(start)
+        lengths.append(max(0.0, end - start))
+    return starts, lengths
+
+
+def plan_length(timeline) -> tuple[float, str]:
+    """The plan's length, and which quantity it came from.
+
+    A row's `start` is the moment its narration begins and the build opens with a lead
+    before the first row (0.20 s in the series). So the last row's start + length is the
+    file's length *plus that lead*: on ep1 that read 297.002 s against a 296.799 s file, a
+    203 ms failure on a cut 9 ms from its plan. The rows' own lengths sum to the file.
+
+    The sum is used only when the rows cover the plan - they tile without a gap and their
+    span accounts for the declared total, with or without the lead. A timeline that
+    declares a total and carries rows for part of the episode is not described by its
+    rows, and there the declared total stands and the gate says so.
+    """
+    starts, lengths = row_lengths(timeline)
+    if not starts:
+        return 0.0, "no rows"
+    total = sum(lengths)
+    declared = timeline.get("total_seconds") if isinstance(timeline, dict) else None
+    if declared is None:
+        return total, "sum of rows (no declared total)"
+    declared = float(declared)
+    tiled = all(abs(starts[i] + lengths[i] - starts[i + 1]) <= 0.002
+                for i in range(len(starts) - 1))
+    if tiled and abs(total - declared) <= ROW_SUM_TOL:
+        return total, "sum of rows (rows are picture starts)"
+    if tiled and abs(starts[0] + total - declared) <= ROW_SUM_TOL:
+        return total, f"sum of rows (rows are onsets, lead {starts[0]:.3f} s)"
+    return declared, "declared total (the rows do not cover the plan)"
+
+
+def derived_total(timeline) -> float:
+    return plan_length(timeline)[0]
 
 
 def check_timeline(file_seconds: float, timeline, tol: float = 0.06,
@@ -82,8 +121,7 @@ def check_timeline(file_seconds: float, timeline, tol: float = 0.06,
     says.
     """
     failures: list[Failure] = []
-    planned = timeline.get("total_seconds") if isinstance(timeline, dict) else None
-    planned = float(planned) if planned is not None else derived_total(timeline)
+    planned, length_from = plan_length(timeline)
     diff = file_seconds - planned
     if abs(diff) > tol:
         failures.append(Failure(
@@ -117,7 +155,7 @@ def check_timeline(file_seconds: float, timeline, tol: float = 0.06,
                 f"total {planned:.3f} s against muxed {float(muxed):.3f} s is {delta:+.3f} s",
                 "within_tolerance recomputed"))
         d = timeline.get("delta_seconds")
-        if d is not None and abs(float(d) - delta) > 0.001:
+        if d is not None and abs(float(d) - delta) > DELTA_RECOMPUTE_EPS:
             failures.append(Failure(
                 "duration", None,
                 f"the timeline says delta_seconds={float(d):+.3f} but total minus muxed is "
@@ -129,6 +167,7 @@ def check_timeline(file_seconds: float, timeline, tol: float = 0.06,
         "planned_seconds": round(planned, 3),
         "diff_seconds": round(diff, 3),
         "tolerance": tol,
+        "plan_length_from": length_from,
         "port": port,
         "muxed_seconds": muxed,
         "within_tolerance_declared": (timeline.get("within_tolerance")
@@ -166,6 +205,19 @@ def find_source_path(text: str, lab_root: str | None) -> str | None:
     return m.group(1).lstrip("./") if m else None
 
 
+
+# ---------------------------------------------------------------- the line-number check's numbers
+DELTA_RECOMPUTE_EPS = 0.001     # the timeline writes three decimals; a declared delta that
+                               # differs by more than this is a different number, not rounding
+GUTTER_MAX_GAP = 5             # a gutter steps by one line; five allows a skipped line in an
+                               # excerpt, while a status-code list steps by hundreds
+SINGLE_GUTTER_MAX_LEFT = 0.40  # no stated reason: a single numbered line must sit left of this
+                               # share of the widest word to count as a gutter
+SAME_CARD_WINDOW = 0.01        # a card frame and the OCR sample of it are the same frame to 2 dp
+NULL_EXEMPT_RATIO = 0.8        # no stated reason: how close a card line must be to a verified row
+LINE_TEXT_MIN_RATIO = 0.85     # no stated reason: how close a card line must be to the file's line
+PREFIX_MIN_CHARS = 12          # a truncated card line is accepted by its opening characters
+
 MAX_LINE_NUMBER = 5000
 # a numbered column over mostly-Arabic rows is a list, not a listing: the lab's
 # source is Latin, so a code listing cannot be Arabic prose
@@ -187,7 +239,7 @@ def _plausible_line_numbers(values: list[int]) -> bool:
         return False
     if not all(b > a for a, b in zip(values, values[1:])):
         return False
-    return all(b - a <= 5 for a, b in zip(values, values[1:]))
+    return all(b - a <= GUTTER_MAX_GAP for a, b in zip(values, values[1:]))
 
 
 def find_gutter(res: OcrResult, allow_single: bool = False) -> list[Word]:
@@ -212,7 +264,7 @@ def find_gutter(res: OcrResult, allow_single: bool = False) -> list[Word]:
     # gutter if the card names its source and the number sits left of the code
     widest = max((w.right for w in res.words), default=1)
     for w in sorted(digits, key=lambda d: d.left):
-        if w.left > 0.40 * widest:
+        if w.left > SINGLE_GUTTER_MAX_LEFT * widest:
             continue
         beside = [o for o in res.words
                   if o is not w and o.left >= w.right - 1
@@ -303,7 +355,8 @@ def read_code_cards(card_frames, ocr_by_path, lab_root: str | None,
     return out
 
 
-def check_line_numbers(cards: list[CodeCard], lab_root: str, min_ratio: float = 0.85) -> tuple[bool, list[Failure], dict]:
+def check_line_numbers(cards: list[CodeCard], lab_root: str,
+                       min_ratio: float = LINE_TEXT_MIN_RATIO) -> tuple[bool, list[Failure], dict]:
     """Compare what each card shows against the lab, and say what was established.
 
     A card that resolved its source and had rows compared line by line has passed
@@ -358,7 +411,8 @@ def check_line_numbers(cards: list[CodeCard], lab_root: str, min_ratio: float = 
                     file_text = file_lines[num - 1]
                     file_n = norm_code(file_text)
                     ratio = difflib.SequenceMatcher(None, card_n, file_n, autojunk=False).ratio()
-                    prefix_ok = len(card_n) >= 12 and file_n.startswith(card_n.rstrip("…"))
+                    prefix_ok = (len(card_n) >= PREFIX_MIN_CHARS
+                                 and file_n.startswith(card_n.rstrip("…")))
                     if ratio >= min_ratio or prefix_ok:
                         card.verified.append(card_text)
                         continue
@@ -461,14 +515,14 @@ def _null_is_verified_code(line: str, sample, cards: list[CodeCard] | None) -> b
     if not cards:
         return False
     for card in cards:
-        if abs(card.t - sample.t) > 0.01 or not card.verified:
+        if abs(card.t - sample.t) > SAME_CARD_WINDOW or not card.verified:
             continue
         line_n = norm_code(line)
         for verified in card.verified:
             v = norm_code(verified)
             if not v:
                 continue
-            if v in line_n or difflib.SequenceMatcher(None, v, line_n, autojunk=False).ratio() >= 0.8:
+            if v in line_n or difflib.SequenceMatcher(None, v, line_n, autojunk=False).ratio() >= NULL_EXEMPT_RATIO:
                 return True
     return False
 

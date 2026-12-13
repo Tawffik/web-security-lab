@@ -9,8 +9,11 @@ CHECK_ORDER = [
     ("sync", "NARRATION SYNC"),
     ("lines", "LINE NUMBERS"),
     ("placeholders", "PLACEHOLDERS"),
-    ("mixed", "MIXED SCRIPT"),
+    ("provenance", "PROVENANCE"),
 ]
+# The mixed-script list is a review, not a check. It was in this order until 13 December,
+# which made a check that always passes part of a pass/fail table. It prints below the
+# block now, under its own heading, where a list that judges nothing belongs.
 
 
 # What each check establishes, and what it does not. A verdict is a promise about
@@ -41,7 +44,7 @@ CLAIMS = {
                   "what it holds is worth holding",
     },
     "sync": {
-        "proves": "each narration line is voiced where the timeline puts it, within 40 ms, "
+        "proves": "each narration line is voiced where the timeline puts it, within 50 ms, "
                   "and that its words are in the transcript",
         "cannot": "whether the script is correct, whether the voice is intelligible, "
                   "or whether the words describe what the screen is doing",
@@ -57,6 +60,13 @@ CLAIMS = {
                   "value appears in the text of any card frame",
         "cannot": "whether a claim on screen matches what the frame shows, whether an "
                   "identifier is real, or whether a number on screen is right",
+    },
+    "provenance": {
+        "proves": "every input the assembly consumed is the winning take of its line, and "
+                  "the record names the command that produced the master",
+        "cannot": "whether the recorded command is the one that ran (only re-running it "
+                  "shows that), whether a re-rendered card frame was superseded (a frame "
+                  "take has no equivalent field), or whether the cut is right",
     },
     "mixed": {
         "proves": "which card lines mix Arabic and Latin, with timestamps, so a human "
@@ -105,13 +115,6 @@ def episode_block(res: dict, max_failures: int = 12, max_review: int = 12) -> st
         extra = len(c.get("failures", [])) - max_failures
         if extra > 0:
             out.append(f"      ... {extra} more failure(s), see the JSON report")
-        if key == "mixed":
-            for r in c.get("review", [])[:max_review]:
-                out.append(f"      {_fmt_at(r['t'])}  {r['shape']:<12} {r['text'][:96]}"
-                           + (f"  (x{r['count']})" if r["count"] > 1 else ""))
-            more = len(c.get("review", [])) - max_review
-            if more > 0:
-                out.append(f"      ... {more} more flagged line(s), see the JSON report")
     verdict = res["verdict"]
     if res.get("skipped_checks"):
         labels = dict(CHECK_ORDER)
@@ -168,3 +171,21 @@ def _v(c: dict) -> str:
     if c["verdict"] == "skipped":
         return "skip"
     return "ok" if c["verdict"] == "pass" else "FAIL"
+
+
+def review_block(res: dict, max_review: int = 12) -> str:
+    """The review list, printed under its own heading.
+
+    It is not a check: it judges nothing and can neither pass nor fail. Printing it here
+    rather than in CHECK_ORDER is the difference between a list for a reader and a green
+    light nobody earned.
+    """
+    c = res["checks"].get("mixed") or {}
+    out = ["  REVIEW        MIXED SCRIPT  " + c.get("summary", "not run")]
+    for r in (c.get("review") or [])[:max_review]:
+        out.append(f"      {_fmt_at(r['t'])}  {r['shape']:<12} {r['text'][:96]}"
+                   + (f"  (x{r['count']})" if r["count"] > 1 else ""))
+    more = len(c.get("review") or []) - max_review
+    if more > 0:
+        out.append(f"      ... {more} more flagged line(s), see the JSON report")
+    return "\n".join(out)

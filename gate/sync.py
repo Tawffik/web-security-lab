@@ -30,6 +30,8 @@ import numpy as np
 PRE_ROLL = 0.10      # s: the onset tolerance, printed with every judgement
 PCM_LEVEL = 0.02     # 2 % of full scale counts as sound
 PCM_RUN = 0.03       # s of continuous sound, so a click is not an onset
+NEAR_BEST_RATIO = 0.95   # a window within five per cent of the top ratio is the same place
+MISMATCH_WINDOW_S = 3.0  # the transcript window printed beside a failure, for judging it
 
 AR_DIACRITICS = re.compile(r"[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]")
 PUNCT = re.compile(r"[^\w\s\u0600-\u06FF]+|[\u060C\u061B\u061F\u066A-\u066D\u06D4]+", re.UNICODE)
@@ -250,7 +252,7 @@ def _match_line(line: Line, words: list[tuple[float, str]], start_from: int,
         # number means the first place in the beat where the line is heard.
         top = max(x[0] for x in scored)
         for ratio, cov, i, j, heard, t in scored:
-            if ratio >= 0.95 * top:
+            if ratio >= NEAR_BEST_RATIO * top:
                 best_ratio, best_cov, best_i, best_end = ratio, cov, i, j
                 best_heard, best_t = heard, t
                 break
@@ -342,7 +344,8 @@ def align(lines: list[Line], segments: list, wav: str | None = None,
         if not matched:
             # The window is printed so a mismatch can be judged instead of argued about:
             # two lines reporting the same "closest words" shows up here at a glance.
-            win = [w for w in words if line.start - 3.0 <= w[0] <= line.start + 3.0]
+            win = [w for w in words
+                   if line.start - MISMATCH_WINDOW_S <= w[0] <= line.start + MISMATCH_WINDOW_S]
             win_txt = " ".join(w for _, w in win)[:200]
             failures.append({
                 "at": round(line.start, 2), "line": line.id,

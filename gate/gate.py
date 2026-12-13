@@ -30,6 +30,7 @@ from dataclasses import dataclass, field
 
 import checks
 import probe
+import provenance
 import report as report_mod
 import sync
 
@@ -39,9 +40,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 @dataclass
 class Options:
     lab: str
-    min_live: float = 45.0
+    min_live: float = 70.0
     duration_tol: float = 0.06
-    offset_tol: float = 0.04
+    offset_tol: float = 0.05
     text_origin_x: float = 171.0
     text_advance: float = 19.88
     frame_width: float = 1920.0
@@ -59,6 +60,8 @@ class Options:
     frames: str | None = None
     workdir: str | None = None
     instrument: str | None = None
+    takes: str | None = None
+    record: str | None = None
     keep_frames: bool = False
 
 
@@ -90,7 +93,23 @@ def frames_meta(path: str | None) -> dict | None:
 
 # The instrument names itself. A metric is comparable only to a metric from the same
 # instrument version, and an instrument that cannot name its version cannot be cited.
-GATE_VERSION = "live-gate/1.1.0"
+GATE_VERSION = "live-gate/1.2.0"
+
+# The classifier's seventeen thresholds have no calibration record: each one is a
+# number carried from the first version, measured on the frames in tests/real/ and
+# never written down with the frame it separates. The gate is on probation against
+# that record until the date below. After it, a LIVE figure whose instrument has no
+# record is a belief, and the check says so in its own output rather than reporting
+# a measurement it cannot support.
+CALIBRATION_DUE = "20 December 2026"
+# 1.2.0: the live floor is the standard's (70 station, 33 hook by override), the sync
+# tolerance is the standard's 50 ms, provenance is a check, and the mixed-script review is
+# out of the verdict order. A figure from this build is not comparable with one from 1.1.0.
+
+# The hold pass runs at a quarter second and the boundary union is built at the same
+# step: any state shorter than the pass's own resolution could not pass the hold check,
+# so two independently quantised edges closer than this are one edge.
+MIN_STATE_SECONDS = 0.25
 
 SKIP_NO_TIMELINE = ("no timeline supplied, frame checks only, duration and "
                     "narration sync not run")
@@ -333,7 +352,7 @@ def run_episode(name: str, episode: str, timeline_path: str | None,
         merged = 0
         kept = [pts[0]]
         for t_ in pts[1:]:
-            if t_ - kept[-1] < 0.25:
+            if t_ - kept[-1] < MIN_STATE_SECONDS:
                 merged += 1
                 continue
             kept.append(t_)
@@ -424,6 +443,11 @@ def run_episode(name: str, episode: str, timeline_path: str | None,
                  f"empty is {live.empty_seconds:.1f} s "
                  f"({100.0 * live.empty_seconds / duration if duration else 0:.1f}%)")
     res["checks"]["live"]["notes"] = [content_s]
+    if not os.path.exists(os.path.join(HERE, "CALIBRATION.md")):
+        res["checks"]["live"]["notes"].append(
+            f"PROBATION: no calibration record beside the gate, so every threshold this "
+            f"LIVE figure rests on is a belief rather than a measurement until "
+            f"{CALIBRATION_DUE}")
     res["checks"]["live"]["spans_text"] = metrics["spans_text"]
 
     ok, fails, metrics = checks.check_longest_frame(
@@ -515,7 +539,25 @@ def run_episode(name: str, episode: str, timeline_path: str | None,
     res["checks"]["placeholders"] = _check("placeholders", ok, fails, metrics,
                                            f"{metrics['hits']} placeholder hit(s)")
 
-    # ---- 6 mixed script (a review list, never a verdict)
+    # ---- 6 provenance: the inputs the assembly was built from, and the record
+    # A rule that cannot see its input is not a pass. When neither manifest nor record is
+    # supplied the check reports NOT RUN and says what to pass; when either is supplied it
+    # judges, and a superseded take or a record that cannot name its command fails the cut.
+    if opts.takes or opts.record:
+        ok, pfails, pmetrics = provenance.check(opts.takes, opts.record)
+        res["checks"]["provenance"] = _check("provenance", ok, pfails, pmetrics,
+                                               pmetrics["summary"])
+    else:
+        res["checks"]["provenance"] = {
+            "verdict": "not_run", "failures": [], "metrics": {},
+            "summary": ("no takes manifest and no record supplied, so nothing about the "
+                        "inputs or the rebuild was established: pass --takes and --record"),
+            "proves": report_mod.CLAIMS.get("provenance", {}).get("proves", ""),
+            "cannot": report_mod.CLAIMS.get("provenance", {}).get("cannot", ""),
+        }
+    res["checks"]["provenance"]["notes"] = []
+
+    # ---- 7 mixed script (a review list, never a verdict)
     review, metrics = checks.check_mixed_script(card_frames, ocr_by_path)
     res["checks"]["mixed"] = {
         "verdict": "review", "failures": [], "metrics": metrics,
@@ -527,6 +569,10 @@ def run_episode(name: str, episode: str, timeline_path: str | None,
     }
 
     judging = ("duration", "live", "longest", "sync", "lines", "placeholders")
+    # provenance judges only when it was given its inputs: a check that could not run is
+    # not a pass, and it is also not a failure of the episode. It is printed as NOT RUN.
+    if res["checks"]["provenance"]["verdict"] in ("pass", "fail"):
+        judging = judging + ("provenance",)
     # UNMEASURED fails the episode. A metric whose instrument did not execute is not a
     # pass and not a skip: the gate cannot say the episode met a bar it never measured.
     failing = [k for k in judging if res["checks"][k]["verdict"] in ("fail", "unmeasured")]
@@ -719,13 +765,15 @@ def main(argv=None) -> int:
     ap.add_argument("--narration",
                     help="narration script; without it narration sync is not run")
     ap.add_argument("--dir", dest="directory")
-    ap.add_argument("--manifest")
     ap.add_argument("--lab", required=True, help="checkout of the lab the episode quotes")
     ap.add_argument("--frames", help="optional frames metadata (kinds, source paths)")
     ap.add_argument("--port", dest="expected_port", type=int, default=3000,
                     help="the port the lab runs on; a timeline naming another port fails")
-    ap.add_argument("--min-live", type=float, default=45.0,
-                    help="minimum percent of the episode that must be live (default 45)")
+    ap.add_argument("--min-live", type=float, default=70.0,
+                    help="minimum percent of the episode that must be live. The "
+                         "standard floor is 70 for a station episode; a hook is run "
+                         "with 33 and must carry its two proofs and a real surface "
+                         "(section 7, section 8 check 5)")
     ap.add_argument("--max-frame", type=float, default=checks.HOLD_BAR_SECONDS,
                     help="a single held frame this long fails the cut (default comes from "
                          "checks.HOLD_BAR_SECONDS, the standard's 3.5 s, not a number typed here)")
@@ -733,9 +781,12 @@ def main(argv=None) -> int:
                     help="frames at or over this length are listed for the cut (same constant)")
     ap.add_argument("--hold-change", type=float, default=probe.HOLD_CHANGE_PCT,
                     help="a frame is still held while less than this percent of the picture "
-                         "changes between samples (default 0.02)")
+                         "changes between samples (default comes from probe.HOLD_CHANGE_PCT, "
+                         "which is 0.3, not the 0.02 this help said until 13 December)")
     ap.add_argument("--duration-tol", type=float, default=0.06)
-    ap.add_argument("--offset-tol", type=float, default=0.04)
+    ap.add_argument("--offset-tol", type=float, default=0.05,
+                    help="how far a narration line may sit from its mark, in "
+                         "seconds; the standard sync tolerance is 50 ms (section 7)")
     ap.add_argument("--text-origin-x", type=float, default=171.0,
                     help="x in px where the take renderer draws its first glyph column; the "
                          "content margin is derived from it rather than hardcoded")
@@ -752,6 +803,12 @@ def main(argv=None) -> int:
     ap.add_argument("--min-coverage", type=float, default=0.75)
     ap.add_argument("--transcriber", default="whisper",
                     help="whisper, or mock:/path/words.json for tests")
+    ap.add_argument("--takes", default=None,
+                    help="the takes manifest: which take of each line the "
+                         "assembly consumed, and which takes supersede which")
+    ap.add_argument("--record", default=None,
+                    help="the episode record: rebuildable and honest are two "
+                         "separate verdicts")
     ap.add_argument("--instrument", default=None,
                     help="the build's per-beat instrument manifest: a source labelled a "
                          "card is a card whatever the pixels say")
@@ -771,7 +828,7 @@ def main(argv=None) -> int:
                    frames=args.frames, workdir=args.workdir, keep_frames=args.keep_frames,
                    instrument=args.instrument,
                    max_frame=args.max_frame, frame_target=args.frame_target,
-                   hold_change=args.hold_change)
+                   hold_change=args.hold_change, takes=args.takes, record=args.record)
 
     if not os.path.isdir(opts.lab):
         print(f"lab checkout not found: {opts.lab}", file=sys.stderr)
@@ -812,6 +869,7 @@ def main(argv=None) -> int:
         for r in results:
             if r["checks"] and "duration" in r["checks"]:
                 print(report_mod.episode_block(r))
+                print(report_mod.review_block(r))
                 live = r["checks"]["live"]
                 if live.get("map"):
                     print(f"      {live['map']}   L=live C=card E=empty ?=ambiguous")

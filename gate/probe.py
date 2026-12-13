@@ -44,10 +44,44 @@ UNMEASURABLE = "unmeasurable"  # no frame to read at all: not the same as ambigu
 
 AMBER = np.array([0xF5, 0xC4, 0x51])
 
+# ---------------------------------------------------------------- the classifier's numbers
+# Every one of these decides a label, and a label decides the live ratio. They are named
+# here so that they can be indexed, owned and deleted by name; before this they were
+# literals inside a comparison and no search could find them.
+#
+# Two kinds, and the difference is not cosmetic:
+#   CALIBRATED - the number separates two classes in tests/real/, and the frame it
+#                separates them on is named beside it. That is a reason of a kind.
+#   NO STATED REASON - the number is carried over from the first version of the
+#                classifier and no frame, measurement or argument is recorded for why it
+#                is that value rather than another. These are the deletion candidates in
+#                the audit, and deleting any of them changes the live ratio.
+LIGHT_FRAME_LUM = 140        # no stated reason: a frame with a median luminance above this is "light"
+INK_DARK_DELTA = 40          # no stated reason: on a dark frame, ink is this far below the median
+INK_LIGHT_DELTA = 28         # no stated reason: on a light frame, ink is this far above the median
+TEXT_COLUMN_DENSITY = 0.02   # calibrated: a column crossing several lines of type (ep02-live-terminal.png)
+DECILE_INK_MIN = 0.002       # no stated reason: a tenth of the width carrying more ink than this is a text band
+RULE_MIN_ABOVE_BG = 5        # no stated reason: a hairline rule sits this far above the median
+RULE_MAX_LUM = 130           # no stated reason: brighter than this is a page edge, not a rule
+RULE_MAX_STD = 14            # no stated reason: a uniform row is a rule; a row with more variation is content
+RULE_MIN_SPAN = 0.80         # no stated reason: a rule runs across this share of the width
+RAIL_TOP = 0.02              # calibrated: the card rail sits between these fractions of the height
+RAIL_BOTTOM = 0.16
+LOWER_RULE_TOP = 0.66        # calibrated: the lower rule sits between these fractions
+LOWER_RULE_BOTTOM = 0.93
+AMBER_BAND_TOP = 0.70        # calibrated: the amber accent is in the bottom third
+AMBER_TOLERANCE = 90         # no stated reason: sum of absolute RGB difference counted as the accent colour
+SPINE_WIDTH = 0.015          # no stated reason: the left column band a station spine lives in
+SPINE_MIN_CONTRAST = 6       # no stated reason: a spine differs from the frame by this many levels
+SPINE_MAX_STD = 12           # no stated reason: a spine is uniform
+SPINE_COLUMN_TOL = 10        # no stated reason: a column within this of its own mean counts as uniform
+LIGHT_SPREAD_MIN = 4         # calibrated: a rendered page carries text bands in this many tenths (ep01-browser-login.png)
+MARGIN_SPREAD_MIN = 3        # calibrated: content at the margin carries text bands in this many tenths
+CARD_MIN_INK = 0.005         # no stated reason: below this a frame with chrome is not a card
+SPINE_FRACTION_MIN = 0.5     # no stated reason: half a column uniform is a spine
+
 # Thresholds, all measured on real frames from the series (see tests/real/).
-LEFT_MARGIN_INK = 0.012   # ink in the left 2% of the width: terminals 1.5-3.6%, cards 0.4-0.5%
 EMPTY_INK = 0.0025        # ink over the whole frame: an empty frame is 0.05%
-CARD_INK = 0.004          # a card is dense: 3.75% in the reference frame
 MARGIN_PCT = 8.0          # text this close to the left edge is content at the margin
 
 
@@ -136,13 +170,13 @@ def shape_signals(path: str) -> dict:
     h, w, _ = a.shape
     lum = a.mean(axis=2)
     med = float(np.median(lum))
-    light = med > 140
+    light = med > LIGHT_FRAME_LUM
 
     # ink: text and content against the frame's own background
     if light:
-        ink = lum < med - 40
+        ink = lum < med - INK_DARK_DELTA
     else:
-        ink = lum > med + 28
+        ink = lum > med + INK_LIGHT_DELTA
 
     ink_frac = float(ink.mean())
     left_band = ink[:, : max(1, int(0.02 * w))]
@@ -153,35 +187,35 @@ def shape_signals(path: str) -> dict:
     # leftmost column that carries text rather than a speck: 2% of the height
     # means the column crosses several lines of type
     col_density = ink.mean(axis=0)
-    dense = np.where(col_density >= 0.02)[0]
+    dense = np.where(col_density >= TEXT_COLUMN_DENSITY)[0]
     leftmost_text_pct = round(100.0 * float(dense[0]) / w, 2) if dense.size else 100.0
-    spread = sum(1 for d in deciles if d > 0.002)
+    spread = sum(1 for d in deciles if d > DECILE_INK_MIN)
 
     # hairline rules: uniform rows, brighter than the background, not a page
     rules: list[tuple[int, float]] = []
     for y in range(h):
         row = lum[y]
         m = float(row.mean())
-        if m <= med + 5 or m > 130 or float(row.std()) >= 14:
+        if m <= med + RULE_MIN_ABOVE_BG or m > RULE_MAX_LUM or float(row.std()) >= RULE_MAX_STD:
             continue
         span = float((row > med + 3).mean())
-        if span > 0.80:
+        if span > RULE_MIN_SPAN:
             rules.append((y, span))
-    rail = any(0.02 * h <= y <= 0.16 * h for y, _ in rules)
-    lower_rule = any(0.66 * h <= y <= 0.93 * h for y, _ in rules)
+    rail = any(RAIL_TOP * h <= y <= RAIL_BOTTOM * h for y, _ in rules)
+    lower_rule = any(LOWER_RULE_TOP * h <= y <= LOWER_RULE_BOTTOM * h for y, _ in rules)
 
     # amber accent, which the lower third always carries
-    band = a[int(0.70 * h):, :]
-    amber = np.abs(band - AMBER).sum(axis=2) < 90
+    band = a[int(AMBER_BAND_TOP * h):, :]
+    amber = np.abs(band - AMBER).sum(axis=2) < AMBER_TOLERANCE
     amber_lower = float(amber.mean())
     ticks = _count_ticks(amber, h)
 
     spine = 0.0
-    for x in range(max(2, int(0.015 * w))):
+    for x in range(max(2, int(SPINE_WIDTH * w))):
         col = lum[:, x]
         m, sd = float(col.mean()), float(col.std())
-        if abs(m - med) >= 6 and sd < 12:
-            spine = max(spine, float(np.mean(np.abs(col - m) < 10)))
+        if abs(m - med) >= SPINE_MIN_CONTRAST and sd < SPINE_MAX_STD:
+            spine = max(spine, float(np.mean(np.abs(col - m) < SPINE_COLUMN_TOL)))
     return {
         "spine": round(spine, 3),
         "median_lum": round(med, 1),
@@ -341,14 +375,14 @@ def classify(path: str, ocr_fn, margin_pct: float | None = None) -> tuple[str, d
         return CARD, s, (f"no hairline chrome detected, but the series marks "
                          f"({', '.join(sorted(marks))}) are in the rail and the bottom band")
 
-    if s["light_frame"] and s["spread"] >= 4:
+    if s["light_frame"] and s["spread"] >= LIGHT_SPREAD_MIN:
         return LIVE, s, "light frame: a rendered page with no series chrome"
 
     # content at the margin: where the leftmost text column sits, not how much
     # ink a fixed band happens to catch
-    if s["leftmost_text_pct"] <= (MARGIN_PCT if margin_pct is None else margin_pct) and s["spread"] >= 3:
+    if s["leftmost_text_pct"] <= (MARGIN_PCT if margin_pct is None else margin_pct) and s["spread"] >= MARGIN_SPREAD_MIN:
         return LIVE, s, f"text starts {s['leftmost_text_pct']:.1f}% from the left edge"
-    if s["ink_frac"] >= 0.005 and (s["rail"] or s["lower_rule"] or s["spine"] > 0.5):
+    if s["ink_frac"] >= CARD_MIN_INK and (s["rail"] or s["lower_rule"] or s["spine"] > SPINE_FRACTION_MIN):
         return CARD, s, "chrome present, no series mark read"
     return AMBIGUOUS, s, ("one piece of chrome and nothing else, or content with no chrome "
                           "and no text near the left edge")

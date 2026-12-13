@@ -51,6 +51,15 @@ EXPECTED = [
 
 
 def main() -> int:
+    real_dir = os.path.join(HERE, "real")
+    absent = [n for n, _ in EXPECTED if not os.path.isfile(os.path.join(real_dir, n))]
+    if absent:
+        print(f"  SKIP  {len(absent)} of {len(EXPECTED)} real frames are not in this checkout.")
+        print("        They are frames out of unpublished episodes, so they are not in this")
+        print("        public repository. The calibration set ships in the gate release tarball")
+        print("        as episode-gate/tests/real/, and tests/ASSETS.md says what each frame is")
+        print("        for. Nothing was classified and nothing failed.")
+        return 0
     tessdata = os.environ.get("TESSDATA", "/downloads/tessdata")
     ocr_fn = functools.lru_cache(maxsize=64)(
         lambda p, psm=3: ocr.run_ocr(p, tessdata=tessdata, psm=psm))

@@ -430,6 +430,30 @@ the gate) and downloads the public-domain speech sample the sync fixtures use.
 
 ---
 
+## Transferred files: the name carries a transfer key, not the md5
+
+Artefacts for this directory arrive with a hash in the filename, for example
+`live-gate-1.2.0.tar-06f8b373.gz`. That `06f8b373` is a transfer key chosen by
+whatever moved the file. It is not the file's md5, and it must never be quoted
+as one. Every transfer is stated with its md5 written separately, taken from the
+file that landed rather than read off the name. The two are kept apart on the
+line, every time.
+
+## The calibration record (`CALIBRATION.md`), due 20 December 2026
+
+Until that record exists, every threshold here is a belief rather than a
+measurement, and the report says so in a PROBATION line. What ends the probation
+is a record with this shape:
+
+- one row per frame used as evidence, carrying the frame's **sha256**, a
+  description of what the frame shows, and the threshold it separates, with the
+  value on each side of it;
+- the frames themselves live in a store, not in this repository. The row points
+  at the store, and the sha256 is how anyone confirms the frame they hold is the
+  frame the row measured. Pixels of a client's screen do not go in a public repo;
+- a row without a sha256, or a sha256 without the threshold it separates, is not
+  evidence and does not end the probation.
+
 ## Limits, stated plainly
 
 - **The classifier's thresholds come from nine real frames**, which is still a
