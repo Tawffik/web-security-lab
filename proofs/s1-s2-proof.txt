@@ -1,0 +1,130 @@
+=== s1 control (vulnerable): next=/orders must stay on this site
+HTTP/1.1 302 Found
+Location: /orders
+Redirecting to /orders
+
+=== s1 control (fixed): the same, and it must still work
+HTTP/1.1 302 Found
+Location: /orders
+Redirecting to /orders
+
+=== s1 attack (vulnerable): next=https://evil.example/phish
+HTTP/1.1 302 Found
+Location: https://evil.example/phish
+Redirecting to https://evil.example/phish
+
+=== s1 attack (fixed): the same request
+HTTP/1.1 400 Bad Request
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Blocked · Security Lab</title>
+<link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><a class="brand" href="/">NileShop <small>(teaching lab)</small></a><nav><a href="/login">Log in</a></nav></header>
+<main>
+          <h1>Blocked: that is not a path on this site</h1>
+          <p>You asked to continue to <code>https://ev
+
+=== s1 parser variant (vulnerable): next=//evil.example
+HTTP/1.1 302 Found
+Location: //evil.example
+Redirecting to //evil.example
+
+=== s1 parser variant (fixed): next=//evil.example
+HTTP/1.1 400 Bad Request
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Blocked · Security Lab</title>
+<link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><a class="brand" href="/">NileShop <small>(teaching lab)</small></a><nav><a href="/login">Log in</a></nav></header>
+<main>
+          <h1>Blocked: that is not a path on this site</h1>
+          <p>You asked to continue to <code>//evil.exa
+
+=== s1 parser variant (vulnerable): next=/\evil.example
+HTTP/1.1 302 Found
+Location: /\evil.example
+Redirecting to /\evil.example
+
+=== s1 parser variant (fixed): next=/\evil.example
+HTTP/1.1 400 Bad Request
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Blocked · Security Lab</title>
+<link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><a class="brand" href="/">NileShop <small>(teaching lab)</small></a><nav><a href="/login">Log in</a></nav></header>
+<main>
+          <h1>Blocked: that is not a path on this site</h1>
+          <p>You asked to continue to <code>/\evil.exa
+
+=== s1 parser variant (vulnerable): next=%2F%2Fevil.example
+HTTP/1.1 302 Found
+Location: //evil.example
+Redirecting to //evil.example
+
+=== s1 parser variant (fixed): next=%2F%2Fevil.example
+HTTP/1.1 400 Bad Request
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Blocked · Security Lab</title>
+<link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><a class="brand" href="/">NileShop <small>(teaching lab)</small></a><nav><a href="/login">Log in</a></nav></header>
+<main>
+          <h1>Blocked: that is not a path on this site</h1>
+          <p>You asked to continue to <code>//evil.exa
+
+=== s2 sign in as bob (no MFA, so one request)
+login: 303
+
+=== s2 control (vulnerable): quantity 2 of the 12000 cent lamp
+HTTP/1.1 201 Created
+{
+  "order_id": 2002,
+  "quantity": 2,
+  "price_cents_used": 12000,
+  "total_cents": 24000,
+  "build": "vuln"
+}
+
+=== s2 control (fixed): the same order
+HTTP/1.1 201 Created
+{
+  "order_id": 2003,
+  "quantity": 2,
+  "total_cents": 24000,
+  "build": "fixed"
+}
+
+=== s2 attack A (vulnerable): quantity 500, past the browser's cap of 5
+HTTP/1.1 201 Created
+{
+  "order_id": 2004,
+  "quantity": 500,
+  "price_cents_used": 12000,
+  "total_cents": 6000000,
+  "build": "vuln"
+}
+
+=== s2 attack A (fixed): the same request
+HTTP/1.1 400 Bad Request
+{
+  "error": "quantity must be a whole number from 1 to 5"
+}
+
+=== s2 attack B (vulnerable): price_cents 100 for a 12000 cent product
+HTTP/1.1 201 Created
+{
+  "order_id": 2005,
+  "quantity": 1,
+  "price_cents_used": 100,
+  "total_cents": 100,
+  "build": "vuln"
+}
+
+=== s2 attack B (fixed): the same request
+HTTP/1.1 201 Created
+{
+  "order_id": 2006,
+  "quantity": 1,
+  "total_cents": 12000,
+  "build": "fixed"
+}
