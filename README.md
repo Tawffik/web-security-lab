@@ -96,7 +96,7 @@ npm test
 That starts its own server on port 3100 with a throwaway database, starts the
 target app on 4100, then runs every control and every attack against both builds
 and prints a PASS/FAIL line for each. On a clean checkout it prints
-`105/105 passed`. If a line fails, the
+`106/106 passed`. If a line fails, the
 build is broken; the test names the feature and the expectation.
 
 There are also shell versions, written as the commands you would type on camera:
@@ -106,6 +106,7 @@ bash scripts/proof-s1-s2.sh     # stations 1 and 2
 bash scripts/proof-s10-s13.sh   # stations 10 to 13, plus the target app
 bash scripts/proof-naive.sh     # the fix that fails, on the five stations that have one
 bash scripts/proof-s14.sh       # the agent tool surface (MCP)
+bash scripts/regression-s14.sh  # exit 0 only if vuln leaks and fixed refuses
 ```
 
 Their output is saved in `proofs/`, and `PROOF.md` explains what each line
@@ -260,7 +261,7 @@ click.
 Built and running: fourteen features, each with a vulnerable and a fixed build,
 six with a naive build as well, the lab panel, the fake inbox, the seed, the
 third-party target (three sinks that carry, one that does not), and the
-automated proof pairs (`npm test` → 105/105).
+automated proof pairs (`npm test` → 106/106).
 
 Not built yet, and named here so it is not mistaken for done:
 

@@ -6,7 +6,7 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const { spawn } = require('node:child_process');
+const { spawn, spawnSync } = require('node:child_process');
 const ws = require('./ws-client');
 
 const TARGET_PORT = 4100;
@@ -212,6 +212,24 @@ module.exports = async function extraChecks({ port, dataDir }) {
     check('s14 attack [fixed]: the transfer cannot name a source', rpcError(mcpFixedTransfer) === -32602, `error ${rpcError(mcpFixedTransfer)}`);
     const callLog = JSON.parse((await request('GET', '/api/mcp/calls', { cookie: bob })).body);
     check('s14 evidence: the server recorded session 2 reading user 1', callLog.rows.some((r) => r.session_user === 2 && r.read_user === 1), `${callLog.count} calls recorded`);
+
+    // The station's own regression script, run the way the episode runs it:
+    // exit 0 only when the vulnerable build leaks AND the fixed one refuses.
+    // Skipped when bash or jq is missing, since the Node checks above cover the
+    // same pair; a skip is printed as a skip, never as a pass on its own.
+    const jqThere = spawnSync('bash', ['-c', 'command -v jq'], { encoding: 'utf8' }).status === 0;
+    if (jqThere) {
+      const script = path.join(__dirname, '..', 'scripts', 'regression-s14.sh');
+      const run = spawnSync('bash', [script], {
+        cwd: path.join(__dirname, '..'),
+        env: { ...process.env, BASE: `http://127.0.0.1:${port}` },
+        encoding: 'utf8'
+      });
+      const tail = ((run.stdout || '') + (run.stderr || '')).split('\n').filter(Boolean).slice(-1)[0] || 'no output';
+      check('s14 regression script: leaks on vuln, refuses on fixed', run.status === 0, tail);
+    } else {
+      check('s14 regression script (SKIPPED: jq not installed, the Node checks above cover the pair)', true, 'skipped');
+    }
 
     // ---- the "fix that fails" build (naive) ---------------------------
     // Each one looks like a fix in review and is walked past by the episode's

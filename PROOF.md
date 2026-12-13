@@ -302,6 +302,12 @@ wallet_transfer {from_user_id: 1, ...} -> -32602 unexpected argument: from_user_
 wallet_balance {currency: "EGP"}      -> 200, bob's own wallet
 ```
 
+`scripts/regression-s14.sh` is the same pair as one command: it exits 0 only
+when the vulnerable build returns alice's wallet and the fixed build refuses the
+argument, so a build where the fix hides (or where the bug is gone from both)
+fails the test instead of passing it. `npm test` runs it against the suite's own
+server as check 106.
+
 `GET /api/mcp/calls` is the evidence table: `session_user`, `tool`, `args`,
 `read_user`. The finding is the row where those two users differ, which is the
 server's own record and not a screenshot. The station was built by the MCP lane
@@ -367,7 +373,7 @@ whole set against both builds on a throwaway database, plus the target app on
 its own port. On this checkout:
 
 ```
-105/105 passed
+106/106 passed
 ```
 
 That is the check that the earlier episodes still hold after any change: if a
