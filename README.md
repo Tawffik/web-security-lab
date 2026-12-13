@@ -1,15 +1,18 @@
 # Security Lab — one app, fourteen features, two or three builds each
 
+> **Deliberately vulnerable. Never expose it.** Every station ships a build with
+> a real bug in it, on purpose, so the attack can be run against it. Do not put
+> this on a network, a shared host or a public URL, and do not deploy it. It is
+> meant to run on your own machine and nowhere else.
+
 This is the app the series builds. It is a small shop called NileShop, and it
-grows one feature per episode. Every feature ships as a **vulnerable** build and
-a **fixed** build; eight of them also ship a **naive** build, the patch a
+grows one feature per episode. Every feature ships **twice**: a **vulnerable**
+build and a **fixed** build, and you pick which one answers, so an episode can
+run the attack and then the fix against the same code, on the same data, one
+after the other. Eight of them also ship a **naive** build, the patch a
 competent developer writes first, which the episode's attack survives. A second,
-deliberately vulnerable app
-(`target/`, TicketBox) stands in for "an application that is not his" for the
-transfer episode. Every feature ships **twice**: a **vulnerable**
-build and a **fixed** build. You pick which one answers, so an episode can run
-the attack and then the fix against the same code, on the same data, one after
-the other.
+deliberately vulnerable app (`target/`, TicketBox) stands in for "an application
+that is not his" for the transfer episode.
 
 Nothing here talks to the internet. No accounts, no keys, no analytics, no
 telemetry. It runs on your machine and stores its data in a file next to it.
@@ -33,6 +36,9 @@ npm start
 
 Open <http://localhost:3000>. That is the whole setup: no `npm install`, no
 build step, no database server, no Docker.
+
+`npm start` listens on every interface, so on a shared network anyone on it can
+reach the lab. Run it on a machine you control.
 
 The first time it runs it creates `data/default/lab.sqlite` and fills it with
 the seed: two tenants, two users, two orders.
@@ -182,7 +188,7 @@ src/lab.js             which build answers: vuln or fixed, per feature.
 src/db.js              the schema and the seed, as plain SQL.
 src/util.js            hashing, cookies, HTML escaping, body reading.
 src/http.js            response helpers and the one page layout.
-src/features/s1..s13.js one feature per file, both builds in it.
+src/features/s1..s14.js one feature per file, both builds in it.
 src/mitigations.js     the edge control layer the pipeline turns on and off.
 mitigations.json       the rules it writes. Empty by default.
 target/server.js       TicketBox, the deliberately vulnerable third-party app.
