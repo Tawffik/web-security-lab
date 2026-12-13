@@ -59,6 +59,12 @@ router.get('/app.js', (ctx) => {
 router.get('/lab', (ctx) => {
   const rows = FEATURES.map((f) => {
     const mode = lab.saved(f.id);
+    const naiveButton = lab.hasNaive(f.id)
+      ? `<form method="post" action="/lab/mode" class="inline">
+           <input type="hidden" name="id" value="${f.id}">
+           <input type="hidden" name="mode" value="naive"><button ${mode === 'naive' ? 'disabled' : ''}>naive</button>
+         </form>`
+      : '<span class="muted" title="no in-between build for this station">—</span>';
     return `<tr>
       <td><code>${f.id}</code></td>
       <td>${escapeHtml(f.name)}<br><small>${escapeHtml(f.attack)}</small></td>
@@ -68,6 +74,7 @@ router.get('/lab', (ctx) => {
           <input type="hidden" name="id" value="${f.id}">
           <input type="hidden" name="mode" value="vuln"><button ${mode === 'vuln' ? 'disabled' : ''}>vulnerable</button>
         </form>
+        ${naiveButton}
         <form method="post" action="/lab/mode" class="inline">
           <input type="hidden" name="id" value="${f.id}">
           <input type="hidden" name="mode" value="fixed"><button ${mode === 'fixed' ? 'disabled' : ''}>fixed</button>
@@ -79,13 +86,16 @@ router.get('/lab', (ctx) => {
 
   html(ctx.res, 200, page('Lab panel', `
     <h1>Lab panel</h1>
-    <p>Each feature answers as <strong>vulnerable</strong> or <strong>fixed</strong>. Flip one, rerun the same
+    <p>Each feature answers as <strong>vulnerable</strong>, <strong>naive</strong> or <strong>fixed</strong>. Flip one, rerun the same
        request, and the only thing that changed is the check.</p>
+    <p><strong>naive</strong> is the patch a competent developer writes first: it looks like a fix, the episode's
+       attack walks straight past it, and only the fixed build holds. It exists on s1, s5, s7, s8 and s10;
+       on the others the dash means there is nothing in between.</p>
     ${lab.forced ? `<p class="warn">LAB_MODE=${lab.forced} is set in the environment, so it overrides this panel.
        Start with <code>npm start</code> to use the saved settings.</p>` : ''}
     <table><thead><tr><th>#</th><th>Feature</th><th>Build</th><th>Switch</th><th></th></tr></thead>
     <tbody>${rows}</tbody></table>
-    <p>Two more ways to flip a build: the header <code>x-lab-build: vuln|fixed</code> on one request, or
+    <p>Two more ways to flip a build: the header <code>x-lab-build: vuln|naive|fixed</code> on one request, or
        <code>npm run vuln</code> / <code>npm run fixed</code> for two servers side by side (ports 3000 and 3001).</p>
     <p><a href="/lab/outbox">Fake inbox</a> — reset links and OTP codes land here instead of in email.</p>
     <form method="post" action="/lab/reset"><button>Set every build back to vulnerable</button></form>`, ctx.user));

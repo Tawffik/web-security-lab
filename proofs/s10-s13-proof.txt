@@ -5,7 +5,7 @@
 HTTP/1.1 201 Created
 Content-Type: application/json; charset=utf-8
 {
-  "stored": "/tmp/tmp.hWmmzpin2y/uploads/photo.png",
+  "stored": "/tmp/tmp.ENpjoeaw22/uploads/photo.png",
   "url": "/uploads/photo.png",
   "claimed_type": "image/png",
   "bytes": 3,
@@ -22,8 +22,8 @@ PNG
 HTTP/1.1 201 Created
 Content-Type: application/json; charset=utf-8
 {
-  "stored": "b04cbf9f3c1d.png",
-  "url": "/uploads/b04cbf9f3c1d.png",
+  "stored": "682a9b23a8d5.png",
+  "url": "/uploads/682a9b23a8d5.png",
   "bytes": 3,
   "build": "fixed"
 }
@@ -32,7 +32,7 @@ Content-Type: application/json; charset=utf-8
 HTTP/1.1 201 Created
 Content-Type: application/json; charset=utf-8
 {
-  "stored": "/tmp/tmp.hWmmzpin2y/uploads/evil.html",
+  "stored": "/tmp/tmp.ENpjoeaw22/uploads/evil.html",
   "url": "/uploads/evil.html",
   "claimed_type": "text/html",
   "bytes": 39,
@@ -54,13 +54,13 @@ Content-Type: application/json; charset=utf-8
 HTTP/1.1 201 Created
 Content-Type: application/json; charset=utf-8
 {
-  "stored": "/tmp/tmp.hWmmzpin2y/secret.txt",
+  "stored": "/tmp/tmp.ENpjoeaw22/secret.txt",
   "url": "/uploads/../secret.txt",
   "claimed_type": "text/plain",
   "bytes": 3,
   "build": "vuln"
 }
-file exists at the data root: /tmp/tmp.hWmmzpin2y/secret.txt
+file exists at the data root: /tmp/tmp.ENpjoeaw22/secret.txt
 
 === s10 attack B (fixed): the same filename
 HTTP/1.1 400 Bad Request
@@ -104,7 +104,7 @@ Content-Type: application/json; charset=utf-8
   "data": {
     "user": {
       "email": "alice@acme.test",
-      "password_hash": "scrypt$423aedaba9c24065$d8923c6ac2fb756576e0a3a1a711c70ce0667e12881ad923c47cafb2a19801fa"
+      "password_hash": "scrypt$ac510cfcc9f30535$0da1617743b8b34ff947dd5d69728035531095e1eb43f829fc08cc201992cdb9"
     }
   },
   "build": "vuln"
@@ -127,7 +127,7 @@ Content-Type: application/json; charset=utf-8
   "data": {
     "viewer": {
       "email": "bob@globex.test",
-      "password_hash": "scrypt$72809d1029284652$711ddb0a5424d3f50bc14003fff30513329ad59a93ef0ef3441180323b720b2d"
+      "password_hash": "scrypt$277ecc89106a82e1$cc07811aa5b4f9a554ecb3b023c72035ac3eec11254afa3a6807f155ca33bf33"
     }
   },
   "build": "vuln"
@@ -153,8 +153,8 @@ Content-Type: application/json; charset=utf-8
     "sub": 2,
     "email": "bob@globex.test",
     "role": "user",
-    "iat": 1797124274,
-    "exp": 1797125174
+    "iat": 1797124438,
+    "exp": 1797125338
   },
   "user": {
     "id": 2,
@@ -198,8 +198,8 @@ Content-Type: application/json; charset=utf-8
     "sub": 2,
     "email": "bob@globex.test",
     "role": "user",
-    "iat": 1797124274,
-    "exp": 1797125174
+    "iat": 1797124438,
+    "exp": 1797125338
   },
   "user": {
     "id": 2,
@@ -247,6 +247,21 @@ Content-Type: text/html; charset=utf-8
 input,button{font:inherit;padding:.3rem .5rem} pre{background:#f4f4f4;padding:1rem}</style></head>
 <body><h1>TicketBox</h1><p>No results for <strong><
 <strong><script>alert(1)</script></strong>
+
+=== target control: invoice id 1 downloads
+HTTP/1.1 200 OK
+Content-Type: text/plain; charset=utf-8
+Invoice 1: 420.00, paid.
+
+
+=== target NEGATIVE: the invoice id is cast to a number, so traversal never lands
+HTTP/1.1 400 Bad Request
+Content-Type: text/html; charset=utf-8
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Invoice · TicketBox</title>
+<style>body{font:16px/1.5 system-ui;max-width:44rem;margin:2rem auto;padding:0 1rem}
+input,button{font:inherit;padding:.3rem .5rem} pre{background:#f4f4f4;padding:1rem}</style></head>
+<body><h1>TicketBox</h1><p>Invoice id must be a wh
 
 === target attack: next=//evil.example leaves the site
 HTTP/1.1 302 Found

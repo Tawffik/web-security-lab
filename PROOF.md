@@ -10,6 +10,7 @@ database so it never touches the data in your browser:
 |---|---|---|
 | 1 and 2 | `bash scripts/proof-s1-s2.sh` | `proofs/s1-s2-proof.txt` |
 | 10 to 13, plus the target | `bash scripts/proof-s10-s13.sh` | `proofs/s10-s13-proof.txt` |
+| the naive builds | `bash scripts/proof-naive.sh` | `proofs/naive-proof.txt` |
 
 `x-lab-build: vuln|fixed` chooses which build answers each request, which is why
 the control and the attack can sit two lines apart in one terminal.
@@ -219,9 +220,63 @@ Internal note: Refund approved by finance, do not mention in public reply.
 200
 <strong><script>alert(1)</script></strong>
 
+=== target control: invoice id 1 downloads
+200 Invoice 1: 420.00, paid.
+
+=== target NEGATIVE: the invoice id is cast to a number, so traversal never lands
+400 Invoice id must be a whole number.
+
 === target attack: next=//evil.example leaves the site
 302 Location: //evil.example
 ```
+
+## The fix that fails (the naive build)
+
+Five stations ship the first patch as a build of its own, so the beat is an
+asset and not a live edit. Each line below is the episode's own attack against
+the naive patch, and then against the fixed build.
+
+### s1 — refuse destinations that look like a URL
+
+```
+GET /go?next=https://evil.example/phish  [naive]  400        <- looks fixed
+GET /go?next=//evil.example              [naive]  302 Location: //evil.example
+GET /go?next=//evil.example              [fixed]  400
+```
+
+### s5 — ownership check on the page, not on the API
+
+```
+GET /orders/1001      as bob  [naive]  404
+GET /api/orders/1001  as bob  [naive]  200, "user_id": 1, "address": "12 Nile Street, Cairo"
+GET /api/orders/1001  as bob  [fixed]  404
+```
+
+### s7 — escape the quotes
+
+```
+GET /api/products/search?q=' OR 1=1 --  [naive]  200, 3 rows
+  sql: SELECT id, name, price_cents FROM products WHERE name LIKE '%' OR 1=1 --%'
+GET /api/products/search?q=' OR 1=1 --  [fixed]  200, 0 rows
+```
+
+### s8 — strip `<script>` tags
+
+```
+GET /products/2  [naive]  <img src=x onerror=alert(document.cookie)>
+GET /products/2  [fixed]  &lt;img src=x onerror=alert(document.cookie)&gt;
+```
+
+### s10 — allowlist the extension, keep the client's name
+
+```
+POST /upload filename=../secret.png  [naive]  201, "stored": ".../secret.png", file exists outside the folder
+POST /upload filename=evil.html      [naive]  400, the half that was fixed
+POST /upload filename=../secret.png  [fixed]  201, stored as 1bafd59c2841.png
+```
+
+The fixed s10 line is worth reading twice: the fix does not refuse the file, it
+stores it under a name the client did not choose. The input stops being a path.
 
 ## Everything else
 

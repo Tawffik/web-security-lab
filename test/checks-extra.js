@@ -181,6 +181,33 @@ module.exports = async function extraChecks({ port, dataDir }) {
     const meUnsignedF = await request('GET', '/api/whoami', { headers: { authorization: 'Bearer ' + unsigned, 'x-lab-build': 'fixed' } });
     check('s13 attack [fixed]: a missing signature is a failure, not a pass', meUnsignedF.status === 401, `${meUnsignedF.status}`);
 
+    // ---- the "fix that fails" build (naive) ---------------------------
+    // Each one looks like a fix in review and is walked past by the episode's
+    // own attack. The fixed build is checked above; this is the middle build.
+    const naiveAbsolute = await request('GET', '/go?next=https://evil.example/phish', { headers: { 'x-lab-build': 'naive' } });
+    const naiveRelative = await request('GET', '/go?next=//evil.example', { headers: { 'x-lab-build': 'naive' } });
+    check('s1 naive: the absolute URL is refused, so it looks fixed', naiveAbsolute.status === 400, `${naiveAbsolute.status}`);
+    check('s1 naive: //evil.example still leaves the site', naiveRelative.status === 302 && naiveRelative.headers.location === '//evil.example', `${naiveRelative.status} -> ${naiveRelative.headers.location}`);
+
+    const naiveApi = await request('GET', '/api/orders/1001', { cookie: bob, headers: { 'x-lab-build': 'naive' } });
+    const naivePage = await request('GET', '/orders/1001', { cookie: bob, headers: { 'x-lab-build': 'naive' } });
+    check('s5 naive: the page is patched', naivePage.status === 404, `${naivePage.status}`);
+    check('s5 naive: the API behind it still leaks alice\'s order', naiveApi.status === 200, `${naiveApi.status}`);
+
+    const naiveSqli = await request('GET', "/api/products/search?q=" + encodeURIComponent("' OR 1=1 --"), { headers: { 'x-lab-build': 'naive' } });
+    check('s7 naive: the quote-escape patch leaves the injection working', JSON.parse(naiveSqli.body).rows.length === 3, `${naiveSqli.status} rows=${JSON.parse(naiveSqli.body).rows.length}`);
+
+    await request('POST', '/api/reviews', { body: { product_id: 2, author: 'visitor', body: '<img src=x onerror=alert(document.cookie)>' } });
+    const naiveXss = await request('GET', '/products/2', { headers: { 'x-lab-build': 'naive' } });
+    check('s8 naive: stripping <script> lets the <img onerror> through', naiveXss.body.includes('<img src=x onerror=alert(document.cookie)>'), 'raw markup');
+
+    const naiveHtml = await upload('evil2.html', 'text/html', '<script>alert(1)</script>', 'naive');
+    const naiveTrav = await upload('../secret.png', 'image/png', png, 'naive');
+    const naiveEscaped = path.join(dataDir, 'secret.png');
+    check('s10 naive: the .html extension is refused', naiveHtml.status === 400, `${naiveHtml.status}`);
+    check('s10 naive: ../secret.png is still a png, so it still escapes the folder',
+      naiveTrav.status === 201 && fs.existsSync(naiveEscaped), `${naiveTrav.status} wrote=${fs.existsSync(naiveEscaped)}`);
+
     // ---- the third-party target ---------------------------------------
     const sam = cookieOf(await target('POST', '/login', { body: { email: 'sam@ticketbox.test', password: 'sam123' } }));
     const ada = cookieOf(await target('POST', '/login', { body: { email: 'ada@ticketbox.test', password: 'ada123' } }));
@@ -202,6 +229,13 @@ module.exports = async function extraChecks({ port, dataDir }) {
     check('target attack: next=//evil.example leaves the site (the class from s1)',
       targetRedirect.status === 302 && targetRedirect.headers.location === '//evil.example',
       `${targetRedirect.status} -> ${targetRedirect.headers.location}`);
+
+    // The measured negative: the fourth sink looks like the same bug and is not.
+    const invoiceControl = await target('GET', '/invoice?id=1', { cookie: sam });
+    check('target control: invoice id 1 downloads', invoiceControl.status === 200 && invoiceControl.body.includes('Invoice 1'), `${invoiceControl.status}`);
+    const invoiceNegative = await target('GET', '/invoice?id=' + encodeURIComponent('../../secret.txt'), { cookie: sam });
+    check('target NEGATIVE: the id is cast to a number, traversal never lands',
+      invoiceNegative.status === 400 && !invoiceNegative.body.includes('payroll'), `${invoiceNegative.status} leaked=${invoiceNegative.body.includes('payroll')}`);
   } finally {
     targetChild.kill();
     await new Promise((r) => setTimeout(r, 150));

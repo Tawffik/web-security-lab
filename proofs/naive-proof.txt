@@ -1,0 +1,105 @@
+
+=== s1 naive: the absolute URL is refused, so the patch looks right
+HTTP/1.1 400 Bad Request
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Blocked · Security Lab</title>
+<link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><a class="brand" href="/">NileShop <small>(teaching lab)</small></a><nav><a href="/login">Log in<
+
+=== s1 naive: //evil.example is not a URL to that check, and it leaves the site
+HTTP/1.1 302 Found
+Location: //evil.example
+Redirecting to //evil.example
+
+=== s1 fixed: the same request
+HTTP/1.1 400 Bad Request
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Blocked · Security Lab</title>
+<link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><a class="brand" href="/">NileShop <small>(teaching lab)</small></a><nav><a href="/login">Log in<
+
+=== s5 naive: the page bob was looking at is patched
+HTTP/1.1 404 Not Found
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Not found · Security Lab</title>
+<link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><a class="brand" href="/">NileShop <small>(teaching lab)</small></a><nav><span class="who">bob@
+
+=== s5 naive: the API behind the page is not
+HTTP/1.1 200 OK
+{
+  "order": {
+    "id": 1001,
+    "tenant_id": 1,
+    "user_id": 1,
+    "product_id": 1,
+    "quantity": 1,
+    "total_cents": 12000,
+    "status": "paid",
+    "address": "12 Nile Street, Cairo"
+  },
+  "build": "naive"
+}
+
+=== s5 fixed: the same API request
+HTTP/1.1 404 Not Found
+{
+  "error": "not found"
+}
+
+=== s7 naive: the quote-escape patch, and the same injection
+HTTP/1.1 200 OK
+{
+  "query": "' OR 1=1 --",
+  "sql": "SELECT id, name, price_cents FROM products WHERE name LIKE '%' OR 1=1 --%'",
+  "rows": [
+    {
+      "id": 1,
+      "name": "Acme Desk Lamp",
+      "price_cents": 12000
+    },
+    {
+      "id": 2,
+      "name": "Acme Noteb
+
+=== s7 fixed: the same term
+HTTP/1.1 200 OK
+{
+  "query": "' OR 1=1 --",
+  "rows": [],
+  "build": "fixed"
+}
+
+=== s8 naive: <script> is stripped, so an <img onerror> gets through
+<img src=x onerror=alert(document.cookie)>
+
+=== s8 fixed: the same review
+&lt;img src=x onerror=alert(document.cookie)&gt;</li
+
+=== s10 naive: the extension is checked, the file name is not
+HTTP/1.1 201 Created
+{
+  "stored": "/tmp/tmp.Y3viYbKvur/secret.png",
+  "url": "/uploads/../secret.png",
+  "bytes": 3,
+  "build": "naive"
+}
+file exists outside the upload folder: /tmp/tmp.Y3viYbKvur/secret.png
+
+=== s10 naive: an .html upload is refused, which is the half that was fixed
+HTTP/1.1 400 Bad Request
+{
+  "error": "only .png, .jpg, .jpeg, .pdf are accepted"
+}
+
+=== s10 fixed: the same ../secret.png
+HTTP/1.1 201 Created
+{
+  "stored": "1bafd59c2841.png",
+  "url": "/uploads/1bafd59c2841.png",
+  "bytes": 3,
+  "build": "fixed"
+}

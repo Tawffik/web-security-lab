@@ -72,6 +72,20 @@ module.exports = function register(router, { lab }) {
     if (!file) return json(ctx.res, 400, { error: 'no file in the form' });
     const mode = lab.mode('s10', ctx.req);
 
+    if (mode === 'naive') {
+      // THE FIX THAT FAILS: the extension allowlist was added, and the client's
+      // file name is still the path. "../secret.png" is a png, so it passes.
+      const ext = path.extname(file.filename).toLowerCase();
+      if (!ALLOWED_EXT.includes(ext)) {
+        return json(ctx.res, 400, { error: 'only ' + ALLOWED_EXT.join(', ') + ' are accepted' });
+      }
+      const target = path.join(UPLOAD_DIR, file.filename);
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.writeFileSync(target, file.data);
+      claimedTypes.set(path.basename(file.filename), file.type);
+      return json(ctx.res, 201, { stored: target, url: '/uploads/' + file.filename, bytes: file.data.length, build: 'naive' });
+    }
+
     if (mode === 'fixed') {
       // Fixed: the client's name is used for one thing only, the extension, and
       // only from the allowlist. The stored name is generated here, and the

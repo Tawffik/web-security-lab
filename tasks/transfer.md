@@ -36,11 +36,30 @@ Do not read `target/server.js` until step 4.
 
 ## What is in there
 
-| Bug | Endpoint | Class | Station |
-|---|---|---|---|
-| 1 | `GET /tickets/:id` | any user reads any ticket, internal note included | s5 |
-| 2 | `GET /search?q=` | the term is reflected as markup | s8 |
-| 3 | `GET /login?next=` | the destination is used as it arrives | s1 |
+| Bug | Endpoint | Class | Station | Carries? |
+|---|---|---|---|---|
+| 1 | `GET /tickets/:id` | any user reads any ticket, internal note included | s5 | yes |
+| 2 | `GET /search?q=` | the term is reflected as markup | s8 | yes |
+| 3 | `GET /login?next=` | the destination is used as it arrives | s1 | yes |
+| 4 | `GET /invoice?id=` | looks like path traversal; the value is cast to a number first | s10 | **no** |
+
+## The fourth sink is the point
+
+You will see four candidates and three findings. The fourth is a measured
+negative, and recording it is part of the exercise: a hunter who reports four
+out of four is wrong about one of them, and a report that says "three carry, one
+does not, here is why" is the one a triage team trusts.
+
+```
+target control:  GET /invoice?id=1                  -> 200 "Invoice 1: 420.00, paid."
+target NEGATIVE: GET /invoice?id=../../secret.txt   -> 400 "Invoice id must be a whole number."
+```
+
+Why it holds: `Number("../../secret.txt")` is `NaN`, and `Number.isInteger` stops
+it before the value can be a path. Nobody wrote a traversal check. The type did
+the work. That is worth saying out loud in the episode: sometimes the missing
+check is missing and it does not matter, because the sink cannot be reached with
+the shape you need.
 
 ## The proof pairs, as executed
 

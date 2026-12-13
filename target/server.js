@@ -12,8 +12,15 @@
 //   1. GET /tickets/:id     -> any logged-in user reads any ticket   (BOLA, s5)
 //   2. GET /search?q=       -> the term is reflected unescaped       (XSS, s8)
 //   3. GET /login?next=     -> the destination is used as it arrives (redirect, s1)
+//
+// And one sink that looks like the fourth bug and is not:
+//   4. GET /invoice?id=     -> the value is cast to an integer before it
+//      reaches the path, so "../../secret.txt" never becomes a path. It is a
+//      measured negative, and the exercise expects you to record it as one.
 const http = require('node:http');
 const crypto = require('node:crypto');
+const fs = require('node:fs');
+const path = require('node:path');
 
 const PORT = Number(process.env.PORT || 4000);
 
@@ -28,6 +35,13 @@ const tickets = [
 ];
 
 const sessions = new Map();
+
+// The invoices the download route serves, and one file it must never reach.
+const INVOICE_DIR = path.join(__dirname, 'data', 'invoices');
+fs.mkdirSync(INVOICE_DIR, { recursive: true });
+fs.writeFileSync(path.join(INVOICE_DIR, '1.txt'), 'Invoice 1: 420.00, paid.\n');
+fs.writeFileSync(path.join(INVOICE_DIR, '2.txt'), 'Invoice 2: 180.00, unpaid.\n');
+fs.writeFileSync(path.join(__dirname, 'data', 'secret.txt'), 'INTERNAL: payroll export, do not share.\n');
 
 const page = (title, body) => `<!doctype html>
 <html><head><meta charset="utf-8"><title>${title} · TicketBox</title>
@@ -101,7 +115,8 @@ const server = http.createServer(async (req, res) => {
   if (url.pathname === '/tickets') {
     if (!user) return redirect(302, '/login');
     const mine = tickets.filter((t) => t.user_id === user.id);
-    return send(200, page('Your tickets', `<ul>${mine.map((t) => `<li><a href="/tickets/${t.id}">${t.subject}</a></li>`).join('')}</ul>`));
+    return send(200, page('Your tickets', `<ul>${mine.map((t) => `<li><a href="/tickets/${t.id}">${t.subject}</a></li>`).join('')}</ul>
+      <p>Invoices: <a href="/invoice?id=1">1</a> · <a href="/invoice?id=2">2</a></p>`));
   }
 
   if (url.pathname.startsWith('/tickets/')) {
@@ -120,6 +135,20 @@ const server = http.createServer(async (req, res) => {
     // BUG 2: the term is placed in the page as markup.
     return send(200, page('Search', `<p>No results for <strong>${q}</strong>.</p>
       <form method="get" action="/search"><input name="q"><button>Search</button></form>`));
+  }
+
+  // SINK 4, the negative. The value is a number by the time it is used, so the
+  // path cannot be steered. Try ?id=../../secret.txt and record what you get.
+  if (url.pathname === '/invoice') {
+    if (!user) return redirect(302, '/login');
+    const id = Number(url.searchParams.get('id'));
+    if (!Number.isInteger(id) || id < 1) {
+      return send(400, page('Invoice', '<p>Invoice id must be a whole number.</p>'));
+    }
+    const file = path.join(INVOICE_DIR, id + '.txt');
+    if (!fs.existsSync(file)) return send(404, page('Invoice', '<p>No such invoice.</p>'));
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end(fs.readFileSync(file));
   }
 
   if (url.pathname === '/logout') {
