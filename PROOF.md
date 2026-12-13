@@ -1,17 +1,18 @@
-# Proof — stations 1 and 2, both builds
+# Proof — every station, both builds
 
 Every line below was produced by running the app in this repo, not written by
-hand. Node v22.24.0, Linux, 13 December 2026. The full transcript is
-`proofs/s1-s2-proof.txt`; regenerate it with:
+hand. Node v22.24.0, Linux, 13 December 2026.
 
-```bash
-bash scripts/proof-s1-s2.sh
-```
+Two transcripts, two scripts, each one starting its own server on a throwaway
+database so it never touches the data in your browser:
 
-The script starts its own server on port 3200 with a throwaway database, so it
-does not touch the data in your browser. `x-lab-build: vuln|fixed` chooses which
-build answers each request, which is why the control and the attack can sit two
-lines apart in one terminal.
+| Stations | Script | Transcript |
+|---|---|---|
+| 1 and 2 | `bash scripts/proof-s1-s2.sh` | `proofs/s1-s2-proof.txt` |
+| 10 to 13, plus the target | `bash scripts/proof-s10-s13.sh` | `proofs/s10-s13-proof.txt` |
+
+`x-lab-build: vuln|fixed` chooses which build answers each request, which is why
+the control and the attack can sit two lines apart in one terminal.
 
 ---
 
@@ -109,17 +110,128 @@ quantity rule is repeated on the server, and `price_cents` is never read.
 
 ---
 
-## The other seven stations
+## Stations 10 to 13, and the target app
 
-They are built and they are proved, by `npm test`, which runs every control and
-every attack against both builds and prints one line each. On this checkout:
+Same method, run the same way. Regenerate with:
+
+```bash
+bash scripts/proof-s10-s13.sh
+```
+
+Full transcript in `proofs/s10-s13-proof.txt`.
+
+### s10 — file upload
 
 ```
-59/59 passed
+=== s10 control (vulnerable): a normal png
+201 {"stored": ".../uploads/photo.png", "url": "/uploads/photo.png", "claimed_type": "image/png"}
+=== s10 control (vulnerable): the uploaded file is served inline
+200  Content-Type: image/png
+
+=== s10 attack A (vulnerable): an .html upload, served as a page on this origin
+201 {"stored": ".../uploads/evil.html", "claimed_type": "text/html"}
+200  Content-Type: text/html
+<script>alert(document.cookie)</script>
+
+=== s10 attack A (fixed): the extension is refused
+400 {"error": "only .png, .jpg, .jpeg, .pdf are accepted"}
+
+=== s10 attack B (vulnerable): filename ../secret.txt writes outside the upload folder
+201 {"stored": ".../secret.txt", "url": "/uploads/../secret.txt"}
+file exists at the data root: .../secret.txt
+
+=== s10 attack B (fixed): the same filename
+400 {"error": "only .png, .jpg, .jpeg, .pdf are accepted"}
 ```
 
-The stations with the largest findings — s5 (BOLA, BFLA, tenant break) and s7
-(SQL injection, SSRF, path traversal) — have their proof pairs written out as
-commands in `tasks/s5.md` and `tasks/s7.md`. They are not reproduced here
-because the brief was the first two features; the automated run covers them, and
-`npm test` is the check that they still hold after any change.
+### s11 — WebSocket
+
+```
+=== s11 control (vulnerable): bob subscribes to orders:2001 with the right Origin
+101 {"type":"subscribed","channel":"orders:2001","messages":[{"text":"Order 2001: new"},
+     {"text":"Ship to: 48 Harbour Road, Alexandria"}]}
+
+=== s11 attack A (vulnerable): the same socket from https://evil.example
+status 101 {"type":"subscribed","channel":"orders:2001", ... same order data ...}
+
+=== s11 attack A (fixed): the handshake is refused
+status 403
+
+=== s11 attack B (vulnerable): bob subscribes to alice's channel orders:1001
+{"type":"subscribed","channel":"orders:1001","messages":[{"text":"Order 1001: paid"},
+ {"text":"Ship to: 12 Nile Street, Cairo"}]}
+
+=== s11 attack B (fixed): the channel has an owner
+{"type":"error","message":"not your channel"}
+```
+
+### s12 — GraphQL
+
+```
+=== s12 control (vulnerable): a normal query
+200 {"data":{"product":{"name":"Acme Desk Lamp","price_cents":12000}}}
+
+=== s12 attack A (vulnerable): bob asks for alice (user id 1)
+200 {"data":{"user":{"email":"alice@acme.test","password_hash":"scrypt$59a67464...a818626"}}}
+
+=== s12 attack A (fixed): the same query
+200 {"data":{"user":null}}
+
+=== s12 attack B (vulnerable): the client asks for its own password hash
+200 {"data":{"viewer":{"email":"bob@globex.test","password_hash":"scrypt$5ed511ff...96e224f"}}}
+
+=== s12 attack B (fixed): password_hash is not in the shape
+200 {"data":{"viewer":{"email":"bob@globex.test"}}}
+```
+
+### s13 — JWT
+
+```
+=== s13 control (vulnerable): a real token reads its own subject
+200 {"claims":{"sub":2,"email":"bob@globex.test","role":"user","exp":...},
+     "user":{"id":2,"email":"bob@globex.test"}}
+
+=== s13 attack A (vulnerable): alg none, sub 1 (alice)
+200 {"claims":{"sub":1,"email":"alice@acme.test","role":"admin"},
+     "user":{"id":1,"email":"alice@acme.test","role":"admin"}}
+
+=== s13 attack A (fixed): the same forged token
+401 {"error": "invalid token"}
+
+=== s13 attack B (vulnerable): the signature removed from a real token
+200 {"claims":{"sub":2,...},"user":{"id":2,...}}
+
+=== s13 attack B (fixed): the same token
+401 {"error": "invalid token"}
+```
+
+### The target app (TicketBox, `npm run target`)
+
+```
+=== target control: sam reads his own ticket 1
+200 <title>Invoice for March is wrong · TicketBox</title>
+
+=== target attack: ada reads sam's ticket 1
+200
+Internal note: Refund approved by finance, do not mention in public reply.
+
+=== target attack: the search term is reflected as markup
+200
+<strong><script>alert(1)</script></strong>
+
+=== target attack: next=//evil.example leaves the site
+302 Location: //evil.example
+```
+
+## Everything else
+
+Every station's control and attack is also asserted by `npm test`, which runs the
+whole set against both builds on a throwaway database, plus the target app on
+its own port. On this checkout:
+
+```
+87/87 passed
+```
+
+That is the check that the earlier episodes still hold after any change: if a
+line fails, the build is broken, and the line names the station.
