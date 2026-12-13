@@ -500,3 +500,25 @@ is a record with this shape:
   card.
 - **The 45 % floor and the 40 ms bar are decisions.** They are flags because
   they are the standards, not properties of the file.
+
+## live-gate 1.2.2 (13 December 2026)
+
+1.2.2 is canonical. 1.2.1 is its parent; 1.2.0, 1.1.1 and 1.1.0 are history. Package
+`live-gate-1.2.2.tar.gz`, gate.py md5 `20234f23`, 1007 lines, 90 unit tests.
+
+- **The lead guard.** `--beatspec <path to beatspec.mjs>` makes the gate read the build's
+  `LEAD` and fail sync when it differs from the standard's 0.20 s. The lead is not added to
+  the sync reference: the reference is the timeline's declared start, which is what section 7
+  defines a row to be, and the ep-good fixture speaks on exactly those starts. A build that
+  places a line at start + lead is placing it late, and the gate says so.
+- **Requirement, not a suggestion: whatever invokes the gate in production must pass
+  `--beatspec`.** Without it the guard does not run and says so in the sync summary, so a
+  pipeline that omits the flag skips the guard silently. Ad-hoc runs may omit it; the
+  estate's own runner may not.
+- **`--transcriber mock:<words.json>` now works.** It had never worked: gate.py called
+  `sync.load_mock_words`, which does not exist (`sync.py` defines `load_mock_transcript`), so
+  the AttributeError was caught as "transcription failed" and sync reported a verdict instead
+  of a cause. Sync can now be verified on a box without whisper.
+- **A listed failure now fails the check.** `_sync_check` built its verdict from the aligner's
+  failures and the unjoined lines only, so anything else appended to `fails` was printed and
+  passed. The verdict now includes them.
