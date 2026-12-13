@@ -113,6 +113,53 @@ module.exports = async function extraChecks({ port, dataDir }) {
     check('build map: every station without one refuses the naive label instead of answering as vuln',
       undeclaredOpen.length === 0, undeclaredOpen.join(',') || 'no station passes the label through');
 
+    // ---- the combined requests: one request carrying two conditions ------
+    // Each pair asks the request the station's two conditions share, not the two
+    // requests it teaches side by side. A failure here is a finding, not a broken
+    // test: it means the build does not hold the two conditions together.
+    const s1c = await request('GET', '/go?next=' + encodeURIComponent('//evil.example'), { headers: { 'x-lab-build': 'naive' } });
+    check('s1 combined [naive]: a scheme-relative next passes the naive scheme test and leaves the site',
+      s1c.status === 302 && s1c.headers.location === '//evil.example', `${s1c.status} -> ${s1c.headers.location}`);
+    const s1cF = await request('GET', '/go?next=' + encodeURIComponent('//evil.example'), { headers: { 'x-lab-build': 'fixed' } });
+    check('s1 combined [fixed]: the same value is refused, so the parse is the check and not the prefix',
+      s1cF.status === 400, `${s1cF.status}`);
+
+    const s2c = await request('POST', '/checkout', { cookie: bob, headers: { 'x-lab-build': 'vuln' }, body: { product_id: 1, quantity: 500, price_cents: 100 } });
+    check('s2 combined [vuln]: one body with a quantity the page forbids and a price the client chose',
+      s2c.status === 201 && JSON.parse(s2c.body).total_cents === 50000, `${s2c.status} total=${s2c.status === 201 ? JSON.parse(s2c.body).total_cents : '-'}`);
+    const s2cF = await request('POST', '/checkout', { cookie: bob, headers: { 'x-lab-build': 'fixed' }, body: { product_id: 1, quantity: 500, price_cents: 100 } });
+    check('s2 combined [fixed]: the same body is refused before either condition is read',
+      s2cF.status === 400, `${s2cF.status} ${String(s2cF.body).replace(/\s+/g, ' ').slice(0, 80)}`);
+
+    const s3c = await request('POST', '/dashboard', { cookie: bob, headers: { 'x-lab-build': 'vuln', 'X-Original-URL': '/staff' } });
+    check('s3 combined [vuln]: POST with the routing header reaches the staff page',
+      s3c.status === 200 && String(s3c.body).includes('Staff area'), `${s3c.status} staff=${String(s3c.body).includes('Staff area')}`);
+    const s3cF = await request('POST', '/dashboard', { cookie: bob, headers: { 'x-lab-build': 'fixed', 'X-Original-URL': '/staff' } });
+    check('s3 combined [fixed]: neither the method nor the header walks past the gate',
+      !String(s3cF.body).includes('Staff area'), `${s3cF.status} staff=${String(s3cF.body).includes('Staff area')}`);
+
+    const s9c = await request('GET', '/api/import?url=notaurl', { headers: { 'x-lab-build': 'vuln' } });
+    check('s9 combined [vuln]: an error response carries the stack and the build header together',
+      s9c.status === 500 && /\n\s+at /.test(String(s9c.body)) && Boolean(s9c.headers['x-powered-by']),
+      `${s9c.status} stack=${/\n\s+at /.test(String(s9c.body))} header=${s9c.headers['x-powered-by'] || '-'}`);
+    const s9cF = await request('GET', '/api/import?url=notaurl', { headers: { 'x-lab-build': 'fixed' } });
+    // The fixed build refuses the bad URL before it throws, so the status differs
+    // from vuln's 500 and that is the point: no error, no stack, no announcement.
+    check('s9 combined [fixed]: the same request produces no stack and no build announcement',
+      !/\n\s+at /.test(String(s9cF.body)) && !s9cF.headers['x-powered-by'],
+      `${s9cF.status} stack=${/\n\s+at /.test(String(s9cF.body))} header=${s9cF.headers['x-powered-by'] || '-'}`);
+
+    const s10c = await upload('combined.png', 'text/html', '<h1>served as a page</h1>', 'naive');
+    const s10cGet = await request('GET', JSON.parse(s10c.body).url, { headers: { 'x-lab-build': 'naive' } });
+    check('s10 combined [naive]: a png-named upload claiming text/html is stored and served as a page',
+      s10c.status === 201 && String(s10cGet.headers['content-type']).includes('text/html'),
+      `${s10c.status} then ${s10cGet.status} ${s10cGet.headers['content-type']}`);
+    const s10cF = await upload('combined.png', 'text/html', '<h1>served as a page</h1>', 'fixed');
+    const s10cFGet = s10cF.status === 201 ? await request('GET', JSON.parse(s10cF.body).url, { headers: { 'x-lab-build': 'fixed' } }) : null;
+    check('s10 combined [fixed]: the name and the claimed type are both the server\'s decision',
+      s10cF.status === 201 && s10cFGet && String(s10cFGet.headers['content-type']) === 'application/octet-stream',
+      `${s10cF.status} then ${s10cFGet ? s10cFGet.headers['content-type'] : '-'}`);
+
     // ---- s10: file upload ---------------------------------------------
     const png = Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex');
     const controlV = await upload('photo.png', 'image/png', png, 'vuln');
@@ -167,6 +214,13 @@ module.exports = async function extraChecks({ port, dataDir }) {
     const wsChannelF = await ws.connect({ port, headers: { Origin: originOk, Cookie: bob, 'x-lab-build': 'fixed' }, message: { subscribe: 'orders:1001' } });
     check('s11 attack [fixed]: the channel has an owner', wsChannelF.text.includes('not your channel'), wsChannelF.text.slice(0, 80));
 
+    const wsCombined = await ws.connect({ port, headers: { Origin: 'https://evil.example', Cookie: bob, 'x-lab-build': 'vuln' }, message: { subscribe: 'orders:1001' } });
+    check('s11 combined [vuln]: a foreign origin reaches alice\'s channel on one socket',
+      wsCombined.status === 101 && wsCombined.text.includes('Ship to'), `${wsCombined.status} ${wsCombined.text.slice(0, 60)}`);
+    const wsCombinedF = await ws.connect({ port, headers: { Origin: 'https://evil.example', Cookie: bob, 'x-lab-build': 'fixed' }, message: { subscribe: 'orders:1001' } });
+    check('s11 combined [fixed]: the handshake and the channel are both refused for a foreign origin',
+      wsCombinedF.status === 403, `${wsCombinedF.status} ${wsCombinedF.text.slice(0, 60)}`);
+
     // ---- s12: GraphQL --------------------------------------------------
     const gqlControl = await request('POST', '/graphql', { cookie: bob, headers: { 'x-lab-build': 'vuln' }, body: { query: '{ product(id: 1) { name price_cents } }' } });
     const gqlControlF = await request('POST', '/graphql', { cookie: bob, headers: { 'x-lab-build': 'fixed' }, body: { query: '{ product(id: 1) { name price_cents } }' } });
@@ -201,6 +255,14 @@ module.exports = async function extraChecks({ port, dataDir }) {
       meNone.status === 200 && noneUser === 'alice@acme.test', `${meNone.status} ${noneUser}`);
     const meNoneF = await request('GET', '/api/whoami', { headers: { authorization: 'Bearer ' + noneToken, 'x-lab-build': 'fixed' } });
     check('s13 attack [fixed]: alg none is refused', meNoneF.status === 401, `${meNoneF.status}`);
+
+    const expiredNone = `${b64url({ alg: 'none', typ: 'JWT' })}.${b64url({ sub: 1, email: 'alice@acme.test', exp: 0 })}.`;
+    const meExpired = await request('GET', '/api/whoami', { headers: { authorization: 'Bearer ' + expiredNone, 'x-lab-build': 'vuln' } });
+    check('s13 combined [vuln]: a forged token whose expiry passed in 1970 is still honoured',
+      meExpired.status === 200 && JSON.parse(meExpired.body).user.email === 'alice@acme.test', `${meExpired.status}`);
+    const meExpiredF = await request('GET', '/api/whoami', { headers: { authorization: 'Bearer ' + expiredNone, 'x-lab-build': 'fixed' } });
+    check('s13 combined [fixed]: the same token is refused, so expiry is read and not decoration',
+      meExpiredF.status === 401, `${meExpiredF.status}`);
 
     const unsigned = bobToken.split('.').slice(0, 2).join('.') + '.';
     const meUnsigned = await request('GET', '/api/whoami', { headers: { authorization: 'Bearer ' + unsigned, 'x-lab-build': 'vuln' } });

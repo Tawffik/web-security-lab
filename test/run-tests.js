@@ -164,6 +164,12 @@ async function main() {
     const dashF = await request('GET', '/dashboard', { cookie: pendingF, headers: { 'x-lab-build': 'fixed' } });
     check('s4 attack [vuln]: /dashboard opens while the code is still owed', dashV.status === 200 && dashV.body.includes('Second factor owed: <strong>yes'), `${dashV.status}`);
     check('s4 attack [fixed]: /dashboard sends you back to the code', dashF.status === 303 && dashF.headers.location === '/mfa', `${dashF.status} -> ${dashF.headers.location}`);
+    const apiV = await request('GET', '/api/orders/1001', { cookie: pendingV, headers: { 'x-lab-build': 'vuln' } });
+    check('s4 combined [vuln]: the pending session reads an order through the API while the page refuses it',
+      apiV.status === 200, `${apiV.status}`);
+    const apiF = await request('GET', '/api/orders/1001', { cookie: pendingF, headers: { 'x-lab-build': 'fixed' } });
+    check('s4 combined [fixed]: the page and the API read the same identity, so the pending session is refused on both',
+      apiF.status === 401 || apiF.status === 403, `${apiF.status}`);
 
     await request('POST', '/reset/request', { body: { email: 'alice@acme.test' } });
     const token = await lastCode('Token');
