@@ -46,7 +46,7 @@ def draw(screen, cols, rows, t, end_of_tape):
     d.rounded_rectangle([P_X0, P_Y0, P_X1, P_Y1], radius=18, fill=PANEL, outline=EDGE, width=2)
     d.line([P_X0, P_Y0 + BAR, P_X1, P_Y0 + BAR], fill=EDGE, width=2)
     tf = ImageFont.truetype(SANS, 21)
-    tag = "bash  ·  localhost:3000" + (("  ·  " + GRID_TAG) if GRID_TAG else "")
+    tag = CAPTION if CAPTION else ("bash  ·  localhost:3000" + (("  ·  " + GRID_TAG) if GRID_TAG else ""))
     d.text((P_X0 + PAD, P_Y0 + 14), tag, font=tf, fill=DIM)
     cw = (P_X1 - P_X0 - 2 * PAD) / cols
     ch = CH
@@ -87,6 +87,7 @@ def draw(screen, cols, rows, t, end_of_tape):
 
 ROWS = 20          # the series grid, rows of terminal on the canvas
 GRID_TAG = ""      # set only by the declared exception, and drawn on the frame
+CAPTION = ""       # --caption overrides the drawn tag: name what the viewer sees, no metrics
 
 
 def selftest():
@@ -139,8 +140,9 @@ def main():
     ap.add_argument("--grid", type=int, help="declared grid: 34 sets the section 6 exception")
     ap.add_argument("--box-y1", type=int, help="bottom edge of the panel box")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--caption", help="override the tag drawn on the frame; name the tool and the state, no metrics")
     a = ap.parse_args()
-    global CH, P_Y1, ROWS, GRID_TAG
+    global CH, P_Y1, ROWS, GRID_TAG, CAPTION
     if a.ch:
         CH = a.ch
     if a.grid:
@@ -150,6 +152,8 @@ def main():
             CH, ROWS, GRID_TAG = 40, 20, ""
         else:
             ap.error("--grid takes 40 (the standard) or 34 (the declared proxy exception)")
+    if a.caption:
+        CAPTION = a.caption
     if a.box_y1:
         P_Y1 = a.box_y1
     if a.selftest:
