@@ -126,13 +126,20 @@ The two numbers that were rejected, and why:
 character line is bad style in the file, not only in the video, so the fix belongs
 in the code. The grid does not bend for it.
 
-**The one declared exception, and the rule that governs it.** The exception is
-glyph size, not rows. A tool that needs all twenty rows and still has to show its
-own chrome may drop the glyph size to the largest that fits the panel box. The
-mitmproxy beat is the case that forced this: it draws twenty rows of interface and
-is shot below the series 33 px, and its width is measured on the frame rather
-than computed from an advance, because the arithmetic only holds for the face and
-size actually used.
+**The one declared exception, and the rule that governs it.** The exception is the
+**row step**, not the glyph. A tool that needs all twenty rows and still has to show
+its own chrome may reduce the row step, and the glyph follows from the column width
+at that step. The mitmproxy beat is the case that forced this: it draws twenty rows
+of interface, so its step is 34 px rather than 40, and at 80 columns a 34 px step
+gives a 25 px glyph. That glyph is below the series size, and it is exactly why the
+beat declares its grid on the frame.
+
+The distinction matters because a 34 px glyph cannot be drawn at 80 columns at all.
+The column width allows a 33 px glyph, so a 34 px glyph on a 34 px step overlaps the
+row above it: the lane built it to see, and measured the highlight of one line
+running five pixels into the text of the next. That is not a tight grid, it is a
+broken one.
+
 Three conditions hold, and they are what keeps this an exception rather than a
 licence:
 
@@ -140,11 +147,11 @@ licence:
   width as everywhere else in the series;
 - the beat **declares its grid** in the tag, so the exception is visible on the
   frame and in the reference table, not silent;
-- the glyph size stays inside the band 34 to 40 px, which is the range that reads
-  on a phone at 1x.
+- the **row step** stays inside the band 34 to 40 px, which is the range that reads
+  on a phone at 1x. The band is a band on the step, not on the glyph.
 
-If a tool cannot draw inside 34 px at 80 columns, it does not get a bigger frame.
-It gets a different framing: a crop of its output, or the app's own window.
+If a tool cannot draw inside a 34 px step at 80 columns, it does not get a bigger
+frame. It gets a different framing: a crop of its output, or the app's own window.
 
 **The font is set explicitly in the render config, and the frame is measured.**
 A take rendered in the wrong font draws 80 columns about 15 per cent wider than
@@ -663,6 +670,24 @@ short. That is the trims, not a defect. The arithmetic above is what turns it fr
 a rebuild into a two-minute answer, and the rule below is what makes the
 arithmetic possible.
 
+### A beat's parts are frame counts, not durations
+
+**Each part of a beat is rendered at an exact frame boundary, and the last part
+absorbs the rounding difference, so the parts sum to the beat.** Rounding each part
+on its own lets three parts of a four part beat sum to three frames less than the
+beat they compose: a tenth of a second of drift inside a single beat, which looks
+exactly like a sync fault.
+
+This is the same class as the speech clock: a length that does not add up unless you
+know which unit it is counted in, and seconds are the wrong unit for a picture.
+
+**And a false failure is as dangerous as a missed one.** The sync gate's first read
+of a rebuilt episode reported a beat at -100 ms. The beat was correct. The timeline
+stored a beat start to three decimals, 35.133 where the frame boundary is 35.1333,
+so three frames fell out of the span. The fix is that spans snap to the frame grid.
+A gate that reports a false failure sends somebody to re-cut a correct file, which
+is why this sits beside the gate's own definition rather than in a footnote.
+
 ### A beat reports the parts of its length
 
 **Any beat whose length is not obviously the sum of its parts reports the file
@@ -815,6 +840,8 @@ sections 4 to 6.
 | 9.5 characters a second, one second tail | the measured setting, chosen against the viewer's report that the episodes were too fast |
 | a beat's length is its speech plus the gaps plus lead and tail, not the sum of its files | measured: trims of 0.43 to 0.79 s across seven clips, and a 3.03 s shortfall against the file sum that is the trims |
 | the set has two clocks, speech-clocked assembled beats and file-clocked single-WAV beats | stated, and reconciled by a 0.20 s lead and a 0.30 s tail |
+| a beat's parts sum to the beat only if each part snaps to the frame grid | measured: three parts of a four part beat summed three frames short when rounded independently |
+| a 34 px glyph cannot be drawn at 80 columns | measured: the column width allows a 33 px glyph, and a 34 px glyph on a 34 px step ran five pixels into the next row |
 | a wire edit typed at 26 characters a second is unreadable; 9.5 is legible | measured: the payload was on screen 0.2 s at 26, 1.1 s at 9.5 |
 | a proxy's two-pane layout needs all twenty rows | measured: at 80 by 17 the body pane draws over the footer; at 80 by 20 it is clean |
 | four to six minutes per episode, station or foundation, with no long station format | judgement, from the beat cost in section 4 at 9.5 characters a second |
