@@ -28,7 +28,28 @@ function safeNext(next) {
     return null;
   }
   if (parsed.origin !== base) return null;         // anything that resolved off-site
-  return parsed.pathname + parsed.search + parsed.hash;
+
+  // THE VALUE THAT ARRIVES IS NOT THE VALUE THAT LEAVES. The parser resolves dot
+  // segments, so "/..//evil.example" is judged as an on-site URL and then handed
+  // back as the pathname "//evil.example", which a browser reads as
+  // scheme-relative and sends to evil.example. Judging the input cannot catch
+  // that, because the input and the output mean different things.
+  //
+  // So the guard refuses a resolved pathname that a browser would read as
+  // protocol-relative, and then re-resolves the exact string it is about to
+  // return and refuses that too if it does not land on this origin. The check
+  // belongs here, in the guard, so that every route that asks this question
+  // inherits it rather than each call site remembering to re-check.
+  if (parsed.pathname.startsWith('//')) return null;
+  const safe = parsed.pathname + parsed.search + parsed.hash;
+  let again;
+  try {
+    again = new URL(safe, base);
+  } catch {
+    return null;
+  }
+  if (again.origin !== base) return null;          // the string we would send moved
+  return safe;
 }
 
 module.exports = function register(router, { lab }) {
