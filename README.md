@@ -122,9 +122,8 @@ npm test
 
 That starts its own server on port 3100 with a throwaway database, starts the
 target app on 4100, then runs every control and every attack against both builds
-and prints a PASS/FAIL line for each. On a clean checkout it prints
-`110/110 passed`. If a line fails, the
-build is broken; the test names the feature and the expectation.
+and prints a PASS/FAIL line for each, then the total it ran. If a line fails,
+the build is broken; the test names the feature and the expectation.
 
 There are also shell versions, written as the commands you would type on camera:
 
@@ -290,7 +289,7 @@ click.
 Built and running: fourteen features, each with a vulnerable and a fixed build,
 eight with a naive build as well, the lab panel, the fake inbox, the seed, the
 third-party target (three sinks that carry, one that does not), and the
-automated proof pairs (`npm test` → 110/110).
+automated proof pairs (`npm test`).
 
 Not built yet, and named here so it is not mistaken for done:
 
@@ -318,6 +317,33 @@ Not built yet, and named here so it is not mistaken for done:
   separate ports, and neither is a production server.
 
 ---
+
+### Known defect: the wallet tool's amount is cents in and pounds out
+
+Found on 13 December while shooting the station 14 take, and not fixed because
+eight lanes hold this tree and a unit change plus a test change is a
+redistribution.
+
+`src/features/s14.js` line 159 reads `amount` from the tool's arguments and
+lines 163 and 164 subtract it straight from `balance_cents`, so the request is
+in cents. Line 166 answers with `amount: money(amount)`, and `money` at line 119
+divides by 100, so the response is in pounds. `wallet_balance` also answers in
+pounds, from `money(row.balance_cents)`.
+
+Measured on a fresh seed, bob's wallet at 120000 cents:
+
+| amount sent | response amount | balance before | balance after | arithmetic |
+|---|---|---|---|---|
+| 100 | 1 | 1200 | 1199 | 120000 - 100 = 119900 |
+| 10000 | 100 | 1200 | 1100 | 120000 - 10000 = 110000 |
+| 30000 | 300 | 1200 | 900 | 120000 - 30000 = 90000 |
+
+No single request makes the three numbers agree in one unit, because the
+balance tool can only answer in pounds. The suite already blesses cents on the
+way in: `test/checks-extra.js` line 311 sends `amount: 1000` and line 313
+asserts `afterMove === beforeMove - 10`. So the field that disagrees is the
+response's, and the fix belongs in a commit that changes line 166 and the check
+that reads it together.
 
 ## 8. If something goes wrong
 
