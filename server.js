@@ -172,10 +172,16 @@ function endSession(res, sid) {
 function buildContext(req, res, body, raw) {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   const { sid, session } = sessionFor(req);
-  let user = null;
-  if (session) {
-    user = db.prepare('SELECT id, tenant_id, email, role FROM users WHERE id = ?').get(session.userId) || null;
-  }
+  // A session that still owes its second factor is not an identity yet. The
+  // fixed build resolves no user for it, so every handler that asks "who is
+  // this" gets nothing wherever it asks, instead of each route remembering to
+  // check the flag. The vulnerable build hands the identity out anyway.
+  const owesFactor = Boolean(session && session.mfaPending && !session.authenticated);
+  const pendingIsIdentity = owesFactor && lab.quiet('s4', req) !== 'fixed';
+  const row = session
+    ? db.prepare('SELECT id, tenant_id, email, role FROM users WHERE id = ?').get(session.userId) || null
+    : null;
+  const user = session && (!owesFactor || pendingIsIdentity) ? row : null;
   return {
     req, res, url,
     method: req.method,
@@ -184,6 +190,8 @@ function buildContext(req, res, body, raw) {
     body: body || {},
     raw: raw || null,          // the bytes, for multipart uploads (station 10)
     sid, session, user,
+    pendingFactor: owesFactor,   // true while the session owes its second factor
+    pendingUser: owesFactor ? row : null,  // who it will be, once it has paid
     db, lab, outbox, sessions,
     startSession: (userId, extra) => startSession(res, req, userId, extra),
     endSession: () => endSession(res, sid)

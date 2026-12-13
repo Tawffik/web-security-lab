@@ -76,13 +76,14 @@ module.exports = function register(router, { db, lab, outbox }) {
 
   router.get('/mfa', (ctx) => {
     if (!ctx.session) return redirect(ctx.res, 303, '/login');
+    // The one page that exists to serve a session that is not an identity yet.
     html(ctx.res, 200, page('Second factor', `
       <h1>Enter the code</h1>
       <p>The code was "sent" to the fake inbox: <a href="/lab/outbox">/lab/outbox</a>.</p>
       <form method="post" action="/mfa">
         <label>Code <input name="code" inputmode="numeric"></label>
         <button>Continue</button>
-      </form>`, ctx.user));
+      </form>`, ctx.user || ctx.pendingUser));
   });
 
   router.post('/mfa', (ctx) => {
@@ -103,11 +104,13 @@ module.exports = function register(router, { db, lab, outbox }) {
 
   // A page that only opens for a fully authenticated session.
   router.get('/dashboard', (ctx) => {
-    if (!ctx.user) return redirect(ctx.res, 303, '/login');
-    const pending = !ctx.session.authenticated;
-    if (pending && lab.mode('s4', ctx.req) === 'fixed') {
+    // A pending session has no identity now, so the page that would send it back
+    // to the code page has to answer before the login redirect does.
+    if (ctx.pendingFactor && lab.mode('s4', ctx.req) === 'fixed') {
       return redirect(ctx.res, 303, '/mfa');
     }
+    if (!ctx.user) return redirect(ctx.res, 303, '/login');
+    const pending = ctx.session && !ctx.session.authenticated;
     // VULNERABLE: a session that still owes a second factor is treated as logged in.
     const orders = db.prepare('SELECT id, total_cents, status FROM orders WHERE user_id = ?').all(ctx.user.id);
     html(ctx.res, 200, page('Dashboard', `
