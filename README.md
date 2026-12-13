@@ -1,4 +1,4 @@
-# Security Lab — one app, fourteen features, two builds each
+# Security Lab — one app, fourteen features, two or three builds each
 
 This is the app the series builds. It is a small shop called NileShop, and it
 grows one feature per episode. Every feature ships as a **vulnerable** build and
@@ -117,7 +117,7 @@ proves.
 ## 4. The features
 
 The order is the order the series adds them. Stations 1 to 9 are the original
-nine; 10 to 13 are the later classes the plan's mapping puts after them. Each one is a file in
+nine; 10 to 14 are the later classes the plan's mapping puts after them. Each one is a file in
 `src/features/`, and each one carries its vulnerable and fixed branch next to
 each other, with a comment naming the missing check.
 
