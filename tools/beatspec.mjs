@@ -139,10 +139,23 @@ spec.beats.forEach((beat, i) => {
   const over = durs.reduce((a, x) => a + x, 0) - target;
   if (over > 0.02) durs[durs.length - 1] -= over;
 
+  // Frame counts, not durations, are what a segment actually is. Rounding each
+  // part on its own let the errors add up: a four part beat came out three
+  // frames short and the sync gate caught it at -100 ms. So the beat's total
+  // frames are fixed first, each part takes its own rounded share, and the last
+  // part absorbs the difference. Every part is then rendered at an exact frame
+  // boundary and the parts sum to the beat.
+  const wantFrames = Math.max(1, Math.round(Math.min(target, durs.reduce((a, x) => a + x, 0)) * FPS));
+  const partFrames = durs.map((d) => Math.max(1, Math.round(d * FPS)));
+  const sumFrames = partFrames.reduce((a, x) => a + x, 0);
+  partFrames[partFrames.length - 1] += wantFrames - sumFrames;
+  if (partFrames[partFrames.length - 1] < 1) partFrames[partFrames.length - 1] = 1;
+  const dursFrames = partFrames.map((f) => f / FPS);
+
   const parts = [];
   srcs.forEach((src, k) => {
     const partMp4 = path.join(outDir, `seg${String(i).padStart(2, '0')}_p${k}.mp4`);
-    renderSource(src, durs[k], partMp4, `seg${String(i).padStart(2, '0')}_p${k}`);
+    renderSource(src, dursFrames[k], partMp4, `seg${String(i).padStart(2, '0')}_p${k}`);
     parts.push(partMp4);
   });
   const mp4 = path.join(outDir, `seg${String(i).padStart(2, '0')}.mp4`);
