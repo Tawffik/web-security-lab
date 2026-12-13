@@ -20,7 +20,11 @@ const FEATURES = [
   { id: 's6', name: 'Business logic', attack: 'Negative quantity, mass assignment' },
   { id: 's7', name: 'API and database', attack: 'SQL injection, SSRF, path traversal' },
   { id: 's8', name: 'Client-side security', attack: 'Stored XSS, prototype pollution' },
-  { id: 's9', name: 'Hunting workflow', attack: 'Information disclosure' }
+  { id: 's9', name: 'Hunting workflow', attack: 'Information disclosure' },
+  { id: 's10', name: 'File upload', attack: 'Filename traversal, uploaded HTML served inline' },
+  { id: 's11', name: 'WebSocket', attack: 'No Origin check, no per-channel authorization' },
+  { id: 's12', name: 'GraphQL', attack: 'Object access by id, field-level over-exposure' },
+  { id: 's13', name: 'JWT', attack: 'alg:none, missing signature, no expiry' }
 ];
 
 function readConfig() {
