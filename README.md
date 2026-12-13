@@ -177,6 +177,8 @@ src/db.js              the schema and the seed, as plain SQL.
 src/util.js            hashing, cookies, HTML escaping, body reading.
 src/http.js            response helpers and the one page layout.
 src/features/s1..s13.js one feature per file, both builds in it.
+src/mitigations.js     the edge control layer the pipeline turns on and off.
+mitigations.json       the rules it writes. Empty by default.
 target/server.js       TicketBox, the deliberately vulnerable third-party app.
                        A separate program: it does not import from src/.
 public/app.js          the client-side JavaScript (station 2 reads this file).
@@ -184,7 +186,11 @@ tasks/                 one exercise per feature.
 test/run-tests.js      the proof pairs for stations 1 to 9, automated.
 test/checks-extra.js   stations 10 to 13 and the target app.
 test/ws-client.js      a WebSocket client, hand-rolled, for station 11.
-scripts/               the shell proofs (s1-s2, s10-s13).
+test/pipeline/         the per-finding regression test the pipeline runs.
+findings/              one module per finding: metadata, control, attack, evidence.
+patches/               the before/after hunks and the assumption that changed.
+reports/               the artefact of each pipeline run.
+scripts/               the shell proofs, and the pipeline itself.
 ```
 
 Three rules hold everywhere:
@@ -199,7 +205,54 @@ Three rules hold everywhere:
 
 ---
 
-## 6. What is built and what is not
+## 6. The patch pipeline
+
+The lab has both builds. The pipeline is what turns a finding into the sequence a
+real team runs: triage it, score it, stop it, fix it, test it, verify it, and
+check nothing else broke.
+
+```bash
+bash scripts/patch-pipeline.sh --finding s5-bola-order-read
+bash scripts/patch-pipeline.sh --finding s10-upload-class
+```
+
+It starts its own lab on port 3400 with a throwaway database, runs seven stages,
+writes one artefact to `reports/`, and **exits non-zero if any stage fails**.
+
+| Stage | What it does |
+|---|---|
+| 1 Triage | the finding's class, CWE and OWASP, then every piece of evidence checked against the real responses. A missing piece means "not actionable yet". |
+| 2 Severity | CVSS v3.1 base score computed from the vector, then exposure factors measured by request: reachable without a session, signed-in user, another tenant's data, compensating control. One line, with the arithmetic shown. |
+| 3 Mitigation | a control in `mitigations.json` — role restriction, dropped route, disabled feature, or a request-filter rule. Demonstrated, then reverted: the bug is still in the code when this stage ends. |
+| 4 Patch | the real fix, as a diff, checked against the code so the patch file cannot drift, then applied and the server restarted. |
+| 5 Test | `test/pipeline/run-finding.js` against `vuln`, `naive` and `fixed`. It must fail on the first two and pass on the third, so a patch that only hides one vector cannot satisfy it. |
+| 6 Verify | the original request and its control, re-run against the patched build: wrong user gets nothing, right user still works. |
+| 7 Regression | the whole suite, all thirteen stations. |
+
+The difference the pipeline makes mechanical:
+
+- **A mitigation stops the attack and leaves the bug in place.** It is reversible,
+  it is not a fix, and the run reverts it before the patch stage so that the
+  verification is about the code and not the rule.
+- **A patch removes the bug.** It has a diff, an assumption that changed, and a
+  test that fails without it.
+
+Two findings are wired end to end, chosen for contrast:
+
+| Finding | Station | Mitigation shape | Why this pair |
+|---|---|---|---|
+| `s5-bola-order-read` | s5 authorization | a **route restriction** (the API is admins-only for an hour) | the control is a policy, and the patch is one condition in a WHERE clause |
+| `s10-upload-class` | s10 file upload | a **content rule** (no markup extensions, no path separators in a name) | the control is at the edge, and the patch changes what the server stores and serves |
+
+`mitigations.json` is empty by default. A lab with a permanent WAF would hide the
+bugs it exists to teach, so the pipeline writes a rule, proves it, and takes it
+away again.
+
+After a successful run the station stays on its fixed build — that is what
+"patched" means here — and the lab panel puts it back to vulnerable in one
+click.
+
+## 7. What is built and what is not
 
 Built and running: thirteen features, each with a vulnerable and a fixed build,
 five with a naive build as well, the lab panel, the fake inbox, the seed, the
@@ -216,6 +269,10 @@ Not built yet, and named here so it is not mistaken for done:
   shapes are close to s7 and s10; each would be a new station file.
 - **No MCP or LLM surface.** Episode 10 in the plan covers it; this lab stops at
   the web.
+- **The pipeline is wired on two findings, not thirteen.** s5 and s10 are end to
+  end; the other eleven have no finding module yet, so `--finding` will not find
+  them. Each new one is a `findings/<id>.js` module plus a `patches/<station>/`
+  folder, and the pipeline needs no changes.
 - **A naive build only where the beat exists.** On the other eight stations,
   asking for `naive` gives you the vulnerable build; there is no in-between
   patch worth staging for them.
@@ -228,7 +285,7 @@ Not built yet, and named here so it is not mistaken for done:
 
 ---
 
-## 7. If something goes wrong
+## 8. If something goes wrong
 
 - `Error: Cannot find module 'node:sqlite'` — your Node is older than 22.5.
   Upgrade Node; there is no package to install.

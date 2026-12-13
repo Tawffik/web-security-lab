@@ -278,6 +278,59 @@ POST /upload filename=../secret.png  [fixed]  201, stored as 1bafd59c2841.png
 The fixed s10 line is worth reading twice: the fix does not refuse the file, it
 stores it under a name the client did not choose. The input stops being a path.
 
+## The patch pipeline — mitigation and patch, made mechanical
+
+`bash scripts/patch-pipeline.sh --finding <id>` runs seven stages against its own
+lab on port 3400 and writes one artefact per run. Full transcripts:
+`proofs/pipeline-s5.txt` and `proofs/pipeline-s10.txt`.
+
+### s5 — authorization (route restriction)
+
+```text
+  control    200 [application/json; charset=utf-8] {
+  attack     200 [application/json; charset=utf-8] {
+  actionable: the control passes, the attack works, and the pair is recorded
+  one line: CVSS 6.5 medium (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N); requires a signed-in user, returns another tenant's data, no compensating control -> priority HIGH
+  attack     403 [application/json; charset=utf-8] {   <- the request that worked
+  control    200 [application/json; charset=utf-8] {   <- the right user
+  rest       200 [text/html; charset=utf-8] <!doctype html>   <- the rest of the app
+  applied    s5: vuln -> fixed, server restarted
+  vuln   FAIL (expected FAIL)
+  naive  FAIL (expected FAIL)
+  fixed  PASS (expected PASS)
+  outcome      wrong user: no data
+  right user: works
+  suite      exit 0
+  97/97 passed
+  artefact: reports/2026-12-13T01-19-13-s5-bola-order-read.md
+```
+
+The mitigation is a role rule on `/api/orders/`: the attack returns 403 while it is on, alice keeps her access, and bob's own order list still loads. It is reverted before the patch, so what the verify stage proves is the code.
+
+### s10 — file upload (content rule)
+
+```text
+  control    200 [image/png] �PNG
+  attack     200 [text/html] html: upload 201, served 200; traversal: upload 201, on disk true
+  actionable: the control passes, the attack works, and the pair is recorded
+  one line: CVSS 5.4 medium (CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N); reachable without a session, no cross-tenant data in this response, no compensating control -> priority HIGH
+  attack     415 [text/plain; charset=utf-8] html: upload 415, served 415; traversal: upload 415, on disk false   <- the request that worked
+  control    200 [image/png] �PNG
+  <- the right user
+  rest       201 [application/json; charset=utf-8] {   <- the rest of the app
+  applied    s10: vuln -> fixed, server restarted
+  vuln   FAIL (expected FAIL)
+  naive  FAIL (expected FAIL)
+  fixed  PASS (expected PASS)
+  outcome      wrong user: no data
+  right user: works
+  suite      exit 0
+  97/97 passed
+  artefact: reports/2026-12-13T01-19-16-s10-upload-class.md
+```
+
+The mitigation is two request-filter rules: no markup extensions, and no path separator in a name. Note the naive column: the .html vector is refused there and the traversal still writes, which is exactly why the regression test runs all three builds.
+
 ## Everything else
 
 Every station's control and attack is also asserted by `npm test`, which runs the

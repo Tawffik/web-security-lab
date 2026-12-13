@@ -14,6 +14,7 @@ const { createLab, FEATURES } = require('./src/lab');
 const { createRouter } = require('./src/router');
 const { parseCookies, cookie, readBody, readRawBody, newSessionId, escapeHtml } = require('./src/util');
 const { send, json, text, html, redirect, page } = require('./src/http');
+const mitigations = require('./src/mitigations');
 
 const PORT = Number(process.env.PORT || 3000);
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data', 'default');
@@ -201,6 +202,17 @@ const server = http.createServer(async (req, res) => {
   let routePath = ctx.path;
   if (lab.mode('s3', req) === 'vuln' && req.headers['x-original-url']) {
     routePath = String(req.headers['x-original-url']);
+  }
+
+  // The mitigation layer runs before anything else, the way an edge control
+  // would. It is empty unless a pipeline run has put a rule in mitigations.json.
+  const mitigation = mitigations.check(ctx);
+  if (mitigation) {
+    res.setHeader('X-Mitigation', mitigation.rule.id);
+    if (ctx.path.startsWith('/api/')) {
+      return json(res, mitigation.status, { error: mitigation.message, mitigation: mitigation.rule.id });
+    }
+    return text(res, mitigation.status, mitigation.message + ' (' + mitigation.rule.id + ')');
   }
 
   // Station 3's gate runs here, before any route is chosen, the way a front

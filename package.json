@@ -13,6 +13,7 @@
     "reset": "rm -rf data/vuln data/fixed",
     "test": "node test/run-tests.js",
     "target": "node target/server.js",
-    "proof-s10-s13": "bash scripts/proof-s10-s13.sh"
+    "proof-s10-s13": "bash scripts/proof-s10-s13.sh",
+    "pipeline": "bash scripts/patch-pipeline.sh"
   }
 }
