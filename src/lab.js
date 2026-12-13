@@ -50,7 +50,16 @@ function readConfig() {
   try {
     const raw = JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8'));
     const out = {};
-    for (const f of FEATURES) out[f.id] = raw[f.id] === 'fixed' ? 'fixed' : 'vuln';
+    for (const f of FEATURES) {
+      const saved = raw[f.id];
+      // All three states have to survive a restart. Reading only "fixed" and
+      // defaulting everything else to vuln meant a naive build chosen from the
+      // panel came back vulnerable on the next start: the panel's own naive
+      // button was broken by this line.
+      out[f.id] = saved === 'fixed' ? 'fixed'
+        : (saved === 'naive' && NAIVE.includes(f.id)) ? 'naive'
+          : 'vuln';
+    }
     return out;
   } catch {
     const out = {};
