@@ -14,7 +14,10 @@ const path = require('node:path');
 const http = require('node:http');
 const { json, text } = require('../http');
 
-const FILES_DIR = path.join(__dirname, '..', '..', 'data', 'files');
+// Uploads and downloads live in the server's data directory, the same one the
+// database uses, so a test run and a real run never share files.
+const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, '..', '..', 'data', 'default');
+const FILES_DIR = path.join(DATA_DIR, 'files');
 
 function ensureFiles() {
   fs.mkdirSync(path.join(FILES_DIR, 'public'), { recursive: true });

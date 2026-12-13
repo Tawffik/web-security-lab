@@ -3,12 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "description": "One small app, nine features, each with a vulnerable and a fixed build. Local teaching lab.",
-  "engines": { "node": ">=22.5.0" },
+  "engines": {
+    "node": ">=22.5.0"
+  },
   "scripts": {
     "start": "node server.js",
     "vuln": "LAB_MODE=vuln PORT=3000 DATA_DIR=data/vuln node server.js",
     "fixed": "LAB_MODE=fixed PORT=3001 DATA_DIR=data/fixed node server.js",
     "reset": "rm -rf data/vuln data/fixed",
-    "test": "node test/run-tests.js"
+    "test": "node test/run-tests.js",
+    "target": "node target/server.js",
+    "proof-s10-s13": "bash scripts/proof-s10-s13.sh"
   }
 }

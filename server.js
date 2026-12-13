@@ -12,7 +12,7 @@ const fs = require('node:fs');
 const { open } = require('./src/db');
 const { createLab, FEATURES } = require('./src/lab');
 const { createRouter } = require('./src/router');
-const { parseCookies, cookie, readBody, newSessionId, escapeHtml } = require('./src/util');
+const { parseCookies, cookie, readBody, readRawBody, newSessionId, escapeHtml } = require('./src/util');
 const { send, json, text, html, redirect, page } = require('./src/http');
 
 const PORT = Number(process.env.PORT || 3000);
@@ -144,7 +144,7 @@ function endSession(res, sid) {
 // The context object every handler receives. One place to look for what a
 // handler can see: the request, the session, the database, the lab, and the
 // two helpers that write a response.
-function buildContext(req, res, body) {
+function buildContext(req, res, body, raw) {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   const { sid, session } = sessionFor(req);
   let user = null;
@@ -157,6 +157,7 @@ function buildContext(req, res, body) {
     path: url.pathname,
     query: url.searchParams,
     body: body || {},
+    raw: raw || null,          // the bytes, for multipart uploads (station 10)
     sid, session, user,
     db, lab, outbox, sessions,
     startSession: (userId, extra) => startSession(res, req, userId, extra),
@@ -166,13 +167,21 @@ function buildContext(req, res, body) {
 
 const server = http.createServer(async (req, res) => {
   let body = {};
+  let raw = null;
+  const contentType = String(req.headers['content-type'] || '');
   try {
-    if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method)) body = await readBody(req);
+    if (contentType.startsWith('multipart/form-data')) {
+      // An upload is bytes. Parsing it as text would corrupt the file, so it
+      // goes down its own path and station 10 does the parsing.
+      raw = await readRawBody(req);
+    } else if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method)) {
+      body = await readBody(req);
+    }
   } catch (err) {
     return text(res, 400, 'Could not read the body: ' + err.message);
   }
 
-  const ctx = buildContext(req, res, body);
+  const ctx = buildContext(req, res, body, raw);
 
   // Station 9: the vulnerable build announces itself on every response.
   if (lab.mode('s9', req) === 'vuln') res.setHeader('X-Powered-By', 'Nileshop/1.2.3 (node)');
@@ -217,9 +226,15 @@ const server = http.createServer(async (req, res) => {
 });
 
 // Every feature adds its routes to the same router, in station order.
-for (const feature of ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9']) {
+for (const feature of ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 's11', 's12', 's13']) {
   require(`./src/features/${feature}`)(router, { db, lab, outbox, sessions });
 }
+
+// Station 11 needs the raw socket, which only arrives on an upgrade event.
+server.on('upgrade', (req, socket, head) => {
+  const { handleUpgrade } = require('./src/features/s11');
+  handleUpgrade(req, socket, head, { db, lab, sessions });
+});
 
 server.listen(PORT, () => {
   console.log(`Security lab on http://localhost:${PORT}`);

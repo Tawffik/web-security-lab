@@ -75,4 +75,23 @@ function readBody(req) {
   });
 }
 
-module.exports = { hashPassword, verifyPassword, newSessionId, escapeHtml, parseCookies, cookie, readBody };
+// Uploads are bytes, not text, so they get their own reader. 5 MB cap.
+function readRawBody(req, limit = 5 * 1024 * 1024) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let size = 0;
+    req.on('data', (chunk) => {
+      size += chunk.length;
+      if (size > limit) {
+        reject(new Error('upload too large'));
+        req.destroy();
+      } else {
+        chunks.push(chunk);
+      }
+    });
+    req.on('end', () => resolve(Buffer.concat(chunks)));
+    req.on('error', reject);
+  });
+}
+
+module.exports = { hashPassword, verifyPassword, newSessionId, escapeHtml, parseCookies, cookie, readBody, readRawBody };

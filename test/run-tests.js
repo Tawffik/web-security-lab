@@ -253,6 +253,12 @@ async function main() {
     check('s9 attack [fixed]: /backup.sql is gone', backupF.status === 404, `${backupF.status}`);
     check('s9 attack [vuln]: responses announce the stack', Boolean(backup.headers['x-powered-by']), String(backup.headers['x-powered-by']));
     check('s9 attack [fixed]: responses announce nothing', !backupF.headers['x-powered-by'], 'no header');
+
+    // ---- stations 10-13 and the third-party target ---------------------
+    // They live in their own file so this one stays readable. That file starts
+    // the target app itself and cleans it up.
+    const extra = require('./checks-extra');
+    results.push(...(await extra({ port: PORT, dataDir: DATA_DIR })));
   } finally {
     child.kill();
     await new Promise((r) => setTimeout(r, 200));
