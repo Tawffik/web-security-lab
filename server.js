@@ -177,6 +177,8 @@ function buildContext(req, res, body, raw) {
   // this" gets nothing wherever it asks, instead of each route remembering to
   // check the flag. The vulnerable build hands the identity out anyway.
   const owesFactor = Boolean(session && session.mfaPending && !session.authenticated);
+  // The naive patch fixes the page and leaves the resolution alone: the page sends
+  // a pending session to the code, and every other route still gets an identity.
   const pendingIsIdentity = owesFactor && lab.quiet('s4', req) !== 'fixed';
   const row = session
     ? db.prepare('SELECT id, tenant_id, email, role FROM users WHERE id = ?').get(session.userId) || null

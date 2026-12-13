@@ -170,6 +170,11 @@ async function main() {
     const apiF = await request('GET', '/api/orders/1001', { cookie: pendingF, headers: { 'x-lab-build': 'fixed' } });
     check('s4 combined [fixed]: the page and the API read the same identity, so the pending session is refused on both',
       apiF.status === 401 || apiF.status === 403, `${apiF.status}`);
+    const pendingN = sessionFrom(await request('POST', '/login', { headers: { 'x-lab-build': 'naive' }, body: { email: 'alice@acme.test', password: 'alice123', next: '/dashboard' } }));
+    const dashN = await request('GET', '/dashboard', { cookie: pendingN, headers: { 'x-lab-build': 'naive' } });
+    const apiN = await request('GET', '/api/orders/1001', { cookie: pendingN, headers: { 'x-lab-build': 'naive' } });
+    check('s4 naive: the page sends the pending session to the code, the API hands it an order',
+      dashN.status === 303 && apiN.status === 200, `page ${dashN.status}, api ${apiN.status}`);
 
     await request('POST', '/reset/request', { body: { email: 'alice@acme.test' } });
     const token = await lastCode('Token');

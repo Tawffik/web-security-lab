@@ -57,9 +57,10 @@ module.exports = function register(router, { db, lab, outbox }) {
       return redirect(ctx.res, 303, '/go?next=' + encodeURIComponent(next));
     }
 
-    if (lab.mode('s4', ctx.req) === 'fixed') {
+    if (lab.mode('s4', ctx.req) !== 'vuln') {
       // Password correct, second factor still owed. The session exists so the
-      // code can be checked against it, but it is not authenticated yet.
+      // code can be checked against it, but it is not authenticated yet. Both
+      // patched builds write this; only the fixed one refuses to resolve it.
       const code = code6();
       ctx.startSession(user.id, { authenticated: false, mfaPending: true, mfaCode: code });
       outbox.push({ to: user.email, subject: 'Your login code', body: `Code: ${code}` });
@@ -106,7 +107,9 @@ module.exports = function register(router, { db, lab, outbox }) {
   router.get('/dashboard', (ctx) => {
     // A pending session has no identity now, so the page that would send it back
     // to the code page has to answer before the login redirect does.
-    if (ctx.pendingFactor && lab.mode('s4', ctx.req) === 'fixed') {
+    // The page half of the fix: the page that owns the factor asks the session,
+    // in both patched builds. It is the naive patch's whole fix.
+    if (ctx.pendingFactor && lab.mode('s4', ctx.req) !== 'vuln') {
       return redirect(ctx.res, 303, '/mfa');
     }
     if (!ctx.user) return redirect(ctx.res, 303, '/login');
