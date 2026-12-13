@@ -181,6 +181,38 @@ module.exports = async function extraChecks({ port, dataDir }) {
     const meUnsignedF = await request('GET', '/api/whoami', { headers: { authorization: 'Bearer ' + unsigned, 'x-lab-build': 'fixed' } });
     check('s13 attack [fixed]: a missing signature is a failure, not a pass', meUnsignedF.status === 401, `${meUnsignedF.status}`);
 
+    // ---- s14: the agent tool surface (MCP) ----------------------------
+    const rpc = (build, params, cookie = bob) => request('POST', '/mcp', {
+      cookie,
+      headers: { 'x-lab-build': build },
+      body: { jsonrpc: '2.0', id: 1, method: 'tools/call', params }
+    });
+    const wallet = (res) => {
+      try { return JSON.parse(JSON.parse(res.body).result.content[0].text); } catch { return {}; }
+    };
+    const rpcError = (res) => {
+      try { return (JSON.parse(res.body).error || {}).code; } catch { return null; }
+    };
+
+    const mcpControl = await rpc('vuln', { name: 'wallet_balance', arguments: { user_id: 2 } });
+    check('s14 control [vuln]: bob reads his own wallet', wallet(mcpControl).user_id === 2, `balance ${wallet(mcpControl).balance}`);
+    const mcpAttack = await rpc('vuln', { name: 'wallet_balance', arguments: { user_id: 1 } });
+    check("s14 attack [vuln]: bob reads alice's wallet with the same cookie", wallet(mcpAttack).user_id === 1, `balance ${wallet(mcpAttack).balance}`);
+    const mcpNaive = await rpc('naive', { name: 'wallet_balance', arguments: { user_id: 1 } });
+    check('s14 naive: the schema patch does not stop the argument', wallet(mcpNaive).user_id === 1, `read user ${wallet(mcpNaive).user_id}`);
+    const beforeMove = wallet(await rpc('vuln', { name: 'wallet_balance', arguments: { user_id: 1 } })).balance;
+    await rpc('vuln', { name: 'wallet_transfer', arguments: { from_user_id: 1, to_user_id: 2, amount: 1000 } });
+    const afterMove = wallet(await rpc('vuln', { name: 'wallet_balance', arguments: { user_id: 1 } })).balance;
+    check("s14 attack [vuln]: money moves out of alice's wallet", afterMove === beforeMove - 10, `${beforeMove} -> ${afterMove}`);
+    const mcpFixed = await rpc('fixed', { name: 'wallet_balance', arguments: { user_id: 1 } });
+    check('s14 attack [fixed]: the argument is refused by name', rpcError(mcpFixed) === -32602, `error ${rpcError(mcpFixed)}`);
+    const mcpFixedOk = await rpc('fixed', { name: 'wallet_balance', arguments: { currency: 'EGP' } });
+    check('s14 control [fixed]: the call the tool is for still works', wallet(mcpFixedOk).user_id === 2, `read user ${wallet(mcpFixedOk).user_id}`);
+    const mcpFixedTransfer = await rpc('fixed', { name: 'wallet_transfer', arguments: { from_user_id: 1, to_user_id: 2, amount: 1000 } });
+    check('s14 attack [fixed]: the transfer cannot name a source', rpcError(mcpFixedTransfer) === -32602, `error ${rpcError(mcpFixedTransfer)}`);
+    const callLog = JSON.parse((await request('GET', '/api/mcp/calls', { cookie: bob })).body);
+    check('s14 evidence: the server recorded session 2 reading user 1', callLog.rows.some((r) => r.session_user === 2 && r.read_user === 1), `${callLog.count} calls recorded`);
+
     // ---- the "fix that fails" build (naive) ---------------------------
     // Each one looks like a fix in review and is walked past by the episode's
     // own attack. The fixed build is checked above; this is the middle build.

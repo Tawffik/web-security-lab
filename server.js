@@ -90,7 +90,7 @@ router.get('/lab', (ctx) => {
     <p>Each feature answers as <strong>vulnerable</strong>, <strong>naive</strong> or <strong>fixed</strong>. Flip one, rerun the same
        request, and the only thing that changed is the check.</p>
     <p><strong>naive</strong> is the patch a competent developer writes first: it looks like a fix, the episode's
-       attack walks straight past it, and only the fixed build holds. It exists on s1, s5, s7, s8 and s10;
+       attack walks straight past it, and only the fixed build holds. It exists on s1, s5, s7, s8, s10 and s14;
        on the others the dash means there is nothing in between.</p>
     ${lab.forced ? `<p class="warn">LAB_MODE=${lab.forced} is set in the environment, so it overrides this panel.
        Start with <code>npm start</code> to use the saved settings.</p>` : ''}
@@ -248,7 +248,7 @@ const server = http.createServer(async (req, res) => {
 });
 
 // Every feature adds its routes to the same router, in station order.
-for (const feature of ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 's11', 's12', 's13']) {
+for (const feature of ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 's11', 's12', 's13', 's14']) {
   require(`./src/features/${feature}`)(router, { db, lab, outbox, sessions });
 }
 

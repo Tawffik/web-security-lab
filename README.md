@@ -1,8 +1,8 @@
-# Security Lab — one app, thirteen features, two builds each
+# Security Lab — one app, fourteen features, two builds each
 
 This is the app the series builds. It is a small shop called NileShop, and it
 grows one feature per episode. Every feature ships as a **vulnerable** build and
-a **fixed** build; five of them also ship a **naive** build, the patch a
+a **fixed** build; six of them also ship a **naive** build, the patch a
 competent developer writes first, which the episode's attack survives. A second,
 deliberately vulnerable app
 (`target/`, TicketBox) stands in for "an application that is not his" for the
@@ -60,8 +60,8 @@ and it is the reason the lab needs no mail account.
 
 ## 2. Choose the build
 
-Every feature can answer as `vuln` or `fixed`, and s1, s5, s7, s8 and s10 can
-also answer as `naive` — the first patch, the one that looks right in review and
+Every feature can answer as `vuln` or `fixed`, and s1, s5, s7, s8, s10 and s14
+can also answer as `naive` — the first patch, the one that looks right in review and
 is walked past by the attack. That is the "the fix that fails" beat, as a build
 instead of a live edit. Three ways to choose, in order of precedence:
 
@@ -96,7 +96,7 @@ npm test
 That starts its own server on port 3100 with a throwaway database, starts the
 target app on 4100, then runs every control and every attack against both builds
 and prints a PASS/FAIL line for each. On a clean checkout it prints
-`97/97 passed`. If a line fails, the
+`105/105 passed`. If a line fails, the
 build is broken; the test names the feature and the expectation.
 
 There are also shell versions, written as the commands you would type on camera:
@@ -105,6 +105,7 @@ There are also shell versions, written as the commands you would type on camera:
 bash scripts/proof-s1-s2.sh     # stations 1 and 2
 bash scripts/proof-s10-s13.sh   # stations 10 to 13, plus the target app
 bash scripts/proof-naive.sh     # the fix that fails, on the five stations that have one
+bash scripts/proof-s14.sh       # the agent tool surface (MCP)
 ```
 
 Their output is saved in `proofs/`, and `PROOF.md` explains what each line
@@ -134,6 +135,7 @@ each other, with a comment naming the missing check.
 | s11 | WebSocket | No Origin check on the handshake, no owner on the channel | [tasks/s11.md](tasks/s11.md) |
 | s12 | GraphQL | Any object by id, and the client picks the fields (password_hash) | [tasks/s12.md](tasks/s12.md) |
 | s13 | JWT | `alg: none`, a missing signature accepted, exp never read | [tasks/s13.md](tasks/s13.md) |
+| s14 | Agent tool surface (MCP) | A tool that takes its identity from its arguments | [tasks/s14.md](tasks/s14.md) |
 
 Each task file is the viewer's copy of the exercise: what to break, the control
 that must pass first, the proof pair, and the fix.
@@ -151,6 +153,7 @@ surviving it and then show the check that holds.
 | s7 | escape the quotes | it escapes the double quote, the string is single-quoted |
 | s8 | strip `<script>` tags | `<img onerror>` never needed a script tag |
 | s10 | allowlist the extension | the client's file name is still the path |
+| s14 | drop the `user_id` parameter from the tool's schema | the schema is documentation for the model, not validation of the request |
 
 `bash scripts/proof-naive.sh` prints each one, attack and fix side by side.
 
@@ -254,10 +257,10 @@ click.
 
 ## 7. What is built and what is not
 
-Built and running: thirteen features, each with a vulnerable and a fixed build,
-five with a naive build as well, the lab panel, the fake inbox, the seed, the
+Built and running: fourteen features, each with a vulnerable and a fixed build,
+six with a naive build as well, the lab panel, the fake inbox, the seed, the
 third-party target (three sinks that carry, one that does not), and the
-automated proof pairs (`npm test` → 97/97).
+automated proof pairs (`npm test` → 105/105).
 
 Not built yet, and named here so it is not mistaken for done:
 
@@ -267,9 +270,10 @@ Not built yet, and named here so it is not mistaken for done:
 - **No deserialization, SSTI, request smuggling, cache deception, NoSQL, command
   injection, XXE.** They are in the plan's class list but not in this build. The
   shapes are close to s7 and s10; each would be a new station file.
-- **No MCP or LLM surface.** Episode 10 in the plan covers it; this lab stops at
-  the web.
-- **The pipeline is wired on two findings, not thirteen.** s5 and s10 are end to
+- **The MCP station is the JSON-RPC `tools/call` path only.** No resources, no
+  prompts, no SSE, no streamable HTTP, and no LLM inside the app: the model is
+  outside, and the station is about what the tool trusts when it is called.
+- **The pipeline is wired on two findings, not fourteen.** s5 and s10 are end to
   end; the other eleven have no finding module yet, so `--finding` will not find
   them. Each new one is a `findings/<id>.js` module plus a `patches/<station>/`
   folder, and the pipeline needs no changes.

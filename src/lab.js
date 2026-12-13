@@ -18,7 +18,7 @@ const CONFIG_PATH = path.join(__dirname, '..', 'lab.config.json');
 // The nine stations, in the order the series adds them.
 // The stations with a "fix that fails" build. On the others, asking for naive
 // gets you the vulnerable build, because there is nothing in between.
-const NAIVE = ['s1', 's5', 's7', 's8', 's10'];
+const NAIVE = ['s1', 's5', 's7', 's8', 's10', 's14'];
 
 const FEATURES = [
   { id: 's1', name: 'Browser and URL handling', attack: 'Open redirect' },
@@ -33,7 +33,8 @@ const FEATURES = [
   { id: 's10', name: 'File upload', attack: 'Filename traversal, uploaded HTML served inline' },
   { id: 's11', name: 'WebSocket', attack: 'No Origin check, no per-channel authorization' },
   { id: 's12', name: 'GraphQL', attack: 'Object access by id, field-level over-exposure' },
-  { id: 's13', name: 'JWT', attack: 'alg:none, missing signature, no expiry' }
+  { id: 's13', name: 'JWT', attack: 'alg:none, missing signature, no expiry' },
+  { id: 's14', name: 'Agent tool surface (MCP)', attack: 'Tool takes its identity from the arguments' }
 ];
 
 function readConfig() {

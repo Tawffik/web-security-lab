@@ -11,6 +11,7 @@ database so it never touches the data in your browser:
 | 1 and 2 | `bash scripts/proof-s1-s2.sh` | `proofs/s1-s2-proof.txt` |
 | 10 to 13, plus the target | `bash scripts/proof-s10-s13.sh` | `proofs/s10-s13-proof.txt` |
 | the naive builds | `bash scripts/proof-naive.sh` | `proofs/naive-proof.txt` |
+| s14, the MCP station | `bash scripts/proof-s14.sh` | `proofs/s14-proof.txt` |
 
 `x-lab-build: vuln|fixed` chooses which build answers each request, which is why
 the control and the attack can sit two lines apart in one terminal.
@@ -278,6 +279,34 @@ POST /upload filename=../secret.png  [fixed]  201, stored as 1bafd59c2841.png
 The fixed s10 line is worth reading twice: the fix does not refuse the file, it
 stores it under a name the client did not choose. The input stops being a path.
 
+## s14 — the agent tool surface (MCP)
+
+`POST /mcp`, JSON-RPC 2.0, two tools (`wallet_balance`, `wallet_transfer`). The
+session cookie is the identity the rest of the app uses; the vulnerable build
+takes the identity from `params.arguments` instead.
+
+```
+tools/list [vuln]                     -> wallet_balance asks for user_id
+wallet_balance {user_id: 2} as bob    -> 200, balance 1200   (control)
+wallet_balance {user_id: 1} as bob    -> 200, balance 4800   (alice's wallet)
+wallet_transfer {from_user_id: 1, ...} -> 200, money moves out of alice's wallet
+wallet_balance {user_id: 1} as bob    -> 4300 after the transfer, bob 1700
+
+naive: the parameter is gone from the schema
+wallet_balance {user_id: 1} as bob    -> 200, still alice   (the schema is not the check)
+wallet_transfer {from_user_id: 1, ...} -> 200, the other tool, untouched by the patch
+
+fixed: identity from the session, unknown arguments refused by name
+wallet_balance {user_id: 1} as bob    -> -32602 unexpected argument: user_id
+wallet_transfer {from_user_id: 1, ...} -> -32602 unexpected argument: from_user_id
+wallet_balance {currency: "EGP"}      -> 200, bob's own wallet
+```
+
+`GET /api/mcp/calls` is the evidence table: `session_user`, `tool`, `args`,
+`read_user`. The finding is the row where those two users differ, which is the
+server's own record and not a screenshot. The station was built by the MCP lane
+and folded into this build unchanged; its task sheet is `tasks/s14.md`.
+
 ## The patch pipeline — mitigation and patch, made mechanical
 
 `bash scripts/patch-pipeline.sh --finding <id>` runs seven stages against its own
@@ -338,7 +367,7 @@ whole set against both builds on a throwaway database, plus the target app on
 its own port. On this checkout:
 
 ```
-87/87 passed
+105/105 passed
 ```
 
 That is the check that the earlier episodes still hold after any change: if a
