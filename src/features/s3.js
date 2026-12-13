@@ -10,6 +10,12 @@
 //   2. The cache is keyed by path alone, and the page it caches is built from
 //      the Host header. One request with X-Forwarded-Host puts the attacker's
 //      host into a page that is then served to everyone.
+//
+// naive: the gate is fixed for the method and not for the path. It checks the
+// role on every method, so POST /staff is refused, and it still reads ctx.path
+// while the router routes on routePath, so the X-Original-URL request still
+// returns the staff page. The cache half is untouched: this patch only ever
+// looked at the gate.
 const { html, page } = require('../http');
 const { escapeHtml } = require('../util');
 
@@ -23,6 +29,15 @@ function gate(ctx, routePath, mode) {
     if (!routePath.startsWith('/staff')) return 'allow';
     if (!ctx.user) return 'login';
     if (ctx.user.role !== 'admin') return 'deny';
+    return 'allow';
+  }
+  if (mode === 'naive') {
+    // THE FIX THAT FAILS: the role is checked for every method, not just GET.
+    // The path is still ctx.path, the raw URL that arrived, while the router
+    // routes on routePath. POST /staff is now refused; the header request is
+    // not, because the gate is still reading the wrong value.
+    if (!ctx.path.startsWith('/staff')) return 'allow';
+    if (!ctx.user || ctx.user.role !== 'admin') return 'deny';
     return 'allow';
   }
   // VULNERABLE: string check on the URL that arrived, and only for GET.

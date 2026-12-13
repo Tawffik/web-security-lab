@@ -37,6 +37,27 @@ show "$BASE/go?next=//evil.example" -H 'x-lab-build: naive'
 say "s1 fixed: the same request"
 show "$BASE/go?next=//evil.example" -H 'x-lab-build: fixed'
 
+say "s2 naive: the quantity is clamped on the server, so the abuse is refused"
+show -b "$JAR" -X POST "$BASE/checkout" -H 'content-type: application/json' -H 'x-lab-build: naive' \
+  -d '{"product_id":1,"quantity":500,"price_cents":12000}'
+
+say "s2 naive: the price is still the client's, so 2 at 100 cents is 200"
+show -b "$JAR" -X POST "$BASE/checkout" -H 'content-type: application/json' -H 'x-lab-build: naive' \
+  -d '{"product_id":1,"quantity":2,"price_cents":100}'
+
+say "s2 fixed: the same order, priced from the catalogue"
+show -b "$JAR" -X POST "$BASE/checkout" -H 'content-type: application/json' -H 'x-lab-build: fixed' \
+  -d '{"product_id":1,"quantity":2,"price_cents":100}'
+
+say "s3 naive: every method goes through the gate now, so POST /staff is refused"
+show -b "$JAR" -X POST "$BASE/staff" -H 'x-lab-build: naive'
+
+say "s3 naive: the gate still reads the raw path, so the header walks past it"
+show -b "$JAR" "$BASE/dashboard" -H 'X-Original-URL: /staff' -H 'x-lab-build: naive'
+
+say "s3 fixed: the same header request"
+show -b "$JAR" "$BASE/dashboard" -H 'X-Original-URL: /staff' -H 'x-lab-build: fixed'
+
 say "s5 naive: the page bob was looking at is patched"
 show -b "$JAR" "$BASE/orders/1001" -H 'x-lab-build: naive'
 

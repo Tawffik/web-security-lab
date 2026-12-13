@@ -8,6 +8,13 @@
 // that can post to /checkout (curl, Burp, a five-line script) sets its own
 // quantity and its own price. Client-side validation is a courtesy to honest
 // users; it is not enforcement, because the client is not yours.
+//
+// naive: the patch that repeats the quantity rule on the server and leaves the
+// price in the body. It passes review because the quantity was the field the
+// episode was about, and it fails because the attack was never the quantity.
+//
+// fixed: the quantity rule again, and the price read from the catalogue, never
+// from the request.
 const { json, html, page } = require('../http');
 const { escapeHtml } = require('../util');
 
@@ -40,7 +47,31 @@ module.exports = function register(router, { db, lab }) {
     const item = product(db, productId);
     if (!item) return json(ctx.res, 400, { error: 'unknown product' });
 
-    if (lab.mode('s2', ctx.req) === 'fixed') {
+    const mode = lab.mode('s2', ctx.req);
+
+    if (mode === 'naive') {
+      // THE FIX THAT FAILS: the server repeats the quantity rule, and keeps the
+      // price the client sent. The quantity abuse is refused, so the patch looks
+      // right in review; the price was never the quantity.
+      const quantity = Number(ctx.body.quantity);
+      if (!Number.isInteger(quantity) || quantity < 1 || quantity > MAX_QUANTITY) {
+        return json(ctx.res, 400, { error: `quantity must be a whole number from 1 to ${MAX_QUANTITY}` });
+      }
+      const price = Number(ctx.body.price_cents);          // <- still attacker-supplied
+      const total = price * quantity;
+      const info = db.prepare(
+        'INSERT INTO orders (tenant_id, user_id, product_id, quantity, total_cents, status, address) VALUES (?, ?, ?, ?, ?, ?, ?)'
+      ).run(item.tenant_id, ctx.user ? ctx.user.id : 0, item.id, quantity, total, 'new', String(ctx.body.address || ''));
+      return json(ctx.res, 201, {
+        order_id: Number(info.lastInsertRowid),
+        quantity,
+        price_cents_used: price,
+        total_cents: total,
+        build: 'naive'
+      });
+    }
+
+    if (mode === 'fixed') {
       // The server repeats the rule the browser was given, and ignores the price
       // the client sent. The catalog is the only source of a price.
       const quantity = Number(ctx.body.quantity);

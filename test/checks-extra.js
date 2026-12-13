@@ -239,6 +239,19 @@ module.exports = async function extraChecks({ port, dataDir }) {
     check('s1 naive: the absolute URL is refused, so it looks fixed', naiveAbsolute.status === 400, `${naiveAbsolute.status}`);
     check('s1 naive: //evil.example still leaves the site', naiveRelative.status === 302 && naiveRelative.headers.location === '//evil.example', `${naiveRelative.status} -> ${naiveRelative.headers.location}`);
 
+    const naiveQuantity = await request('POST', '/checkout', { cookie: bob, headers: { 'x-lab-build': 'naive' }, body: { product_id: 1, quantity: 500, price_cents: 12000 } });
+    const naivePrice = await request('POST', '/checkout', { cookie: bob, headers: { 'x-lab-build': 'naive' }, body: { product_id: 1, quantity: 2, price_cents: 100 } });
+    const naivePriceBody = naivePrice.status === 201 ? JSON.parse(naivePrice.body) : {};
+    check('s2 naive: the quantity cap is on the server, so 500 is refused', naiveQuantity.status === 400, `${naiveQuantity.status} ${naiveQuantity.body.replace(/\s+/g, ' ')}`);
+    check('s2 naive: the price is still the client\'s, so 2 at 100 cents records 200',
+      naivePrice.status === 201 && naivePriceBody.total_cents === 200, `${naivePrice.status} total=${naivePriceBody.total_cents}`);
+
+    const naiveMethod = await request('POST', '/staff', { cookie: bob, headers: { 'x-lab-build': 'naive' } });
+    const naiveHeader = await request('GET', '/dashboard', { cookie: bob, headers: { 'x-lab-build': 'naive', 'X-Original-URL': '/staff' } });
+    check('s3 naive: every method now goes through the gate, so POST /staff is refused', naiveMethod.status === 403, `${naiveMethod.status}`);
+    check('s3 naive: X-Original-URL still returns the staff page',
+      naiveHeader.status === 200 && naiveHeader.body.includes('Staff area'), `${naiveHeader.status} staff=${naiveHeader.body.includes('Staff area')}`);
+
     const naiveApi = await request('GET', '/api/orders/1001', { cookie: bob, headers: { 'x-lab-build': 'naive' } });
     const naivePage = await request('GET', '/orders/1001', { cookie: bob, headers: { 'x-lab-build': 'naive' } });
     check('s5 naive: the page is patched', naivePage.status === 404, `${naivePage.status}`);

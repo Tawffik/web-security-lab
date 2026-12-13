@@ -90,7 +90,7 @@ router.get('/lab', (ctx) => {
     <p>Each feature answers as <strong>vulnerable</strong>, <strong>naive</strong> or <strong>fixed</strong>. Flip one, rerun the same
        request, and the only thing that changed is the check.</p>
     <p><strong>naive</strong> is the patch a competent developer writes first: it looks like a fix, the episode's
-       attack walks straight past it, and only the fixed build holds. It exists on s1, s5, s7, s8, s10 and s14;
+       attack walks straight past it, and only the fixed build holds. It exists on s1, s2, s3, s5, s7, s8, s10 and s14;
        on the others the dash means there is nothing in between.</p>
     ${lab.forced ? `<p class="warn">LAB_MODE=${lab.forced} is set in the environment, so it overrides this panel.
        Start with <code>npm start</code> to use the saved settings.</p>` : ''}
@@ -198,9 +198,10 @@ const server = http.createServer(async (req, res) => {
   if (lab.mode('s9', req) === 'vuln') res.setHeader('X-Powered-By', 'Nileshop/1.2.3 (node)');
 
   // Station 3's second half lives here: this build trusts a header that says
-  // which URL the front controller should route on.
+  // which URL the front controller should route on. The naive patch never
+  // touched the routing, only the gate, so it routes on the header too.
   let routePath = ctx.path;
-  if (lab.mode('s3', req) === 'vuln' && req.headers['x-original-url']) {
+  if (lab.mode('s3', req) !== 'fixed' && req.headers['x-original-url']) {
     routePath = String(req.headers['x-original-url']);
   }
 

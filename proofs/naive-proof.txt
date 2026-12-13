@@ -20,6 +20,51 @@ HTTP/1.1 400 Bad Request
 <body>
 <header><a class="brand" href="/">NileShop <small>(teaching lab)</small></a><nav><a href="/login">Log in<
 
+=== s2 naive: the quantity is clamped on the server, so the abuse is refused
+HTTP/1.1 400 Bad Request
+{
+  "error": "quantity must be a whole number from 1 to 5"
+}
+
+=== s2 naive: the price is still the client's, so 2 at 100 cents is 200
+HTTP/1.1 201 Created
+{
+  "order_id": 2002,
+  "quantity": 2,
+  "price_cents_used": 100,
+  "total_cents": 200,
+  "build": "naive"
+}
+
+=== s2 fixed: the same order, priced from the catalogue
+HTTP/1.1 201 Created
+{
+  "order_id": 2003,
+  "quantity": 2,
+  "total_cents": 24000,
+  "build": "fixed"
+}
+
+=== s3 naive: every method goes through the gate now, so POST /staff is refused
+HTTP/1.1 403 Forbidden
+Forbidden: the staff area is for admins.
+
+=== s3 naive: the gate still reads the raw path, so the header walks past it
+HTTP/1.1 200 OK
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Staff area · Security Lab</title>
+<link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><a class="brand" href="/">NileShop <small>(teaching lab)</small></a><nav><span class="who">bob
+
+=== s3 fixed: the same header request
+HTTP/1.1 200 OK
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Dashboard · Security Lab</title>
+<link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><a class="brand" href="/">NileShop <small>(teaching lab)</small></a><nav><span class="who">bob@
+
 === s5 naive: the page bob was looking at is patched
 HTTP/1.1 404 Not Found
 <!doctype html>
@@ -82,12 +127,12 @@ HTTP/1.1 200 OK
 === s10 naive: the extension is checked, the file name is not
 HTTP/1.1 201 Created
 {
-  "stored": "/tmp/tmp.Y3viYbKvur/secret.png",
+  "stored": "/tmp/tmp.iBf7pzxY2J/secret.png",
   "url": "/uploads/../secret.png",
   "bytes": 3,
   "build": "naive"
 }
-file exists outside the upload folder: /tmp/tmp.Y3viYbKvur/secret.png
+file exists outside the upload folder: /tmp/tmp.iBf7pzxY2J/secret.png
 
 === s10 naive: an .html upload is refused, which is the half that was fixed
 HTTP/1.1 400 Bad Request
@@ -98,8 +143,8 @@ HTTP/1.1 400 Bad Request
 === s10 fixed: the same ../secret.png
 HTTP/1.1 201 Created
 {
-  "stored": "1bafd59c2841.png",
-  "url": "/uploads/1bafd59c2841.png",
+  "stored": "2baecd20387f.png",
+  "url": "/uploads/2baecd20387f.png",
   "bytes": 3,
   "build": "fixed"
 }

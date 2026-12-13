@@ -233,7 +233,7 @@ Internal note: Refund approved by finance, do not mention in public reply.
 
 ## The fix that fails (the naive build)
 
-Five stations ship the first patch as a build of its own, so the beat is an
+Eight stations ship the first patch as a build of its own, so the beat is an
 asset and not a live edit. Each line below is the episode's own attack against
 the naive patch, and then against the fixed build.
 
@@ -244,6 +244,29 @@ GET /go?next=https://evil.example/phish  [naive]  400        <- looks fixed
 GET /go?next=//evil.example              [naive]  302 Location: //evil.example
 GET /go?next=//evil.example              [fixed]  400
 ```
+
+### s2 — clamp the quantity, keep the client's price
+
+```
+POST /checkout qty=500 price=12000  [naive]  400, quantity must be a whole number from 1 to 5
+POST /checkout qty=2   price=100    [naive]  201, "price_cents_used": 100, "total_cents": 200
+POST /checkout qty=2   price=100    [fixed]  201, "total_cents": 24000
+```
+
+The quantity abuse is refused, so the patch reads as a fix in review. The
+second line is the episode's attack: two lamps for 200 cents, because the price
+was never the quantity.
+
+### s3 — every method through the gate, still the wrong path
+
+```
+POST /staff                       [naive]  403        <- looks fixed
+GET /dashboard X-Original-URL: /staff  [naive]  200, <title>Staff area</title>
+GET /dashboard X-Original-URL: /staff  [fixed]  200, <title>Dashboard</title>
+```
+
+The method half is fixed and the parsing half is not. The gate asks about
+`ctx.path`; the router answers on `routePath`.
 
 ### s5 — ownership check on the page, not on the API
 
@@ -373,7 +396,7 @@ whole set against both builds on a throwaway database, plus the target app on
 its own port. On this checkout:
 
 ```
-106/106 passed
+110/110 passed
 ```
 
 That is the check that the earlier episodes still hold after any change: if a
