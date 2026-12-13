@@ -117,6 +117,49 @@ async function main() {
       check(`s1 parser variant [fixed]: next=${decodeURIComponent(next)} refused`, res.status === 400, `${res.status}`);
     }
 
+    // ---- s1 regression: the guard judges the value that arrives; the app sends
+    // the value that leaves. Every assertion below reads the Location header the
+    // server actually emits, never the return value of the guard, because the
+    // defect lived in the gap between the two.
+    //
+    // Scoped to the fixed and the naive build. The vulnerable build has no check
+    // at all, so there is nothing for it to hold; the naive build is the lesson
+    // and stays broken on purpose, so its rows pin what "broken" means instead
+    // of asking it to pass.
+    const s1Regression = [
+      { next: '/..//evil.example', why: 'dot segments resolve to a protocol-relative path' },
+      { next: '/a/..//', why: 'the same, collapsed to a bare //' },
+      { next: '/x/..//', why: 'the same, from a different prefix' },
+      { next: '/%09/evil.example', why: 'the parser strips the tab and the origin moves' }
+    ];
+    for (const { next, why } of s1Regression) {
+      const res = await request('GET', `/go?next=${next}`, { headers: { 'x-lab-build': 'fixed' } });
+      const location = res.headers.location;
+      check(`s1 regression [fixed]: next=${decodeURIComponent(next)} is refused with no Location (${why})`,
+        res.status === 400 && location === undefined, `${res.status} -> ${location}`);
+    }
+    const s1regControl = await request('GET', '/go?next=/orders', { headers: { 'x-lab-build': 'fixed' } });
+    check('s1 regression [fixed]: an ordinary relative path still continues on-site',
+      s1regControl.status === 302 && s1regControl.headers.location === '/orders', `${s1regControl.status} -> ${s1regControl.headers.location}`);
+
+    // The naive build, the same five requests, and the answers it is supposed to
+    // give. The tab row is why the naive is not a fix: the tab survives in the
+    // header and the browser strips it on the way out, so the Location it emits
+    // is protocol-relative even though the value that arrived did not look like
+    // one.
+    const s1Naive = [
+      { next: '/..//evil.example', status: 302, location: '/..//evil.example' },
+      { next: '/a/..//', status: 302, location: '/a/..//' },
+      { next: '/x/..//', status: 302, location: '/x/..//' },
+      { next: '/%09/evil.example', status: 302, location: '/\t/evil.example' },
+      { next: '/orders', status: 302, location: '/orders' }
+    ];
+    for (const c of s1Naive) {
+      const res = await request('GET', `/go?next=${c.next}`, { headers: { 'x-lab-build': 'naive' } });
+      check(`s1 regression [naive, expected broken]: next=${c.next} still answers ${c.status} ${JSON.stringify(c.location)}`,
+        res.status === c.status && res.headers.location === c.location, `${res.status} -> ${JSON.stringify(res.headers.location)}`);
+    }
+
     // ---- s2: validation only in the browser ---------------------------
     for (const build of ['vuln', 'fixed']) {
       const res = await request('POST', '/checkout', { cookie: bob, headers: { 'x-lab-build': build }, body: { product_id: 1, quantity: 2, price_cents: 12000 } });
