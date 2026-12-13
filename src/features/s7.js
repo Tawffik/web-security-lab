@@ -1,0 +1,123 @@
+// Station 7 — APIs and the backend. Where the request becomes a query, and
+// where the server makes its own requests.
+//
+// Three features, three places where data crosses a boundary:
+//
+//   1. Product search.  THE MISSING CHECK: the search term is pasted into the
+//      SQL string, so the term can end the string and add its own condition.
+//   2. Image import.    THE MISSING CHECK: the server fetches whatever URL it
+//      is given, including addresses only the server can reach.
+//   3. File download.   THE MISSING CHECK: the file name is joined to a folder
+//      without asking whether the result is still inside it.
+const fs = require('node:fs');
+const path = require('node:path');
+const http = require('node:http');
+const { json, text } = require('../http');
+
+const FILES_DIR = path.join(__dirname, '..', '..', 'data', 'files');
+
+function ensureFiles() {
+  fs.mkdirSync(path.join(FILES_DIR, 'public'), { recursive: true });
+  const welcome = path.join(FILES_DIR, 'public', 'welcome.txt');
+  if (!fs.existsSync(welcome)) fs.writeFileSync(welcome, 'Welcome to NileShop. This file is meant to be public.\n');
+  const secret = path.join(FILES_DIR, 'secret.txt');
+  if (!fs.existsSync(secret)) fs.writeFileSync(secret, 'INTERNAL: supplier contract, 8000 cents per unit.\n');
+}
+
+module.exports = function register(router, { db, lab }) {
+  ensureFiles();
+
+  // ---- 1. SQL injection ---------------------------------------------------
+  router.get('/api/products/search', (ctx) => {
+    const q = String(ctx.query.get('q') || '');
+    if (lab.mode('s7', ctx.req) === 'fixed') {
+      // Fixed: the term is a value, never part of the statement. The database
+      // is told where the value goes, so a quote in the value is just a quote.
+      const rows = db.prepare('SELECT id, name, price_cents FROM products WHERE name LIKE ?').all(`%${q}%`);
+      return json(ctx.res, 200, { query: q, rows, build: 'fixed' });
+    }
+    // VULNERABLE: string concatenation. Try q = ' OR 1=1 --
+    const sql = `SELECT id, name, price_cents FROM products WHERE name LIKE '%${q}%'`;
+    try {
+      const rows = db.prepare(sql).all();
+      json(ctx.res, 200, { query: q, sql, rows, build: 'vuln' });
+    } catch (err) {
+      json(ctx.res, 500, { query: q, sql, error: err.message });
+    }
+  });
+
+  // ---- 2. SSRF ------------------------------------------------------------
+  // An internal service on the same machine. It trusts callers that come from
+  // inside, and it never expects the internet to reach it.
+  router.get('/internal/metadata', (ctx) => {
+    // Node reports a loopback IPv4 connection as ::ffff:127.0.0.1 on a dual-stack
+    // socket, so all three spellings count as "inside".
+    const remote = ctx.req.socket.remoteAddress;
+    const fromInside = ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(remote);
+    const trusted = ctx.req.headers['x-internal'] === '1';
+    if (!fromInside || !trusted) return text(ctx.res, 403, 'internal only');
+    text(ctx.res, 200, 'INTERNAL_TOKEN=lab-secret-9f2\nDB_DSN=postgres://nileshop@db:5432/orders\n');
+  });
+
+  router.get('/api/import', (ctx) => {
+    const target = String(ctx.query.get('url') || '');
+    if (!target) return json(ctx.res, 400, { error: 'url is required' });
+    const mode = lab.mode('s7', ctx.req);
+
+    if (mode === 'fixed') {
+      // Fixed: an allowlist of hosts, and the redirect is not followed. The
+      // server fetches from the internet, not from itself.
+      let parsed;
+      try { parsed = new URL(target); } catch { return json(ctx.res, 400, { error: 'bad url' }); }
+      if (!['http:', 'https:'].includes(parsed.protocol) || !['images.example', 'cdn.example'].includes(parsed.hostname)) {
+        return json(ctx.res, 400, { error: 'host not on the allowlist', host: parsed.hostname });
+      }
+      return json(ctx.res, 200, { fetched: target, note: 'allowlisted host, would fetch here', build: 'fixed' });
+    }
+
+    // VULNERABLE: any URL, fetched with the server's own trust. The internal
+    // header is added because the server believes it is talking to itself.
+    const port = Number(process.env.PORT || 3000);
+    const url = new URL(target);
+    const options = {
+      hostname: url.hostname,
+      port: url.port || port,
+      path: url.pathname + url.search,
+      method: 'GET',
+      headers: { 'x-internal': '1' }
+    };
+    const request = http.request(options, (response) => {
+      let body = '';
+      response.on('data', (c) => { body += c; });
+      response.on('end', () => json(ctx.res, 200, {
+        fetched: target,
+        status: response.statusCode,
+        body: body.slice(0, 2000),
+        build: 'vuln'
+      }));
+    });
+    request.on('error', (err) => json(ctx.res, 502, { error: err.message }));
+    request.end();
+  });
+
+  // ---- 3. Path traversal --------------------------------------------------
+  router.get('/files', (ctx) => {
+    const name = String(ctx.query.get('name') || 'welcome.txt');
+    const base = path.join(FILES_DIR, 'public');
+
+    if (lab.mode('s7', ctx.req) === 'fixed') {
+      // Fixed: resolve first, then ask whether the answer is still inside.
+      const target = path.resolve(base, name);
+      if (!target.startsWith(path.resolve(base) + path.sep)) {
+        return json(ctx.res, 400, { error: 'that file is not public' });
+      }
+      if (!fs.existsSync(target)) return json(ctx.res, 404, { error: 'not found' });
+      return text(ctx.res, 200, fs.readFileSync(target));
+    }
+
+    // VULNERABLE: join, read, done. Try name=../secret.txt
+    const target = path.join(base, name);
+    if (!fs.existsSync(target)) return json(ctx.res, 404, { error: 'not found', tried: target });
+    text(ctx.res, 200, fs.readFileSync(target));
+  });
+};
