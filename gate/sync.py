@@ -300,7 +300,7 @@ def align(lines: list[Line], segments: list, wav: str | None = None,
           # beat scored 0.284-0.442 and 0.193-0.414; a beat whose audio was removed
           # scored 0.396. These sit in the gap. Do not raise them back without a case.
           min_ratio: float = 0.65, min_coverage: float = 0.60,
-          onset_window: float = 0.40, tol: float = 0.04,
+          onset_window: float = 0.40, tol: float = 0.05,
           locate_tolerance: float = 2.0) -> SyncReport:
     env = Envelope(wav) if wav and os.path.exists(wav) else None
     words = words_with_times(segments)

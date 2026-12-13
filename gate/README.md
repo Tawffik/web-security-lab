@@ -121,10 +121,29 @@ Two numbers are printed, one sentence each:
   too many cards and a cut that fails on too many holes read differently here,
   and the difference decides who fixes what.
 
-The floor is **45 % live**, flat for every episode (`--min-live`). It does not
-scale with length: a three-minute episode has less room for filler than a ten
-minute one, not more. The number comes from the standard recorded on the todo
-for this work; it is a flag because it is a decision, not a measurement.
+The floor is the standard's, one per kind of episode, and `--kind` selects it:
+
+| kind | floor | what the kind is |
+|---|---|---|
+| `live` (default) | **70 %** | the subject is a terminal or a browser doing the thing |
+| `hook` | **33 %** | with its two proofs and a real surface |
+| `explainer` | **45 %**, rising to **55 %** when two explainers clear 55 with a measured manifest | capture alternating with cards that explain the capture |
+
+`--min-live` overrides the floor outright. The 45 % this paragraph carried until 13
+December was the gate's own number: no document said 45, and it was applied to every
+kind, so it passed explainers the standard would fail and failed nothing it should.
+
+**The floor is applied to the lower bound of the live figure, not the midpoint.** The
+gate prints both ends - "62.0-66.7 % if every ambiguous state resolved one way" - and
+the verdict uses the lower end, so ambiguous picture cannot carry a cut over a floor it
+does not clear; when the floor falls inside that band the check fails and says the
+verdict turns on it. This governs all three floors.
+
+The explainer's 55 is the format's own obligation rather than a measurement of our
+output: a card explains a capture, so cards may not outlast what they explain, which is
+cards at most 45 per cent. The 45 is the weakest explainer the estate has delivered,
+rounded down, and it is a starting point with a condition on it rather than a standard
+that has settled.
 
 Empty is a defect in its own right, not a debit against the ratio. On the
 rebuilt Ep 2 the ratio cleared its floor at 86.3 % live and the check still
@@ -192,8 +211,12 @@ starts, and every frame that runs past the target.
 A frame is held while **the picture barely changes**, not while the
 classification stays the same. Two consecutive samples are the same held frame
 while less than `--hold-change` percent of the picture differs between them
-(default 0.02 %, measured on a 480x270 grey copy where a cell counts as changed
-above 12 grey levels). The label is carried for context and decides nothing.
+(default 0.3 %, from `probe.HOLD_CHANGE_PCT`, measured on a 160x90 grey copy where a
+cell counts as changed above 6 grey levels, from `probe.HOLD_GRID` and
+`probe.HOLD_LEVEL`). Until 13 December this paragraph said 0.02 %, 480x270 and 12
+levels: three numbers the code had not used for hours, which is the same defect as a
+flag that is accepted and ignored. The label is carried for context and decides
+nothing.
 
 That distinction is the check. A live run where the terminal is being typed into
 is not a held frame, and joining samples by their label used to report 140 s of
@@ -433,7 +456,7 @@ the gate) and downloads the public-domain speech sample the sync fixtures use.
 ## Transferred files: the name carries a transfer key, not the md5
 
 Artefacts for this directory arrive with a hash in the filename, for example
-`live-gate-1.2.0.tar-06f8b373.gz`. That `06f8b373` is a transfer key chosen by
+`live-gate-1.2.0.tar-5d875fa4.gz`. That `5d875fa4` is a transfer key chosen by
 whatever moved the file. It is not the file's md5, and it must never be quoted
 as one. Every transfer is stated with its md5 written separately, taken from the
 file that landed rather than read off the name. The two are kept apart on the

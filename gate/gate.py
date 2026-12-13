@@ -40,7 +40,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 @dataclass
 class Options:
     lab: str
-    min_live: float = 70.0
+    min_live: float = 70.0  # FLOORS["live"]; the dict is defined below this class
+    kind: str = "live"
     duration_tol: float = 0.06
     offset_tol: float = 0.05
     text_origin_x: float = 171.0
@@ -102,6 +103,16 @@ GATE_VERSION = "live-gate/1.2.0"
 # record is a belief, and the check says so in its own output rather than reporting
 # a measurement it cannot support.
 CALIBRATION_DUE = "20 December 2026"
+
+# The standard's floors, one per kind of episode, ruled 13 December. The explainer
+# floor is 45 and rises to 55 when two explainers clear 55 with a measured manifest:
+# 55 is the format's own obligation (cards may not outlast what they explain, so cards
+# at most 45 per cent), and 45 is the weakest explainer the estate has delivered,
+# rounded down. A floor nobody can clear is a reason to stop measuring, and a floor
+# derived from current output alone cannot fail - so the number is the obligation and
+# the ratchet is the honest admission of where the format is today.
+FLOORS = {"live": 70.0, "hook": 33.0, "explainer": 45.0}
+FLOOR_RATCHET = {"explainer": (45.0, 55.0, "two explainers clear 55 with a measured manifest")}
 # 1.2.0: the live floor is the standard's (70 station, 33 hook by override), the sync
 # tolerance is the standard's 50 ms, provenance is a check, and the mixed-script review is
 # out of the verdict order. A figure from this build is not comparable with one from 1.1.0.
@@ -332,6 +343,13 @@ def run_episode(name: str, episode: str, timeline_path: str | None,
         res["checks"]["longest"] = _check(
             "longest", ok, fails_h, metrics_h,
             f"longest unchanged picture {metrics_h['longest_seconds']:.1f} s")
+        res["checks"]["provenance"] = {
+            "verdict": "not_run", "failures": [], "metrics": {},
+            "summary": ("provenance was not reached: this run returned before the inputs "
+                        "could be judged, so pass --takes and --record and run it again"),
+            "proves": report_mod.CLAIMS.get("provenance", {}).get("proves", ""),
+            "cannot": report_mod.CLAIMS.get("provenance", {}).get("cannot", ""),
+        }
         res["verdict"] = "FAIL"
         res["failing_checks"] = ["live", "lines", "placeholders", "mixed"]
         res["skipped_checks"] = [k for k in ("duration", "longest", "sync")
@@ -769,11 +787,12 @@ def main(argv=None) -> int:
     ap.add_argument("--frames", help="optional frames metadata (kinds, source paths)")
     ap.add_argument("--port", dest="expected_port", type=int, default=3000,
                     help="the port the lab runs on; a timeline naming another port fails")
-    ap.add_argument("--min-live", type=float, default=70.0,
-                    help="minimum percent of the episode that must be live. The "
-                         "standard floor is 70 for a station episode; a hook is run "
-                         "with 33 and must carry its two proofs and a real surface "
-                         "(section 7, section 8 check 5)")
+    ap.add_argument("--kind", choices=sorted(FLOORS), default="live",
+                    help="what kind of episode this is, which selects the standard's "
+                         "floor: live 70, hook 33, explainer 45 (section 7)")
+    ap.add_argument("--min-live", type=float, default=None,
+                    help="override the floor in percent; without it the floor comes "
+                         "from --kind, which is the standard's number")
     ap.add_argument("--max-frame", type=float, default=checks.HOLD_BAR_SECONDS,
                     help="a single held frame this long fails the cut (default comes from "
                          "checks.HOLD_BAR_SECONDS, the standard's 3.5 s, not a number typed here)")
@@ -818,7 +837,9 @@ def main(argv=None) -> int:
     ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args(argv)
 
-    opts = Options(lab=args.lab, expected_port=args.expected_port, min_live=args.min_live, duration_tol=args.duration_tol,
+    floor = args.min_live if args.min_live is not None else FLOORS[args.kind]
+    opts = Options(lab=args.lab, expected_port=args.expected_port, min_live=floor,
+                   kind=args.kind, duration_tol=args.duration_tol,
                    offset_tol=args.offset_tol,
                    text_origin_x=args.text_origin_x, text_advance=args.text_advance,
                    frame_width=args.frame_width, content_margin=args.content_margin,

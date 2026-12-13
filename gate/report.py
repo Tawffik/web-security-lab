@@ -98,7 +98,14 @@ def _fmt_at(t) -> str:
 def episode_block(res: dict, max_failures: int = 12, max_review: int = 12) -> str:
     out = [f"{res['name']}  {res['episode']}"]
     for key, label in CHECK_ORDER:
-        c = res["checks"][key]
+        c = res["checks"].get(key)
+        if c is None:
+            # A path that returns before a check is built must not crash the report: the
+            # report is where a verdict is read, and a KeyError here is a crash instead of
+            # a verdict. Say the entry is absent rather than inventing one.
+            out.append(f"  {label:<13} {'ABSENT':<7} this run produced no entry for this "
+                       f"check, so nothing is claimed about it")
+            continue
         verdict = c["verdict"].upper()
         out.append(f"  {label:<13} {verdict:<7} {c['summary']}")
         claim = CLAIMS.get(key, {})
