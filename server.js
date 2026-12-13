@@ -1,0 +1,231 @@
+// server.js — the whole server. Start it with: node server.js
+//
+// What happens to one request, in order, and nothing else:
+//   1. read the URL, the cookies, the body
+//   2. find the session (if any)
+//   3. hand the request to the first route that matches
+// Every feature registers its own routes from src/features/<station>.js.
+const http = require('node:http');
+const path = require('node:path');
+const fs = require('node:fs');
+
+const { open } = require('./src/db');
+const { createLab, FEATURES } = require('./src/lab');
+const { createRouter } = require('./src/router');
+const { parseCookies, cookie, readBody, newSessionId, escapeHtml } = require('./src/util');
+const { send, json, text, html, redirect, page } = require('./src/http');
+
+const PORT = Number(process.env.PORT || 3000);
+const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data', 'default');
+const PUBLIC_DIR = path.join(__dirname, 'public');
+
+const db = open(DATA_DIR);
+const lab = createLab();
+
+// Sessions live in memory: restarting the server logs everyone out. That is fine
+// for a lab and it keeps the state visible. sessions: id -> { userId, authenticated, mfaPending }
+const sessions = new Map();
+// The fake inbox. Reset links and OTP codes are "delivered" here instead of by email,
+// because this lab has no external accounts and nothing leaves the machine.
+const outbox = [];
+
+const router = createRouter();
+
+// ---------------------------------------------------------------- core routes
+
+router.get('/', (ctx) => {
+  html(ctx.res, 200, page('Home', `
+    <h1>One app, nine features, two builds each</h1>
+    <p>This is a shop. It grows one feature per episode, and every feature ships twice:
+       a vulnerable build and a fixed build. You choose which one answers.</p>
+    <p>Sign in as one of the two seeded users, then open <a href="/lab">the lab panel</a>.</p>
+    <ul>
+      <li><code>alice@acme.test</code> / <code>alice123</code> — tenant acme, role admin, owns order 1001</li>
+      <li><code>bob@globex.test</code> / <code>bob123</code> — tenant globex, role user, owns order 2001</li>
+    </ul>
+    <p>Nothing here talks to the internet. No accounts, no keys, no analytics.</p>`, ctx.user));
+});
+
+router.get('/style.css', (ctx) => {
+  const css = fs.readFileSync(path.join(PUBLIC_DIR, 'style.css'));
+  send(ctx.res, 200, css, { 'Content-Type': 'text/css; charset=utf-8' });
+});
+
+router.get('/app.js', (ctx) => {
+  const js = fs.readFileSync(path.join(PUBLIC_DIR, 'app.js'));
+  send(ctx.res, 200, js, { 'Content-Type': 'application/javascript; charset=utf-8' });
+});
+
+router.get('/lab', (ctx) => {
+  const rows = FEATURES.map((f) => {
+    const mode = lab.saved(f.id);
+    return `<tr>
+      <td><code>${f.id}</code></td>
+      <td>${escapeHtml(f.name)}<br><small>${escapeHtml(f.attack)}</small></td>
+      <td class="${mode}">${mode}</td>
+      <td>
+        <form method="post" action="/lab/mode" class="inline">
+          <input type="hidden" name="id" value="${f.id}">
+          <input type="hidden" name="mode" value="vuln"><button ${mode === 'vuln' ? 'disabled' : ''}>vulnerable</button>
+        </form>
+        <form method="post" action="/lab/mode" class="inline">
+          <input type="hidden" name="id" value="${f.id}">
+          <input type="hidden" name="mode" value="fixed"><button ${mode === 'fixed' ? 'disabled' : ''}>fixed</button>
+        </form>
+      </td>
+      <td><a href="/tasks/${f.id}">task</a></td>
+    </tr>`;
+  }).join('');
+
+  html(ctx.res, 200, page('Lab panel', `
+    <h1>Lab panel</h1>
+    <p>Each feature answers as <strong>vulnerable</strong> or <strong>fixed</strong>. Flip one, rerun the same
+       request, and the only thing that changed is the check.</p>
+    ${lab.forced ? `<p class="warn">LAB_MODE=${lab.forced} is set in the environment, so it overrides this panel.
+       Start with <code>npm start</code> to use the saved settings.</p>` : ''}
+    <table><thead><tr><th>#</th><th>Feature</th><th>Build</th><th>Switch</th><th></th></tr></thead>
+    <tbody>${rows}</tbody></table>
+    <p>Two more ways to flip a build: the header <code>x-lab-build: vuln|fixed</code> on one request, or
+       <code>npm run vuln</code> / <code>npm run fixed</code> for two servers side by side (ports 3000 and 3001).</p>
+    <p><a href="/lab/outbox">Fake inbox</a> — reset links and OTP codes land here instead of in email.</p>
+    <form method="post" action="/lab/reset"><button>Set every build back to vulnerable</button></form>`, ctx.user));
+});
+
+router.post('/lab/mode', async (ctx) => {
+  lab.set(ctx.body.id, ctx.body.mode);
+  redirect(ctx.res, 303, '/lab');
+});
+
+router.post('/lab/reset', (ctx) => {
+  lab.setAll('vuln');
+  redirect(ctx.res, 303, '/lab');
+});
+
+router.get('/lab/outbox', (ctx) => {
+  const items = outbox.slice().reverse().map((m) => `
+    <article><h3>${escapeHtml(m.subject)}</h3><p>to ${escapeHtml(m.to)}</p><pre>${escapeHtml(m.body)}</pre></article>`).join('')
+    || '<p>Empty. Ask for a password reset and it appears here.</p>';
+  html(ctx.res, 200, page('Fake inbox', `<h1>Fake inbox</h1>
+    <p>This stands in for the user's email. In a real system these codes would be secret;
+       here they are visible so the lab needs no mail account.</p>${items}`, ctx.user));
+});
+
+// Task pages: the assignment the viewer gets for each feature.
+router.get('/tasks/:id', (ctx) => {
+  const file = path.join(__dirname, 'tasks', `${ctx.params.id}.md`);
+  if (!fs.existsSync(file)) return text(ctx.res, 404, 'No task for ' + ctx.params.id);
+  html(ctx.res, 200, page('Task ' + ctx.params.id,
+    `<p><a href="/lab">back to the lab panel</a></p><pre class="doc">${escapeHtml(fs.readFileSync(file, 'utf8'))}</pre>`, ctx.user));
+});
+
+// ---------------------------------------------------------------- request cycle
+
+function sessionFor(req) {
+  const sid = parseCookies(req.headers.cookie).sid;
+  if (!sid) return { sid: null, session: null };
+  return { sid, session: sessions.get(sid) || null };
+}
+
+// The session cookie. Station 4 owns its flags: the vulnerable build leaves
+// HttpOnly off, so any script on the page can read the session id.
+function startSession(res, req, userId, extra = {}) {
+  const sid = newSessionId();
+  const httpOnly = lab.mode('s4', req) === 'fixed';
+  sessions.set(sid, { userId, authenticated: true, mfaPending: false, ...extra });
+  res.setHeader('Set-Cookie', cookie('sid', sid, { httpOnly, sameSite: 'Lax', maxAge: 3600 }));
+  return sid;
+}
+
+function endSession(res, sid) {
+  if (sid) sessions.delete(sid);
+  res.setHeader('Set-Cookie', cookie('sid', '', { maxAge: 0 }));
+}
+
+// The context object every handler receives. One place to look for what a
+// handler can see: the request, the session, the database, the lab, and the
+// two helpers that write a response.
+function buildContext(req, res, body) {
+  const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+  const { sid, session } = sessionFor(req);
+  let user = null;
+  if (session) {
+    user = db.prepare('SELECT id, tenant_id, email, role FROM users WHERE id = ?').get(session.userId) || null;
+  }
+  return {
+    req, res, url,
+    method: req.method,
+    path: url.pathname,
+    query: url.searchParams,
+    body: body || {},
+    sid, session, user,
+    db, lab, outbox, sessions,
+    startSession: (userId, extra) => startSession(res, req, userId, extra),
+    endSession: () => endSession(res, sid)
+  };
+}
+
+const server = http.createServer(async (req, res) => {
+  let body = {};
+  try {
+    if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method)) body = await readBody(req);
+  } catch (err) {
+    return text(res, 400, 'Could not read the body: ' + err.message);
+  }
+
+  const ctx = buildContext(req, res, body);
+
+  // Station 9: the vulnerable build announces itself on every response.
+  if (lab.mode('s9', req) === 'vuln') res.setHeader('X-Powered-By', 'Nileshop/1.2.3 (node)');
+
+  // Station 3's second half lives here: this build trusts a header that says
+  // which URL the front controller should route on.
+  let routePath = ctx.path;
+  if (lab.mode('s3', req) === 'vuln' && req.headers['x-original-url']) {
+    routePath = String(req.headers['x-original-url']);
+  }
+
+  // Station 3's gate runs here, before any route is chosen, the way a front
+  // controller would. It is given the same path the router will use.
+  const gate = require('./src/features/s3').gate(ctx, routePath, lab.mode('s3', req));
+  if (gate === 'deny') {
+    return text(res, 403, 'Forbidden: the staff area is for admins.');
+  }
+  if (gate === 'login') {
+    return redirect(res, 303, '/login?next=' + encodeURIComponent(ctx.path));
+  }
+
+  const found = router.match(req.method, routePath) || router.match(req.method, ctx.path);
+  if (!found) {
+    if (ctx.path.startsWith('/api/')) return json(res, 404, { error: 'no such endpoint' });
+    return html(res, 404, page('Not found', `<h1>404</h1><p>No route for ${escapeHtml(ctx.method)} ${escapeHtml(ctx.path)}</p>`, ctx.user));
+  }
+
+  try {
+    // Params from the pattern ('/orders/:id') are on the context, so a handler
+    // reads them the same way it reads the query string.
+    ctx.params = found.params;
+    await found.handler(ctx);
+  } catch (err) {
+    // Station 9: the vulnerable build prints the error and the stack to the client.
+    // The fixed build logs it and says nothing.
+    console.error('[error]', err);
+    if (lab.mode('s9', req) === 'fixed') {
+      return text(res, 500, 'Internal error');
+    }
+    return text(res, 500, 'Internal error: ' + err.message + '\n' + err.stack);
+  }
+});
+
+// Every feature adds its routes to the same router, in station order.
+for (const feature of ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9']) {
+  require(`./src/features/${feature}`)(router, { db, lab, outbox, sessions });
+}
+
+server.listen(PORT, () => {
+  console.log(`Security lab on http://localhost:${PORT}`);
+  console.log(`  data: ${DATA_DIR}`);
+  console.log(`  LAB_MODE: ${lab.forced || '(not set — the /lab panel decides)'}`);
+  console.log('  users: alice@acme.test / alice123  ·  bob@globex.test / bob123');
+});
+
+module.exports = { server, db, lab, sessions, outbox };
