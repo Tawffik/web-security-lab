@@ -18,7 +18,16 @@ const CONFIG_PATH = path.join(__dirname, '..', 'lab.config.json');
 // The fourteen stations, in the order the series adds them.
 // The stations with a "fix that fails" build. On the others, asking for naive
 // gets you the vulnerable build, because there is nothing in between.
-const NAIVE = ['s1', 's2', 's3', 's5', 's7', 's8', 's10', 's14'];
+const NAIVE = ['s1', 's2', 's3', 's5', 's7', 's8', 's10', 's11', 's13', 's14'];
+
+class NoSuchBuild extends Error {
+  constructor(id, mode) {
+    super(`station ${id} has no ${mode} build`);
+    this.name = 'NoSuchBuild';
+    this.station = id;
+    this.mode = mode;
+  }
+}
 
 const FEATURES = [
   { id: 's1', name: 'Browser and URL handling', attack: 'Open redirect' },
@@ -70,13 +79,29 @@ function createLab() {
       return modes[id];
     },
     // The build that answers this request.
+    // For the cross-cutting reads that ask about a station the request is not
+    // about (the response header, the front-controller gate): honour a mode only
+    // if that station has it, otherwise fall back to the saved build.
+    quiet(id, req) {
+      if (forced) return forced;
+      const header = req && req.headers['x-lab-build'];
+      if (header === 'vuln' || header === 'fixed') return header;
+      if (header === 'naive' && NAIVE.includes(id)) return header;
+      return modes[id];
+    },
     hasNaive(id) {
       return NAIVE.includes(id);
     },
     mode(id, req) {
       if (forced) return forced;
       const header = req && req.headers['x-lab-build'];
-      if (['vuln', 'naive', 'fixed'].includes(header)) return header;
+      if (['vuln', 'naive', 'fixed'].includes(header)) {
+        // A station with no branch for a mode must not answer as if it had one.
+        // The label goes on the frame, so a mode that does not exist would be a
+        // vuln take with a lying label: refuse it and let the request see why.
+        if (header === 'naive' && !NAIVE.includes(id)) throw new NoSuchBuild(id, header);
+        return header;
+      }
       return modes[id];
     },
     set(id, value) {
@@ -92,4 +117,4 @@ function createLab() {
   };
 }
 
-module.exports = { createLab, FEATURES, NAIVE };
+module.exports = { createLab, FEATURES, NAIVE, NoSuchBuild };

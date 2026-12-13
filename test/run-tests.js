@@ -191,6 +191,13 @@ async function main() {
     const bfla = await request('GET', '/api/admin/users', { cookie: bob, headers: { 'x-lab-build': 'vuln' } });
     check('s5 attack [vuln]: bob, role user, lists every user (BFLA)', bfla.status === 200 && JSON.parse(bfla.body).users.length === 2, `${bfla.status}`);
     const bflaF = await request('GET', '/api/admin/users', { cookie: bob, headers: { 'x-lab-build': 'fixed' } });
+    const usersTenantF = await request('GET', '/api/admin/users', { cookie: alice, headers: { 'x-lab-build': 'fixed' } });
+    check('s5 attack [fixed]: an admin sees only her own tenant on the users page',
+      JSON.parse(usersTenantF.body).users.every((u) => u.tenant_id === 1),
+      `${JSON.parse(usersTenantF.body).users.length} rows`);
+    const usersTenantV = await request('GET', '/api/admin/users', { cookie: alice, headers: { 'x-lab-build': 'vuln' } });
+    check('s5 attack [vuln]: the same request crosses the tenant on the users page',
+      JSON.parse(usersTenantV.body).users.some((u) => u.tenant_id === 2), 'tenant 2 present');
     check('s5 attack [fixed]: bob is refused the admin endpoint', bflaF.status === 403, `${bflaF.status}`);
     const tenant = await request('GET', '/api/tenant/orders', { cookie: alice, headers: { 'x-lab-build': 'vuln' } });
     const tenantRows = tenant.status === 200 ? JSON.parse(tenant.body).orders : [];

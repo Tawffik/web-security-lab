@@ -113,6 +113,19 @@ router.post('/lab/reset', (ctx) => {
   redirect(ctx.res, 303, '/lab');
 });
 
+// Which build answers for a station, and whether that build exists at all.
+// The frame prints the build, so the build has to be real: this is the endpoint
+// the invariant test asks, and the one a lane can curl before it films a label.
+router.get('/lab/build/:id', (ctx) => {
+  const id = String(ctx.params.id);
+  try {
+    const mode = lab.mode(id, ctx.req);
+    return json(ctx.res, 200, { station: id, mode, has_naive: lab.hasNaive(id) });
+  } catch (err) {
+    return json(ctx.res, 400, { station: id, error: err.message });
+  }
+});
+
 router.get('/lab/outbox', (ctx) => {
   const items = outbox.slice().reverse().map((m) => `
     <article><h3>${escapeHtml(m.subject)}</h3><p>to ${escapeHtml(m.to)}</p><pre>${escapeHtml(m.body)}</pre></article>`).join('')
@@ -195,8 +208,13 @@ const server = http.createServer(async (req, res) => {
 
   const ctx = buildContext(req, res, body, raw);
 
-  // Station 9: the vulnerable build announces itself on every response.
-  if (lab.mode('s9', req) === 'vuln') res.setHeader('X-Powered-By', 'Nileshop/1.2.3 (node)');
+  // A build a station does not have is refused here, before any handler runs:
+  // the label goes on the frame, so a label with no build behind it is an error
+  // the request sees rather than a word printed over a vuln take.
+  // Station 9: the vulnerable build announces itself on every response. This
+  // read is about s9, not about the station this request is for, so it asks
+  // quietly: a header aimed at another station must not be refused here.
+  if (lab.quiet('s9', req) === 'vuln') res.setHeader('X-Powered-By', 'Nileshop/1.2.3 (node)');
 
   // Station 3's second half lives here: this build trusts a header that says
   // which URL the front controller should route on. The naive patch never
@@ -219,7 +237,7 @@ const server = http.createServer(async (req, res) => {
 
   // Station 3's gate runs here, before any route is chosen, the way a front
   // controller would. It is given the same path the router will use.
-  const gate = require('./src/features/s3').gate(ctx, routePath, lab.mode('s3', req));
+  const gate = require('./src/features/s3').gate(ctx, routePath, lab.quiet('s3', req));
   if (gate === 'deny') {
     return text(res, 403, 'Forbidden: the staff area is for admins.');
   }
@@ -239,6 +257,9 @@ const server = http.createServer(async (req, res) => {
     ctx.params = found.params;
     await found.handler(ctx);
   } catch (err) {
+    if (err && err.name === 'NoSuchBuild') {
+      return json(res, 400, { error: err.message });
+    }
     // Station 9: the vulnerable build prints the error and the stack to the client.
     // The fixed build logs it and says nothing.
     console.error('[error]', err);
@@ -257,7 +278,14 @@ for (const feature of ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's1
 // Station 11 needs the raw socket, which only arrives on an upgrade event.
 server.on('upgrade', (req, socket, head) => {
   const { handleUpgrade } = require('./src/features/s11');
-  handleUpgrade(req, socket, head, { db, lab, sessions });
+  try {
+    handleUpgrade(req, socket, head, { db, lab, sessions });
+  } catch (err) {
+    // An upgrade has no router behind it, so an error here would otherwise take
+    // the process down. Answer the request and close the socket.
+    socket.write('HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n' + (err && err.message ? err.message : 'bad request') + '\n');
+    socket.destroy();
+  }
 });
 
 server.listen(PORT, HOST, () => {

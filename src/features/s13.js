@@ -53,6 +53,22 @@ function verifyVulnerable(token) {
   return s === sign(`${h}.${p}`) ? payload : null;
 }
 
+function verifyNaive(token) {
+  const [h, p, s] = String(token).split('.');
+  if (!h || !p) return null;
+  let header;
+  let payload;
+  try {
+    header = unb64(h);
+    payload = unb64(p);
+  } catch {
+    return null;
+  }
+  if (header.alg === 'none') return null;
+  if (!s) return payload;
+  return s === sign(`${h}.${p}`) ? payload : null;
+}
+
 function verifyFixed(token) {
   const parts = String(token).split('.');
   if (parts.length !== 3) return null;
@@ -91,7 +107,9 @@ module.exports = function register(router, { db, lab }) {
     if (!header.startsWith('Bearer ')) return json(ctx.res, 401, { error: 'Bearer token required' });
     const token = header.slice(7);
     const mode = lab.mode('s13', ctx.req);
-    const claims = mode === 'fixed' ? verifyFixed(token) : verifyVulnerable(token);
+    const claims = mode === 'fixed' ? verifyFixed(token)
+      : mode === 'naive' ? verifyNaive(token)
+      : verifyVulnerable(token);
     if (!claims) return json(ctx.res, 401, { error: 'invalid token' });
     const user = db.prepare('SELECT id, tenant_id, email, role FROM users WHERE id = ?').get(claims.sub);
     if (!user) return json(ctx.res, 401, { error: 'no such subject' });
@@ -101,4 +119,5 @@ module.exports = function register(router, { db, lab }) {
 
 module.exports.issue = issue;
 module.exports.verifyVulnerable = verifyVulnerable;
+module.exports.verifyNaive = verifyNaive;
 module.exports.verifyFixed = verifyFixed;

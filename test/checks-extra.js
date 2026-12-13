@@ -93,6 +93,26 @@ module.exports = async function extraChecks({ port, dataDir }) {
   try {
     await waitFor(TARGET, target);
 
+    // ---- the build map: does every station have the builds it declares? ---
+    const { FEATURES, NAIVE } = require('../src/lab');
+    const declaredBroken = [];
+    const undeclaredOpen = [];
+    for (const f of FEATURES) {
+      const r = await request('GET', '/lab/build/' + f.id, { headers: { 'x-lab-build': 'naive' } });
+      const body = r.body || '';
+      if (NAIVE.includes(f.id)) {
+        let answered = false;
+        try { answered = r.status === 200 && JSON.parse(body).mode === 'naive'; } catch { answered = false; }
+        if (!answered) declaredBroken.push(f.id);
+      } else if (!(r.status === 400 && /has no naive build/.test(body))) {
+        undeclaredOpen.push(f.id);
+      }
+    }
+    check('build map: every station that declares a naive build answers with one',
+      declaredBroken.length === 0, declaredBroken.join(',') || 'all declared stations answer');
+    check('build map: every station without one refuses the naive label instead of answering as vuln',
+      undeclaredOpen.length === 0, undeclaredOpen.join(',') || 'no station passes the label through');
+
     // ---- s10: file upload ---------------------------------------------
     const png = Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex');
     const controlV = await upload('photo.png', 'image/png', png, 'vuln');
@@ -120,6 +140,13 @@ module.exports = async function extraChecks({ port, dataDir }) {
       travV.status === 201 && fs.existsSync(escaped), `${travV.status} wrote=${fs.existsSync(escaped)}`);
     const travF = await upload('../secret.txt', 'text/plain', 'nope', 'fixed');
     check('s10 attack [fixed]: the same filename is refused', travF.status === 400, `${travF.status}`);
+
+    const travReadF = await request('GET', '/uploads/..%2Flab.sqlite', { headers: { 'x-lab-build': 'fixed' } });
+    check('s10 attack [fixed]: the name on the read side is not a path',
+      travReadF.status === 404, `${travReadF.status} ${travReadF.body.length}b`);
+    const travReadV = await request('GET', '/uploads/..%2Flab.sqlite', { headers: { 'x-lab-build': 'vuln' } });
+    check('s10 attack [vuln]: the same traversal still lands, so the pair can be shown',
+      travReadV.status === 200 && travReadV.body.startsWith('SQLite format 3'), `${travReadV.status} ${travReadV.body.length}b`);
 
     // ---- s11: WebSocket -----------------------------------------------
     const wsControl = await ws.connect({ port, headers: { Origin: originOk, Cookie: bob, 'x-lab-build': 'vuln' }, message: { subscribe: 'orders:2001' } });

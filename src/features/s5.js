@@ -85,8 +85,11 @@ module.exports = function register(router, { db, lab }) {
       // Fixed: the role is checked on the server, on the route itself.
       return json(ctx.res, 403, { error: 'admins only' });
     }
-    // VULNERABLE: logged in is treated as allowed.
-    const users = db.prepare('SELECT id, tenant_id, email, role FROM users ORDER BY id').all();
+    // VULNERABLE: logged in is treated as allowed, and the tenant is not a
+    // condition at all.
+    const users = lab.mode('s5', ctx.req) === 'fixed'
+      ? db.prepare('SELECT id, tenant_id, email, role FROM users WHERE tenant_id = ? ORDER BY id').all(ctx.user.tenant_id)
+      : db.prepare('SELECT id, tenant_id, email, role FROM users ORDER BY id').all();
     if (ctx.path.startsWith('/api/')) return json(ctx.res, 200, { users });
     html(ctx.res, 200, page('Users', `<h1>Users</h1>
       <table><tr><th>id</th><th>tenant</th><th>email</th><th>role</th></tr>
@@ -99,7 +102,13 @@ module.exports = function register(router, { db, lab }) {
     if (lab.mode('s5', ctx.req) === 'fixed' && ctx.user.role !== 'admin') {
       return json(ctx.res, 403, { error: 'admins only' });
     }
-    json(ctx.res, 200, { users: db.prepare('SELECT id, tenant_id, email, role FROM users').all() });
+    // Fixed: the tenant comes from the session here too. This route and the
+    // page above are two handlers for one idea, which is why the first fix
+    // landed on the page and left this one open.
+    const users = lab.mode('s5', ctx.req) === 'fixed'
+      ? db.prepare('SELECT id, tenant_id, email, role FROM users WHERE tenant_id = ? ORDER BY id').all(ctx.user.tenant_id)
+      : db.prepare('SELECT id, tenant_id, email, role FROM users ORDER BY id').all();
+    json(ctx.res, 200, { users });
   });
 
   // ---- tenant level -------------------------------------------------------

@@ -123,7 +123,19 @@ module.exports = function register(router, { lab }) {
   router.get('/uploads/:name', (ctx) => {
     const name = ctx.params.name;
     const mode = lab.mode('s10', ctx.req);
-    const target = path.join(UPLOAD_DIR, name);
+    // The name on the way out is a path exactly like the name on the way in.
+    // Fixed: only the last segment of the name is used, so "../x" becomes "x".
+    // The resolve-and-prefix check below is what still holds if someone later
+    // drops the basename, which is why it is here and not only in the upload.
+    let target;
+    if (mode === 'fixed') {
+      target = path.resolve(UPLOAD_DIR, path.basename(name));
+      if (!target.startsWith(path.resolve(UPLOAD_DIR) + path.sep)) {
+        return json(ctx.res, 404, { error: 'not found' });
+      }
+    } else {
+      target = path.join(UPLOAD_DIR, name);
+    }
     if (!fs.existsSync(target) || !fs.statSync(target).isFile()) {
       return json(ctx.res, 404, { error: 'not found' });
     }

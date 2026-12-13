@@ -102,6 +102,15 @@ function handleUpgrade(req, socket, head, { db, lab, sessions }) {
   const mode = lab.mode('s11', req);
   const origin = String(req.headers.origin || '');
 
+  if (mode === 'naive') {
+    const allowed = [`http://localhost:${PORT}`, `http://127.0.0.1:${PORT}`];
+    if (!allowed.includes(origin)) {
+      socket.write('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\nOrigin not allowed\n');
+      socket.destroy();
+      return;
+    }
+  }
+
   if (mode === 'fixed') {
     // Fixed: the handshake is a cross-origin request, and it gets the same
     // Origin check any other cross-origin request would get.
