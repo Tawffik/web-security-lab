@@ -233,7 +233,7 @@ writes one artefact to `reports/`, and **exits non-zero if any stage fails**.
 | 4 Patch | the real fix, as a diff, checked against the code so the patch file cannot drift, then applied and the server restarted. |
 | 5 Test | `test/pipeline/run-finding.js` against `vuln`, `naive` and `fixed`. It must fail on the first two and pass on the third, so a patch that only hides one vector cannot satisfy it. |
 | 6 Verify | the original request and its control, re-run against the patched build: wrong user gets nothing, right user still works. |
-| 7 Regression | the whole suite, all thirteen stations. |
+| 7 Regression | the whole suite, all fourteen stations. |
 
 The difference the pipeline makes mechanical:
 
