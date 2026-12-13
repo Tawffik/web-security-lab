@@ -36,7 +36,7 @@ const router = createRouter();
 
 router.get('/', (ctx) => {
   html(ctx.res, 200, page('Home', `
-    <h1>One app, nine features, two builds each</h1>
+    <h1>One app, fourteen features, two builds each</h1>
     <p>This is a shop. It grows one feature per episode, and every feature ships twice:
        a vulnerable build and a fixed build. You choose which one answers.</p>
     <p>Sign in as one of the two seeded users, then open <a href="/lab">the lab panel</a>.</p>
