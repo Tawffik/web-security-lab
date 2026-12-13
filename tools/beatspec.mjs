@@ -201,7 +201,7 @@ if (NO_AUDIO) {
     '-filter_complex', filters.join(';') + ';' + mix, '-map', '[aout]', '-ar', '48000', '-ac', '2', mixWav],
     { stdio: ['ignore', 'inherit', 'inherit'] });
   execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', clean, '-i', mixWav, '-map', '0:v', '-map', '1:a',
-    '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', finalPath],
+    '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', finalPath],
     { stdio: ['ignore', 'inherit', 'inherit'] });
 }
 
