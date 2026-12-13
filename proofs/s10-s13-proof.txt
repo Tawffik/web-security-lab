@@ -1,0 +1,253 @@
+=== sign in as bob
+
+=== s10 control (vulnerable): a normal png
+HTTP/1.1 201 Created
+Content-Type: application/json; charset=utf-8
+{
+  "stored": "/tmp/tmp.hWmmzpin2y/uploads/photo.png",
+  "url": "/uploads/photo.png",
+  "claimed_type": "image/png",
+  "bytes": 3,
+  "build": "vuln"
+}
+
+=== s10 control (vulnerable): the uploaded file is served inline
+HTTP/1.1 200 OK
+Content-Type: image/png
+X-Content-Type-Options: nosniff-please
+PNG
+
+=== s10 control (fixed): the same png
+HTTP/1.1 201 Created
+Content-Type: application/json; charset=utf-8
+{
+  "stored": "b04cbf9f3c1d.png",
+  "url": "/uploads/b04cbf9f3c1d.png",
+  "bytes": 3,
+  "build": "fixed"
+}
+
+=== s10 attack A (vulnerable): an .html upload, served as a page on this origin
+HTTP/1.1 201 Created
+Content-Type: application/json; charset=utf-8
+{
+  "stored": "/tmp/tmp.hWmmzpin2y/uploads/evil.html",
+  "url": "/uploads/evil.html",
+  "claimed_type": "text/html",
+  "bytes": 39,
+  "build": "vuln"
+}
+HTTP/1.1 200 OK
+Content-Type: text/html
+X-Content-Type-Options: nosniff-please
+<script>alert(document.cookie)</script>
+
+=== s10 attack A (fixed): the extension is refused
+HTTP/1.1 400 Bad Request
+Content-Type: application/json; charset=utf-8
+{
+  "error": "only .png, .jpg, .jpeg, .pdf are accepted"
+}
+
+=== s10 attack B (vulnerable): filename ../secret.txt writes outside the upload folder
+HTTP/1.1 201 Created
+Content-Type: application/json; charset=utf-8
+{
+  "stored": "/tmp/tmp.hWmmzpin2y/secret.txt",
+  "url": "/uploads/../secret.txt",
+  "claimed_type": "text/plain",
+  "bytes": 3,
+  "build": "vuln"
+}
+file exists at the data root: /tmp/tmp.hWmmzpin2y/secret.txt
+
+=== s10 attack B (fixed): the same filename
+HTTP/1.1 400 Bad Request
+Content-Type: application/json; charset=utf-8
+{
+  "error": "only .png, .jpg, .jpeg, .pdf are accepted"
+}
+
+=== s11 control (vulnerable): bob subscribes to orders:2001 with the right Origin
+101 {"type":"subscribed","channel":"orders:2001","messages":[{"from":"shop","text":"Order 2001: new"},{"from":"shop","text":"Ship to: 48 Harbour Road, Alexandria"}],"build":"vuln"}
+
+=== s11 attack A (vulnerable): the same socket from https://evil.example
+status 101 {"type":"subscribed","channel":"orders:2001","messages":[{"from":"shop","text":"Order 2001: new"},{"from":"shop","text":"Ship to: 48 Harbour Road, Alexandria"}],"build":"vuln"}
+
+=== s11 attack A (fixed): the handshake is refused
+status 403
+
+=== s11 attack B (vulnerable): bob subscribes to alice's channel orders:1001
+{"type":"subscribed","channel":"orders:1001","messages":[{"from":"shop","text":"Order 1001: paid"},{"from":"shop","text":"Ship to: 12 Nile Street, Cairo"}],"build":"vuln"}
+
+=== s11 attack B (fixed): the channel has an owner
+{"type":"error","message":"not your channel"}
+
+=== s12 control (vulnerable): a normal query
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+{
+  "data": {
+    "product": {
+      "name": "Acme Desk Lamp",
+      "price_cents": 12000
+    }
+  },
+  "build": "vuln"
+}
+
+=== s12 attack A (vulnerable): bob asks for alice (user id 1)
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+{
+  "data": {
+    "user": {
+      "email": "alice@acme.test",
+      "password_hash": "scrypt$423aedaba9c24065$d8923c6ac2fb756576e0a3a1a711c70ce0667e12881ad923c47cafb2a19801fa"
+    }
+  },
+  "build": "vuln"
+}
+
+=== s12 attack A (fixed): the same query
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+{
+  "data": {
+    "user": null
+  },
+  "build": "fixed"
+}
+
+=== s12 attack B (vulnerable): the client asks for its own password hash
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+{
+  "data": {
+    "viewer": {
+      "email": "bob@globex.test",
+      "password_hash": "scrypt$72809d1029284652$711ddb0a5424d3f50bc14003fff30513329ad59a93ef0ef3441180323b720b2d"
+    }
+  },
+  "build": "vuln"
+}
+
+=== s12 attack B (fixed): password_hash is not in the shape
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+{
+  "data": {
+    "viewer": {
+      "email": "bob@globex.test"
+    }
+  },
+  "build": "fixed"
+}
+
+=== s13 control (vulnerable): a real token reads its own subject
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+{
+  "claims": {
+    "sub": 2,
+    "email": "bob@globex.test",
+    "role": "user",
+    "iat": 1797124274,
+    "exp": 1797125174
+  },
+  "user": {
+    "id": 2,
+    "tenant_id": 2,
+    "email": "bob@globex.test",
+    "role": "user"
+  },
+  "build": "vuln"
+}
+
+=== s13 attack A (vulnerable): alg none, sub 1 (alice)
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+{
+  "claims": {
+    "sub": 1,
+    "email": "alice@acme.test",
+    "role": "admin"
+  },
+  "user": {
+    "id": 1,
+    "tenant_id": 1,
+    "email": "alice@acme.test",
+    "role": "admin"
+  },
+  "build": "vuln"
+}
+
+=== s13 attack A (fixed): the same forged token
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json; charset=utf-8
+{
+  "error": "invalid token"
+}
+
+=== s13 attack B (vulnerable): the signature removed from a real token
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+{
+  "claims": {
+    "sub": 2,
+    "email": "bob@globex.test",
+    "role": "user",
+    "iat": 1797124274,
+    "exp": 1797125174
+  },
+  "user": {
+    "id": 2,
+    "tenant_id": 2,
+    "email": "bob@globex.test",
+    "role": "user"
+  },
+  "build": "vuln"
+}
+
+=== s13 attack B (fixed): the same token
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json; charset=utf-8
+{
+  "error": "invalid token"
+}
+
+=== target control: sam reads his own ticket 1
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Invoice for March is wrong · TicketBox</title>
+<style>body{font:16px/1.5 system-ui;max-width:44rem;margin:2rem auto;padding:0 1rem}
+input,button{font:inherit;padding:.3rem .5rem} pre{background:#f4f4f4;padding:1rem}</style></head>
+<body><h1>TicketBox</h1>
+      
+
+=== target attack: ada reads sam's ticket 1
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Invoice for March is wrong · TicketBox</title>
+<style>body{font:16px/1.5 system-ui;max-width:44rem;margin:2rem auto;padding:0 1rem}
+input,button{font:inherit;padding:.3rem .5rem} pre{background:#f4f4f4;padding:1rem}</style></head>
+<body><h1>TicketBox</h1>
+      
+Internal note: Refund approved by finance, do not mention in public reply.
+
+=== target attack: the search term is reflected as markup
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Search · TicketBox</title>
+<style>body{font:16px/1.5 system-ui;max-width:44rem;margin:2rem auto;padding:0 1rem}
+input,button{font:inherit;padding:.3rem .5rem} pre{background:#f4f4f4;padding:1rem}</style></head>
+<body><h1>TicketBox</h1><p>No results for <strong><
+<strong><script>alert(1)</script></strong>
+
+=== target attack: next=//evil.example leaves the site
+HTTP/1.1 302 Found
+Location: //evil.example
+redirecting
