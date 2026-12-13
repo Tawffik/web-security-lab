@@ -14,6 +14,7 @@ const { createLab, FEATURES } = require('./src/lab');
 const { createRouter } = require('./src/router');
 const { parseCookies, cookie, readBody, readRawBody, newSessionId, escapeHtml } = require('./src/util');
 const { send, json, text, html, redirect, page } = require('./src/http');
+const mitigations = require('./src/mitigations');
 
 const PORT = Number(process.env.PORT || 3000);
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data', 'default');
@@ -35,8 +36,8 @@ const router = createRouter();
 
 router.get('/', (ctx) => {
   html(ctx.res, 200, page('Home', `
-    <h1>One app, nine features, two builds each</h1>
-    <p>This is a shop. It grows one feature per episode, and every feature ships twice:
+    <h1>One app, fourteen features, two or three builds each</h1>
+    <p>This is a shop. It grows one feature per episode, and every feature ships at least twice:
        a vulnerable build and a fixed build. You choose which one answers.</p>
     <p>Sign in as one of the two seeded users, then open <a href="/lab">the lab panel</a>.</p>
     <ul>
@@ -59,6 +60,12 @@ router.get('/app.js', (ctx) => {
 router.get('/lab', (ctx) => {
   const rows = FEATURES.map((f) => {
     const mode = lab.saved(f.id);
+    const naiveButton = lab.hasNaive(f.id)
+      ? `<form method="post" action="/lab/mode" class="inline">
+           <input type="hidden" name="id" value="${f.id}">
+           <input type="hidden" name="mode" value="naive"><button ${mode === 'naive' ? 'disabled' : ''}>naive</button>
+         </form>`
+      : '<span class="muted" title="no in-between build for this station">—</span>';
     return `<tr>
       <td><code>${f.id}</code></td>
       <td>${escapeHtml(f.name)}<br><small>${escapeHtml(f.attack)}</small></td>
@@ -68,6 +75,7 @@ router.get('/lab', (ctx) => {
           <input type="hidden" name="id" value="${f.id}">
           <input type="hidden" name="mode" value="vuln"><button ${mode === 'vuln' ? 'disabled' : ''}>vulnerable</button>
         </form>
+        ${naiveButton}
         <form method="post" action="/lab/mode" class="inline">
           <input type="hidden" name="id" value="${f.id}">
           <input type="hidden" name="mode" value="fixed"><button ${mode === 'fixed' ? 'disabled' : ''}>fixed</button>
@@ -79,13 +87,16 @@ router.get('/lab', (ctx) => {
 
   html(ctx.res, 200, page('Lab panel', `
     <h1>Lab panel</h1>
-    <p>Each feature answers as <strong>vulnerable</strong> or <strong>fixed</strong>. Flip one, rerun the same
+    <p>Each feature answers as <strong>vulnerable</strong>, <strong>naive</strong> or <strong>fixed</strong>. Flip one, rerun the same
        request, and the only thing that changed is the check.</p>
+    <p><strong>naive</strong> is the patch a competent developer writes first: it looks like a fix, the episode's
+       attack walks straight past it, and only the fixed build holds. It exists on s1, s2, s3, s5, s7, s8, s10 and s14;
+       on the others the dash means there is nothing in between.</p>
     ${lab.forced ? `<p class="warn">LAB_MODE=${lab.forced} is set in the environment, so it overrides this panel.
        Start with <code>npm start</code> to use the saved settings.</p>` : ''}
     <table><thead><tr><th>#</th><th>Feature</th><th>Build</th><th>Switch</th><th></th></tr></thead>
     <tbody>${rows}</tbody></table>
-    <p>Two more ways to flip a build: the header <code>x-lab-build: vuln|fixed</code> on one request, or
+    <p>Two more ways to flip a build: the header <code>x-lab-build: vuln|naive|fixed</code> on one request, or
        <code>npm run vuln</code> / <code>npm run fixed</code> for two servers side by side (ports 3000 and 3001).</p>
     <p><a href="/lab/outbox">Fake inbox</a> — reset links and OTP codes land here instead of in email.</p>
     <form method="post" action="/lab/reset"><button>Set every build back to vulnerable</button></form>`, ctx.user));
@@ -187,10 +198,22 @@ const server = http.createServer(async (req, res) => {
   if (lab.mode('s9', req) === 'vuln') res.setHeader('X-Powered-By', 'Nileshop/1.2.3 (node)');
 
   // Station 3's second half lives here: this build trusts a header that says
-  // which URL the front controller should route on.
+  // which URL the front controller should route on. The naive patch never
+  // touched the routing, only the gate, so it routes on the header too.
   let routePath = ctx.path;
-  if (lab.mode('s3', req) === 'vuln' && req.headers['x-original-url']) {
+  if (lab.mode('s3', req) !== 'fixed' && req.headers['x-original-url']) {
     routePath = String(req.headers['x-original-url']);
+  }
+
+  // The mitigation layer runs before anything else, the way an edge control
+  // would. It is empty unless a pipeline run has put a rule in mitigations.json.
+  const mitigation = mitigations.check(ctx);
+  if (mitigation) {
+    res.setHeader('X-Mitigation', mitigation.rule.id);
+    if (ctx.path.startsWith('/api/')) {
+      return json(res, mitigation.status, { error: mitigation.message, mitigation: mitigation.rule.id });
+    }
+    return text(res, mitigation.status, mitigation.message + ' (' + mitigation.rule.id + ')');
   }
 
   // Station 3's gate runs here, before any route is chosen, the way a front
@@ -226,7 +249,7 @@ const server = http.createServer(async (req, res) => {
 });
 
 // Every feature adds its routes to the same router, in station order.
-for (const feature of ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 's11', 's12', 's13']) {
+for (const feature of ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 's11', 's12', 's13', 's14']) {
   require(`./src/features/${feature}`)(router, { db, lab, outbox, sessions });
 }
 

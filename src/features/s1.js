@@ -34,7 +34,21 @@ function safeNext(next) {
 module.exports = function register(router, { lab }) {
   router.get('/go', (ctx) => {
     const next = ctx.query.get('next');
-    if (lab.mode('s1', ctx.req) === 'fixed') {
+    const mode = lab.mode('s1', ctx.req);
+
+    if (mode === 'naive') {
+      // THE FIX THAT FAILS: refuse anything that looks like a URL.
+      // It stops "https://evil.example" and lets "//evil.example" straight
+      // through, because a scheme-relative URL does not look like one.
+      if (/^[a-z][a-z0-9+.-]*:\/\//i.test(String(next || ''))) {
+        return html(ctx.res, 400, page('Blocked', `
+          <h1>Blocked: no external links here</h1>
+          <p>That looks like a URL, so it was refused.</p>`, ctx.user));
+      }
+      return redirect(ctx.res, 302, next || '/');
+    }
+
+    if (mode === 'fixed') {
       const safe = safeNext(next);
       if (safe === null) {
         return html(ctx.res, 400, page('Blocked', `

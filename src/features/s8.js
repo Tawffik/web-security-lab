@@ -34,7 +34,20 @@ module.exports = function register(router, { db, lab }) {
     if (!product) return html(ctx.res, 404, page('Not found', '<h1>404</h1>', ctx.user));
     const reviews = db.prepare('SELECT author, body FROM reviews WHERE product_id = ? ORDER BY id').all(product.id);
 
-    const rendered = lab.mode('s8', ctx.req) === 'fixed'
+    const mode = lab.mode('s8', ctx.req);
+    if (mode === 'naive') {
+      // THE FIX THAT FAILS: strip <script> tags on the way out. Every payload
+      // that does not need a script tag walks past it, and an <img onerror>
+      // does not need one.
+      const stripped = reviews.map((r) => `<li><strong>${r.author}</strong>: ${String(r.body).replace(/<script/gi, '')}</li>`).join('');
+      return html(ctx.res, 200, page(product.name, `
+        <h1>${escapeHtml(product.name)}</h1>
+        <p>${(product.price_cents / 100).toFixed(2)}</p>
+        <h2>Reviews</h2>
+        <ul id="reviews">${stripped || '<li>No reviews yet.</li>'}</ul>`, ctx.user));
+    }
+
+    const rendered = mode === 'fixed'
       // Fixed: text is text. escapeHtml turns < into &lt;, so the browser shows
       // the characters instead of running them.
       ? reviews.map((r) => `<li><strong>${escapeHtml(r.author)}</strong>: ${escapeHtml(r.body)}</li>`).join('')

@@ -150,6 +150,12 @@ say "target attack: the search term is reflected as markup"
 show "$TARGET/search?q=%3Cscript%3Ealert(1)%3C/script%3E"
 curl -s "$TARGET/search?q=%3Cscript%3Ealert(1)%3C/script%3E" | grep -o '<strong>.*</strong>'
 
+say "target control: invoice id 1 downloads"
+show -b "$TARGET_JAR" "$TARGET/invoice?id=1"
+
+say "target NEGATIVE: the invoice id is cast to a number, so traversal never lands"
+show -b "$TARGET_JAR" "$TARGET/invoice?id=../../secret.txt"
+
 say "target attack: next=//evil.example leaves the site"
 show -X POST "$TARGET/login?next=%2F%2Fevil.example" -H 'content-type: application/json' \
   -d '{"email":"sam@ticketbox.test","password":"sam123"}'

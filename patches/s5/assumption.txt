@@ -1,0 +1,3 @@
+The object is named by a client-supplied id, so the id must be scoped to the caller.
+The old code treated "the row exists" as "you may read the row". Those are two different
+questions, and only the first one was ever asked.

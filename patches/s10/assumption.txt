@@ -1,0 +1,3 @@
+The client controls both the file name and the claimed type, so neither can be the stored
+identity of the file. The old code treated the upload as a name to save; it is bytes to save
+under a name the server chooses, and a type the server decides at the moment it serves them.

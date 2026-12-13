@@ -1,6 +1,11 @@
 // lab.js — decides which build of each feature answers the request.
 //
-// Every feature asks lab.mode('s5') and gets back 'vuln' or 'fixed'.
+// Every feature asks lab.mode('s5') and gets back 'vuln', 'naive' or 'fixed'.
+//
+//   vuln   the feature as it was written first, with the check missing
+//   naive  the patch a competent developer writes first, which the attack
+//          survives. Only the stations that have one are listed in NAIVE.
+//   fixed  the check that actually holds
 // Three ways to choose, in order of precedence:
 //   1. LAB_MODE=vuln|fixed in the environment  -> forces every feature (npm run vuln / npm run fixed)
 //   2. x-lab-build: vuln|fixed request header  -> flips one request, handy for a proof pair in one terminal
@@ -10,7 +15,11 @@ const path = require('node:path');
 
 const CONFIG_PATH = path.join(__dirname, '..', 'lab.config.json');
 
-// The nine stations, in the order the series adds them.
+// The fourteen stations, in the order the series adds them.
+// The stations with a "fix that fails" build. On the others, asking for naive
+// gets you the vulnerable build, because there is nothing in between.
+const NAIVE = ['s1', 's2', 's3', 's5', 's7', 's8', 's10', 's14'];
+
 const FEATURES = [
   { id: 's1', name: 'Browser and URL handling', attack: 'Open redirect' },
   { id: 's2', name: 'JavaScript and client-side', attack: 'Validation only in the browser' },
@@ -24,7 +33,8 @@ const FEATURES = [
   { id: 's10', name: 'File upload', attack: 'Filename traversal, uploaded HTML served inline' },
   { id: 's11', name: 'WebSocket', attack: 'No Origin check, no per-channel authorization' },
   { id: 's12', name: 'GraphQL', attack: 'Object access by id, field-level over-exposure' },
-  { id: 's13', name: 'JWT', attack: 'alg:none, missing signature, no expiry' }
+  { id: 's13', name: 'JWT', attack: 'alg:none, missing signature, no expiry' },
+  { id: 's14', name: 'Agent tool surface (MCP)', attack: 'Tool takes its identity from the arguments' }
 ];
 
 function readConfig() {
@@ -45,7 +55,8 @@ function saveConfig(modes) {
 }
 
 function createLab() {
-  const forced = process.env.LAB_MODE === 'vuln' || process.env.LAB_MODE === 'fixed' ? process.env.LAB_MODE : null;
+  const requested = process.env.LAB_MODE;
+  const forced = ['vuln', 'naive', 'fixed'].includes(requested) ? requested : null;
   let modes = readConfig();
 
   return {
@@ -59,15 +70,18 @@ function createLab() {
       return modes[id];
     },
     // The build that answers this request.
+    hasNaive(id) {
+      return NAIVE.includes(id);
+    },
     mode(id, req) {
       if (forced) return forced;
       const header = req && req.headers['x-lab-build'];
-      if (header === 'vuln' || header === 'fixed') return header;
+      if (['vuln', 'naive', 'fixed'].includes(header)) return header;
       return modes[id];
     },
     set(id, value) {
       if (!FEATURES.some((f) => f.id === id)) throw new Error('unknown feature ' + id);
-      if (value !== 'vuln' && value !== 'fixed') throw new Error('mode must be vuln or fixed');
+      if (!['vuln', 'naive', 'fixed'].includes(value)) throw new Error('mode must be vuln, naive or fixed');
       modes[id] = value;
       saveConfig(modes);
     },
@@ -78,4 +92,4 @@ function createLab() {
   };
 }
 
-module.exports = { createLab, FEATURES };
+module.exports = { createLab, FEATURES, NAIVE };

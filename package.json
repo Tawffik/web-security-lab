@@ -2,7 +2,7 @@
   "name": "security-lab",
   "version": "0.1.0",
   "private": true,
-  "description": "One small app, nine features, each with a vulnerable and a fixed build. Local teaching lab.",
+  "description": "One small app, fourteen features, each with a vulnerable and a fixed build, eight with a third naive build. Local teaching lab.",
   "engines": {
     "node": ">=22.5.0"
   },
@@ -13,6 +13,7 @@
     "reset": "rm -rf data/vuln data/fixed",
     "test": "node test/run-tests.js",
     "target": "node target/server.js",
-    "proof-s10-s13": "bash scripts/proof-s10-s13.sh"
+    "proof-s10-s13": "bash scripts/proof-s10-s13.sh",
+    "pipeline": "bash scripts/patch-pipeline.sh"
   }
 }

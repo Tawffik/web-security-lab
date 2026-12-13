@@ -33,7 +33,22 @@ module.exports = function register(router, { db, lab }) {
   // ---- 1. SQL injection ---------------------------------------------------
   router.get('/api/products/search', (ctx) => {
     const q = String(ctx.query.get('q') || '');
-    if (lab.mode('s7', ctx.req) === 'fixed') {
+    const mode = lab.mode('s7', ctx.req);
+
+    if (mode === 'naive') {
+      // THE FIX THAT FAILS: escape the quote before pasting the term in.
+      // It escapes the double quote, and the string is delimited by a single
+      // one, so the attack does not even notice the patch.
+      const escaped = q.replace(/"/g, '""');
+      const sql = `SELECT id, name, price_cents FROM products WHERE name LIKE '%${escaped}%'`;
+      try {
+        return json(ctx.res, 200, { query: q, sql, rows: db.prepare(sql).all(), build: 'naive' });
+      } catch (err) {
+        return json(ctx.res, 500, { query: q, sql, error: err.message });
+      }
+    }
+
+    if (mode === 'fixed') {
       // Fixed: the term is a value, never part of the statement. The database
       // is told where the value goes, so a quote in the value is just a quote.
       const rows = db.prepare('SELECT id, name, price_cents FROM products WHERE name LIKE ?').all(`%${q}%`);

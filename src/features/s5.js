@@ -34,8 +34,22 @@ module.exports = function register(router, { db, lab }) {
   });
 
   // ---- object level -------------------------------------------------------
-  function loadOrder(ctx, id) {
-    if (lab.mode('s5', ctx.req) === 'fixed') {
+  // `screen` says which door the request came through: the page, or the API.
+  function loadOrder(ctx, id, screen) {
+    const mode = lab.mode('s5', ctx.req);
+
+    if (mode === 'naive') {
+      // THE FIX THAT FAILS: the ownership check was added to the page that was
+      // on screen during the episode, and not to the API behind it. The bug is
+      // still there, one URL over.
+      if (screen === 'page') {
+        return db.prepare('SELECT * FROM orders WHERE id = ? AND user_id = ? AND tenant_id = ?')
+          .get(id, ctx.user.id, ctx.user.tenant_id);
+      }
+      return db.prepare('SELECT * FROM orders WHERE id = ?').get(id);
+    }
+
+    if (mode === 'fixed') {
       // Fixed: the row is only found if it is mine AND in my tenant. Both
       // conditions are in the WHERE clause, so a row that is not mine does not
       // exist as far as this request is concerned.
@@ -48,7 +62,7 @@ module.exports = function register(router, { db, lab }) {
 
   router.get('/orders/:id', (ctx) => {
     if (needLogin(ctx)) return;
-    const order = loadOrder(ctx, ctx.params.id);
+    const order = loadOrder(ctx, ctx.params.id, 'page');
     if (!order) return html(ctx.res, 404, page('Not found', '<h1>404</h1><p>No such order.</p>', ctx.user));
     html(ctx.res, 200, page('Order ' + order.id, `
       <h1>Order ${order.id}</h1>
@@ -59,7 +73,7 @@ module.exports = function register(router, { db, lab }) {
 
   router.get('/api/orders/:id', (ctx) => {
     if (!ctx.user) return json(ctx.res, 401, { error: 'login required' });
-    const order = loadOrder(ctx, ctx.params.id);
+    const order = loadOrder(ctx, ctx.params.id, 'api');
     if (!order) return json(ctx.res, 404, { error: 'not found' });
     json(ctx.res, 200, { order, build: lab.mode('s5', ctx.req) });
   });

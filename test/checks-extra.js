@@ -6,7 +6,7 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const { spawn } = require('node:child_process');
+const { spawn, spawnSync } = require('node:child_process');
 const ws = require('./ws-client');
 
 const TARGET_PORT = 4100;
@@ -181,6 +181,96 @@ module.exports = async function extraChecks({ port, dataDir }) {
     const meUnsignedF = await request('GET', '/api/whoami', { headers: { authorization: 'Bearer ' + unsigned, 'x-lab-build': 'fixed' } });
     check('s13 attack [fixed]: a missing signature is a failure, not a pass', meUnsignedF.status === 401, `${meUnsignedF.status}`);
 
+    // ---- s14: the agent tool surface (MCP) ----------------------------
+    const rpc = (build, params, cookie = bob) => request('POST', '/mcp', {
+      cookie,
+      headers: { 'x-lab-build': build },
+      body: { jsonrpc: '2.0', id: 1, method: 'tools/call', params }
+    });
+    const wallet = (res) => {
+      try { return JSON.parse(JSON.parse(res.body).result.content[0].text); } catch { return {}; }
+    };
+    const rpcError = (res) => {
+      try { return (JSON.parse(res.body).error || {}).code; } catch { return null; }
+    };
+
+    const mcpControl = await rpc('vuln', { name: 'wallet_balance', arguments: { user_id: 2 } });
+    check('s14 control [vuln]: bob reads his own wallet', wallet(mcpControl).user_id === 2, `balance ${wallet(mcpControl).balance}`);
+    const mcpAttack = await rpc('vuln', { name: 'wallet_balance', arguments: { user_id: 1 } });
+    check("s14 attack [vuln]: bob reads alice's wallet with the same cookie", wallet(mcpAttack).user_id === 1, `balance ${wallet(mcpAttack).balance}`);
+    const mcpNaive = await rpc('naive', { name: 'wallet_balance', arguments: { user_id: 1 } });
+    check('s14 naive: the schema patch does not stop the argument', wallet(mcpNaive).user_id === 1, `read user ${wallet(mcpNaive).user_id}`);
+    const beforeMove = wallet(await rpc('vuln', { name: 'wallet_balance', arguments: { user_id: 1 } })).balance;
+    await rpc('vuln', { name: 'wallet_transfer', arguments: { from_user_id: 1, to_user_id: 2, amount: 1000 } });
+    const afterMove = wallet(await rpc('vuln', { name: 'wallet_balance', arguments: { user_id: 1 } })).balance;
+    check("s14 attack [vuln]: money moves out of alice's wallet", afterMove === beforeMove - 10, `${beforeMove} -> ${afterMove}`);
+    const mcpFixed = await rpc('fixed', { name: 'wallet_balance', arguments: { user_id: 1 } });
+    check('s14 attack [fixed]: the argument is refused by name', rpcError(mcpFixed) === -32602, `error ${rpcError(mcpFixed)}`);
+    const mcpFixedOk = await rpc('fixed', { name: 'wallet_balance', arguments: { currency: 'EGP' } });
+    check('s14 control [fixed]: the call the tool is for still works', wallet(mcpFixedOk).user_id === 2, `read user ${wallet(mcpFixedOk).user_id}`);
+    const mcpFixedTransfer = await rpc('fixed', { name: 'wallet_transfer', arguments: { from_user_id: 1, to_user_id: 2, amount: 1000 } });
+    check('s14 attack [fixed]: the transfer cannot name a source', rpcError(mcpFixedTransfer) === -32602, `error ${rpcError(mcpFixedTransfer)}`);
+    const callLog = JSON.parse((await request('GET', '/api/mcp/calls', { cookie: bob })).body);
+    check('s14 evidence: the server recorded session 2 reading user 1', callLog.rows.some((r) => r.session_user === 2 && r.read_user === 1), `${callLog.count} calls recorded`);
+
+    // The station's own regression script, run the way the episode runs it:
+    // exit 0 only when the vulnerable build leaks AND the fixed one refuses.
+    // Skipped when bash or jq is missing, since the Node checks above cover the
+    // same pair; a skip is printed as a skip, never as a pass on its own.
+    const jqThere = spawnSync('bash', ['-c', 'command -v jq'], { encoding: 'utf8' }).status === 0;
+    if (jqThere) {
+      const script = path.join(__dirname, '..', 'scripts', 'regression-s14.sh');
+      const run = spawnSync('bash', [script], {
+        cwd: path.join(__dirname, '..'),
+        env: { ...process.env, BASE: `http://127.0.0.1:${port}` },
+        encoding: 'utf8'
+      });
+      const tail = ((run.stdout || '') + (run.stderr || '')).split('\n').filter(Boolean).slice(-1)[0] || 'no output';
+      check('s14 regression script: leaks on vuln, refuses on fixed', run.status === 0, tail);
+    } else {
+      check('s14 regression script (SKIPPED: jq not installed, the Node checks above cover the pair)', true, 'skipped');
+    }
+
+    // ---- the "fix that fails" build (naive) ---------------------------
+    // Each one looks like a fix in review and is walked past by the episode's
+    // own attack. The fixed build is checked above; this is the middle build.
+    const naiveAbsolute = await request('GET', '/go?next=https://evil.example/phish', { headers: { 'x-lab-build': 'naive' } });
+    const naiveRelative = await request('GET', '/go?next=//evil.example', { headers: { 'x-lab-build': 'naive' } });
+    check('s1 naive: the absolute URL is refused, so it looks fixed', naiveAbsolute.status === 400, `${naiveAbsolute.status}`);
+    check('s1 naive: //evil.example still leaves the site', naiveRelative.status === 302 && naiveRelative.headers.location === '//evil.example', `${naiveRelative.status} -> ${naiveRelative.headers.location}`);
+
+    const naiveQuantity = await request('POST', '/checkout', { cookie: bob, headers: { 'x-lab-build': 'naive' }, body: { product_id: 1, quantity: 500, price_cents: 12000 } });
+    const naivePrice = await request('POST', '/checkout', { cookie: bob, headers: { 'x-lab-build': 'naive' }, body: { product_id: 1, quantity: 2, price_cents: 100 } });
+    const naivePriceBody = naivePrice.status === 201 ? JSON.parse(naivePrice.body) : {};
+    check('s2 naive: the quantity cap is on the server, so 500 is refused', naiveQuantity.status === 400, `${naiveQuantity.status} ${naiveQuantity.body.replace(/\s+/g, ' ')}`);
+    check('s2 naive: the price is still the client\'s, so 2 at 100 cents records 200',
+      naivePrice.status === 201 && naivePriceBody.total_cents === 200, `${naivePrice.status} total=${naivePriceBody.total_cents}`);
+
+    const naiveMethod = await request('POST', '/staff', { cookie: bob, headers: { 'x-lab-build': 'naive' } });
+    const naiveHeader = await request('GET', '/dashboard', { cookie: bob, headers: { 'x-lab-build': 'naive', 'X-Original-URL': '/staff' } });
+    check('s3 naive: every method now goes through the gate, so POST /staff is refused', naiveMethod.status === 403, `${naiveMethod.status}`);
+    check('s3 naive: X-Original-URL still returns the staff page',
+      naiveHeader.status === 200 && naiveHeader.body.includes('Staff area'), `${naiveHeader.status} staff=${naiveHeader.body.includes('Staff area')}`);
+
+    const naiveApi = await request('GET', '/api/orders/1001', { cookie: bob, headers: { 'x-lab-build': 'naive' } });
+    const naivePage = await request('GET', '/orders/1001', { cookie: bob, headers: { 'x-lab-build': 'naive' } });
+    check('s5 naive: the page is patched', naivePage.status === 404, `${naivePage.status}`);
+    check('s5 naive: the API behind it still leaks alice\'s order', naiveApi.status === 200, `${naiveApi.status}`);
+
+    const naiveSqli = await request('GET', "/api/products/search?q=" + encodeURIComponent("' OR 1=1 --"), { headers: { 'x-lab-build': 'naive' } });
+    check('s7 naive: the quote-escape patch leaves the injection working', JSON.parse(naiveSqli.body).rows.length === 3, `${naiveSqli.status} rows=${JSON.parse(naiveSqli.body).rows.length}`);
+
+    await request('POST', '/api/reviews', { body: { product_id: 2, author: 'visitor', body: '<img src=x onerror=alert(document.cookie)>' } });
+    const naiveXss = await request('GET', '/products/2', { headers: { 'x-lab-build': 'naive' } });
+    check('s8 naive: stripping <script> lets the <img onerror> through', naiveXss.body.includes('<img src=x onerror=alert(document.cookie)>'), 'raw markup');
+
+    const naiveHtml = await upload('evil2.html', 'text/html', '<script>alert(1)</script>', 'naive');
+    const naiveTrav = await upload('../secret.png', 'image/png', png, 'naive');
+    const naiveEscaped = path.join(dataDir, 'secret.png');
+    check('s10 naive: the .html extension is refused', naiveHtml.status === 400, `${naiveHtml.status}`);
+    check('s10 naive: ../secret.png is still a png, so it still escapes the folder',
+      naiveTrav.status === 201 && fs.existsSync(naiveEscaped), `${naiveTrav.status} wrote=${fs.existsSync(naiveEscaped)}`);
+
     // ---- the third-party target ---------------------------------------
     const sam = cookieOf(await target('POST', '/login', { body: { email: 'sam@ticketbox.test', password: 'sam123' } }));
     const ada = cookieOf(await target('POST', '/login', { body: { email: 'ada@ticketbox.test', password: 'ada123' } }));
@@ -202,6 +292,13 @@ module.exports = async function extraChecks({ port, dataDir }) {
     check('target attack: next=//evil.example leaves the site (the class from s1)',
       targetRedirect.status === 302 && targetRedirect.headers.location === '//evil.example',
       `${targetRedirect.status} -> ${targetRedirect.headers.location}`);
+
+    // The measured negative: the fourth sink looks like the same bug and is not.
+    const invoiceControl = await target('GET', '/invoice?id=1', { cookie: sam });
+    check('target control: invoice id 1 downloads', invoiceControl.status === 200 && invoiceControl.body.includes('Invoice 1'), `${invoiceControl.status}`);
+    const invoiceNegative = await target('GET', '/invoice?id=' + encodeURIComponent('../../secret.txt'), { cookie: sam });
+    check('target NEGATIVE: the id is cast to a number, traversal never lands',
+      invoiceNegative.status === 400 && !invoiceNegative.body.includes('payroll'), `${invoiceNegative.status} leaked=${invoiceNegative.body.includes('payroll')}`);
   } finally {
     targetChild.kill();
     await new Promise((r) => setTimeout(r, 150));
