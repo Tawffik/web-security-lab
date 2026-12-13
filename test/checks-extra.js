@@ -160,6 +160,24 @@ module.exports = async function extraChecks({ port, dataDir }) {
       s10cF.status === 201 && s10cFGet && String(s10cFGet.headers['content-type']) === 'application/octet-stream',
       `${s10cF.status} then ${s10cFGet ? s10cFGet.headers['content-type'] : '-'}`);
 
+    // ---- the naive half-fix at s6 and s9 --------------------------------
+    const s6n = await request('POST', '/api/cart/quote', { headers: { 'x-lab-build': 'naive' }, body: { product_id: 1, quantity: -3 } });
+    const s6nMass = await request('PATCH', '/api/me', { cookie: bob, headers: { 'x-lab-build': 'naive' }, body: { role: 'admin' } });
+    check('s6 naive: the reported route is fixed and the other two are not',
+      s6n.status === 400 && s6nMass.status === 200,
+      `quote ${s6n.status}, patch ${s6nMass.status}`);
+    await request('PATCH', '/api/me', { cookie: bob, headers: { 'x-lab-build': 'vuln' }, body: { role: 'user' } });
+
+    const s9nRobots = await request('GET', '/robots.txt', { headers: { 'x-lab-build': 'naive' } });
+    const s9nBackup = await request('GET', '/backup.sql', { headers: { 'x-lab-build': 'naive' } });
+    check('s9 naive: robots is emptied and the backup is still served',
+      !s9nRobots.body.includes('/backup.sql') && s9nBackup.status === 200,
+      `robots clean=${!s9nRobots.body.includes('/backup.sql')}, backup ${s9nBackup.status}`);
+    const s9nStack = await request('GET', '/api/import?url=notaurl', { headers: { 'x-lab-build': 'naive' } });
+    check('s9 naive: the error still prints the stack and the build header',
+      /\n\s+at /.test(String(s9nStack.body)) && Boolean(s9nStack.headers['x-powered-by']),
+      `stack=${/\n\s+at /.test(String(s9nStack.body))} header=${s9nStack.headers['x-powered-by'] || '-'}`);
+
     // ---- s10: file upload ---------------------------------------------
     const png = Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex');
     const controlV = await upload('photo.png', 'image/png', png, 'vuln');

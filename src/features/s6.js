@@ -55,13 +55,15 @@ module.exports = function register(router, { db, lab }) {
     if (!product) return json(ctx.res, 400, { error: 'unknown product' });
     const quantity = Number(ctx.body.quantity);
 
-    if (lab.mode('s6', ctx.req) === 'fixed') {
-      // Fixed: the rule the shop actually means. A quantity is a count of
-      // things, so it is a whole number of at least one.
+    const s6mode = lab.mode('s6', ctx.req);
+    if (s6mode !== 'vuln') {
+      // The rule the shop actually means. A quantity is a count of things, so it
+      // is a whole number of at least one. The naive patch adds it to the route
+      // that was in the report, which is this one, and to nothing else.
       if (!Number.isInteger(quantity) || quantity < 1) {
         return json(ctx.res, 400, { error: 'quantity must be a whole number of at least 1' });
       }
-      return json(ctx.res, 200, { total_cents: product.price_cents * quantity, build: 'fixed' });
+      return json(ctx.res, 200, { total_cents: product.price_cents * quantity, build: s6mode });
     }
 
     // VULNERABLE: any number that parses. -3 is a number.

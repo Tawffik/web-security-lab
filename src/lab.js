@@ -18,7 +18,7 @@ const CONFIG_PATH = path.join(__dirname, '..', 'lab.config.json');
 // The fourteen stations, in the order the series adds them.
 // The stations with a "fix that fails" build. On the others, asking for naive
 // gets you the vulnerable build, because there is nothing in between.
-const NAIVE = ['s1', 's2', 's3', 's4', 's5', 's7', 's8', 's10', 's11', 's13', 's14'];
+const NAIVE = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 's11', 's13', 's14'];
 
 class NoSuchBuild extends Error {
   constructor(id, mode) {

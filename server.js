@@ -224,7 +224,7 @@ const server = http.createServer(async (req, res) => {
   // Station 9: the vulnerable build announces itself on every response. This
   // read is about s9, not about the station this request is for, so it asks
   // quietly: a header aimed at another station must not be refused here.
-  if (lab.quiet('s9', req) === 'vuln') res.setHeader('X-Powered-By', 'Nileshop/1.2.3 (node)');
+  if (lab.quiet('s9', req) !== 'fixed') res.setHeader('X-Powered-By', 'Nileshop/1.2.3 (node)');
 
   // Station 3's second half lives here: this build trusts a header that says
   // which URL the front controller should route on. The naive patch never

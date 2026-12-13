@@ -27,7 +27,9 @@ const CHECKLIST = [
 
 module.exports = function register(router, { db, lab }) {
   router.get('/robots.txt', (ctx) => {
-    if (lab.mode('s9', ctx.req) === 'fixed') {
+    if (lab.mode('s9', ctx.req) !== 'vuln') {
+      // Both patched builds empty the map. The naive patch stops there, which is
+      // the first thing anyone does and the whole of the fix it thinks it wrote.
       return text(ctx.res, 200, 'User-agent: *\nDisallow:\n');
     }
     // VULNERABLE: a map of the private parts, handed to anyone who asks.
