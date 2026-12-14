@@ -1,0 +1,205 @@
+{
+  "instrument": "live-gate",
+  "what": "One program, gate.py: it takes the mp4, the timeline, the narration script and a lab checkout, runs seven checks, prints a verdict per check, and exits non-zero if any check fails or could not run.",
+  "repository_home": "Tawffik/web-security-lab, gate/",
+  "written": "2026-12-14T13:50:00+02:00, resolved 14:50, re-pointed 15:29",
+  "written_by": "the lane-ops pass, from the files each entry names in read_from",
+  "rule": "An entry carries a value only when a file or the instrument's own printed identity states it. verified_from_file is true only when the artifact itself was hashed or printed its own identity. Section 0 is the one tools/episode-state.py reads. Only one entry may set claims_record, and it must be section 0: a second entry claiming the record is the defect this file exists to prevent.",
+  "sections": [
+    {
+      "position": 0,
+      "version": "1.1.63",
+      "status": "the version four lanes run as of 15:27 on 2026-12-14",
+      "version_string": "live-gate/1.1.63",
+      "sha256": "cb2eb659c9f3a41e81588210efd59cf026395929e792856653e96775b355faca",
+      "bytes": 109361,
+      "payload_sha256": "8e072270b31b91fceddd6dce72bf6ef1539481528b02f6abbe23ef3ffefb7064",
+      "commit": "bece57b2533c",
+      "manifest": "7d8114e",
+      "read_from": "main hashed the artifact and read the version string out of the module it contains, at 15:27 on 2026-12-14: sha256 of /downloads/live-gate-1.1.63-818f271f.pyz is cb2eb659c9f3a41e81588210efd59cf026395929e792856653e96775b355faca, 109,361 bytes, and gate.py line 103 inside it reads GATE_VERSION = \"live-gate/1.1.63\"",
+      "verified_from_file": true,
+      "claims_record": true,
+      "pending_verification": null,
+      "named_of_record_by": [
+        "production standard lane, 15:27 on 2026-12-14"
+      ],
+      "next": "1.1.64 is in flight: an unbound name in the sync check plus the rows/lines expansion. This entry is a pointer, not a constant: when 1.1.64 ships, the lane that ships it writes section 0 and this one becomes previous. Read the number from here, never from a document."
+    },
+    {
+      "position": 1,
+      "version": "1.1.62",
+      "status": "superseded the same afternoon; it had a crash in it",
+      "sha256": "5bc0bb2131f97f65513965b9060903f4f0dc23afc5bab11c3d7950510908ba61",
+      "read_from": "the lane that distributes the gate, reported to main at 15:27 on 2026-12-14",
+      "verified_from_file": false,
+      "claims_record": false,
+      "named_of_record_by": [],
+      "note": "superseded this afternoon; it had a crash in it, which is why 1.1.64 is being built rather than 1.1.62 being patched back into service"
+    },
+    {
+      "position": 2,
+      "version": "1.1.54",
+      "status": "previous version of record (13:50-15:27 on 2026-12-14)",
+      "version_string": "live-gate/1.1.54",
+      "build": "7df806b3cee6fc6a",
+      "commit": "d1719fd4c19b",
+      "sha256": "928fee0763a943f57aaec420003047a2af0f2ef68332ac0734306e4dcc6e2c69",
+      "bytes": 98466,
+      "carries": "the on-disk OCR cache, and it prints its own identity in every report - the structural fix that ends this class of question",
+      "read_from": "the lane that builds it, 14:48 on 2026-12-14: version string, sha256, build and the checks it prints",
+      "verified_from_file": true,
+      "claims_record": false,
+      "named_of_record_by": [
+        "production standard lane, 14:48 on 2026-12-14, on the evidence below"
+      ],
+      "resolution": "resolved on evidence, not on a rule: the running artifact's own version string and its check list. None of the four earlier claims named it, and 1.1.54 is newer than every one of them."
+    },
+    {
+      "position": 3,
+      "version": "1.1.53",
+      "status": "previous version of record; sheets already in the record were produced by it",
+      "version_string": "live-gate/1.1.53 build dcf2b0a21ff0d1c0 51199f62bae9",
+      "sha256": "9e808ac767b241a9a37d98ab346cdae06ad921a93af7fa08472ecc8ffab9990b",
+      "bytes": 96981,
+      "verdict_checks": [
+        "DURATION",
+        "LIVE RATIO",
+        "LONGEST FRAME",
+        "SEAM",
+        "NARRATION SYNC",
+        "LINE NUMBERS",
+        "PLACEHOLDERS",
+        "SCRIPT MISREAD",
+        "CLIPPED TOKEN",
+        "TERM FORMS"
+      ],
+      "diagnostics": [
+        "MIXED SCRIPT"
+      ],
+      "read_from": "the lane that ran it, 14:48 on 2026-12-14: version string and the checks it prints",
+      "verified_from_file": true,
+      "claims_record": false,
+      "named_of_record_by": [
+        "production standard lane manifest, 12:24 on 2026-12-14"
+      ]
+    },
+    {
+      "position": 4,
+      "version": "1.2.2",
+      "status": "superseded with a higher number",
+      "why": "the gate's README lists seven checks; the artifact running today prints ten verdict-bearing checks that contain all seven, so 1.2.2 lacks SEAM, SCRIPT MISREAD, CLIPPED TOKEN and TERM FORMS and treats MIXED SCRIPT as a verdict rather than a diagnostic. A higher number is not a later build.",
+      "date": "2026-12-13",
+      "package": "live-gate-1.2.2.tar.gz",
+      "gate_py_md5": "20234f23",
+      "gate_py_lines": 1007,
+      "unit_tests": 90,
+      "read_from": "web-security-lab/gate/README.md:504-507",
+      "verified_from_file": true,
+      "claims_record": false,
+      "named_of_record_by": [
+        "web-security-lab/gate/README.md:506"
+      ]
+    },
+    {
+      "position": 5,
+      "version": "1.2.1",
+      "status": "parent of 1.2.2",
+      "read_from": "web-security-lab/gate/README.md:506",
+      "verified_from_file": false,
+      "claims_record": false,
+      "named_of_record_by": []
+    },
+    {
+      "position": 6,
+      "version": "1.2.0",
+      "status": "history",
+      "read_from": "web-security-lab/gate/README.md:506",
+      "verified_from_file": false,
+      "claims_record": false,
+      "named_of_record_by": []
+    },
+    {
+      "position": 7,
+      "version": "1.1.1",
+      "status": "history",
+      "read_from": "web-security-lab/gate/README.md:506",
+      "verified_from_file": false,
+      "claims_record": false,
+      "named_of_record_by": []
+    },
+    {
+      "position": 8,
+      "version": "1.1.0",
+      "status": "history in the gate's README; named as the gate of record in bounty-targets/series/README.md",
+      "read_from": "web-security-lab/gate/README.md:506 and bounty-targets/series/README.md",
+      "verified_from_file": false,
+      "claims_record": false,
+      "named_of_record_by": [
+        "bounty-targets/series/README.md"
+      ]
+    }
+  ],
+  "checks": [
+    "DURATION",
+    "LIVE RATIO",
+    "LONGEST FRAME",
+    "SEAM",
+    "NARRATION SYNC",
+    "LINE NUMBERS",
+    "PLACEHOLDERS",
+    "SCRIPT MISREAD",
+    "CLIPPED TOKEN",
+    "TERM FORMS"
+  ],
+  "checks_source": "the check list live-gate/1.1.53 prints on its own run, reported with its version string at 14:48 on 2026-12-14. The seven names in web-security-lab/gate/README.md are a subset of these ten; MIXED SCRIPT is one of the seven and is a diagnostic on the running gate rather than a verdict, which is how a README can list seven checks and a gate can print ten.",
+  "flags": {
+    "required_in_production": [
+      "--beatspec"
+    ],
+    "source": "web-security-lab/gate/README.md:511-516",
+    "what": "the lead guard: without --beatspec the guard does not run and the sync summary says so, so a pipeline that omits the flag skips it silently"
+  },
+  "withdrawn": [
+    {
+      "version": "1.1.7",
+      "bytes": 54218,
+      "sha256": "d93fcfd5e404098c2e129b8e74c52afa44ba20aabdd0e60aa7b08f90e452430c",
+      "why": "traces to no file: 1.1.7 is in no repository and in no manifest section anyone can open, and a single gate.py compared with a package is not a like-for-like size. Withdrawn 2026-12-14."
+    }
+  ],
+  "diagnostics": [
+    "MIXED SCRIPT"
+  ],
+  "readme_seven": [
+    "DURATION",
+    "LIVE RATIO",
+    "LONGEST FRAME",
+    "NARRATION SYNC",
+    "LINE NUMBERS",
+    "PLACEHOLDERS",
+    "MIXED SCRIPT"
+  ],
+  "claims_history": [
+    {
+      "claim": "1.2.2 is canonical",
+      "source": "web-security-lab/gate/README.md:506",
+      "outcome": "superseded with a higher number - seven checks against the running gate's ten"
+    },
+    {
+      "claim": "1.1.53 is the instrument of record",
+      "source": "production standard lane manifest, 12:24 2026-12-14",
+      "outcome": "was right, now previous version of record; 1.1.54 replaces it"
+    },
+    {
+      "claim": "1.1.0",
+      "source": "bounty-targets/series/README.md",
+      "outcome": "history"
+    },
+    {
+      "claim": "1.1.7 at 54,218 bytes",
+      "source": "a register entry carried by the lane-ops pass",
+      "outcome": "withdrawn: traces to no file"
+    }
+  ],
+  "how_it_stays_true": "The lane that ships the gate writes section 0 in the hour it ships, and nothing else writes a version number. This file moved twice in one afternoon - 1.1.54 at 14:50, 1.1.63 at 15:27 - which is why every document points here instead of naming a version."
+}
