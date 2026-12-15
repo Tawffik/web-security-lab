@@ -1,0 +1,41 @@
+{
+ "cols": 80,
+ "rows": 20,
+ "cwd": "/downloads/lab",
+ "ps1": "$ ",
+ "cps": 55,
+ "term": "xterm-256color",
+ "outdir": "takes/ep9-control/runB",
+ "steps": [
+  {
+   "mark": "ctl-missing-vuln",
+   "after": 1.2,
+   "run": "curl -s -o /dev/null -w '%{http_code}\\n' -H 'x-lab-build: vulnerable' localhost:3000/no-such-path"
+  },
+  {
+   "mark": "ctl-missing-fixed",
+   "after": 1.2,
+   "run": "curl -s -o /dev/null -w '%{http_code}\\n' -H 'x-lab-build: fixed' localhost:3000/no-such-path"
+  },
+  {
+   "mark": "ctl-backup",
+   "after": 1.2,
+   "run": "curl -s -o /dev/null -w '%{http_code}\\n' -H 'x-lab-build: fixed' localhost:3000/backup.sql"
+  },
+  {
+   "mark": "ctl-header",
+   "after": 1.2,
+   "run": "curl -sI -H 'x-lab-build: fixed' localhost:3000/ | grep -ci x-powered-by"
+  },
+  {
+   "mark": "ctl-robots",
+   "after": 1.2,
+   "run": "curl -s -H 'x-lab-build: fixed' localhost:3000/robots.txt"
+  },
+  {
+   "mark": "ctl-search",
+   "after": 1.5,
+   "run": "curl -s -H 'x-lab-build: fixed' 'localhost:3000/api/products/search?q=%27'"
+  }
+ ]
+}

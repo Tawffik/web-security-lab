@@ -44,7 +44,9 @@ TAKE = {
     7: ('ep9-assumption', 'ep9-b2-l3'),
     18: ('ep9-fix-two-effects', 'fix-file'),
     23: ('ep9-artifact-test', 'art-repo'),
-    24: ('ep9-two-lines', 'lines-paths'),
+    24: ('ep9-control', 'ctl-missing-vuln'),   # the control take, recorded 16 Dec; the row's
+                                            # copy is rewritten to what these six commands
+                                            # return (takes/ep9-control/CONTROL-EVIDENCE.md)
 }
 
 
