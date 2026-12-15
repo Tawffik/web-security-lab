@@ -5660,3 +5660,22 @@ FIXED NOW, both mine and cheap:
   gate.frames_meta: 211 by_id, 0 frames without a drawn record, no drawn_text anywhere.
 
 NOT FIXED, named: the timeline `lines` mapping (sync had no subject), and the per-state plan field.
+
+## 22:16 the plan rebuild was tried, measured, and REVERTED - the hypothesis was wrong
+
+I rebuilt the payload's plan per state from each builder's own STATES list (v6: the band and the row
+texts as separate parts, 183 frames), on the theory that the joined line with middots was breaking
+the contiguous-run test. Measured against that test, v6 was WORSE than v5 (191 of 211 frames passing
+against 195), so the theory is wrong and v6 is reverted: v7 sets the plan back to the card-copy
+baseline's line per state id, which is what the gated run used.
+
+I am recording the failure rather than the intention, and I am also recording that MY proxy
+implementation of the contiguous-run test is not the gate's: run against v7 it reports 26 of 211,
+against v5 it reported 195, and the gate reported 16 failures on the same v5 payload. A proxy that
+disagrees with the instrument by that much is not a measurement of anything, and I am not going to
+use it to decide the next move. The drawn-text failure stays OPEN and undiagnosed past the one frame
+I read: the card carries the final clause only, the plan line declares the whole copy, and I do not
+yet know which of the two the check is entitled to call wrong.
+
+v7 sha256 is in out/ep8.frames.json.sha256. What v7 carries that the gated v5 did not: the
+`drawn_text` field removed (the placeholders fix) and the two frames the baseline has no line for.

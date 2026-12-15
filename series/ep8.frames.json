@@ -1,5 +1,5 @@
 {
- "payload_version": 5,
+ "payload_version": 7,
  "source": "out/ep8.timeline.declared.json",
  "frames": [
   {
@@ -93123,7 +93123,7 @@
   "ep8-b6-attack-l1"
  ],
  "lab_root": "/downloads/lab",
- "plan_source": "out/card-copy-baseline.json (extracted from the build, not reviewed as copy)",
+ "plan_source": "out/card-copy-baseline.json joined by state id - the copy of record as extracted from the build on 15 Dec, NOT reviewed as copy. v6 rebuilt the plan per part from the builders' STATES lists and was REVERTED: measured against the contiguous-run test it was worse (191 of 211 against 195), so the joined shape is not the cause of the drawn-text failures.",
  "frames_with_plan": 209,
  "drawn_source": "frames8/rowN-M.drawn.json, written by the card page at paint time; joined by row name and state index in src/rebuild_frames_payload.py",
  "frames_with_drawn_record": 211,
