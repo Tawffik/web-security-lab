@@ -112,8 +112,15 @@ module.exports = function register(router, { db, lab }) {
     at TEXT NOT NULL
   )`);
   if (!db.prepare('SELECT count(*) c FROM wallets').get().c) {
-    db.prepare('INSERT INTO wallets (user_id,currency,balance_cents) VALUES (?,?,?)').run(1, 'EGP', 480000);
-    db.prepare('INSERT INTO wallets (user_id,currency,balance_cents) VALUES (?,?,?)').run(2, 'EGP', 120000);
+    // The wallet owners are the seeded users, in id order, not the numbers 1
+    // and 2: an instance's user ids come from its secret (src/instance.js), and
+    // a wallet that named a literal id would belong to nobody.
+    const seeded = db.prepare('SELECT id FROM users ORDER BY id').all();
+    const opening = [480000, 120000];
+    seeded.forEach((user, index) => {
+      db.prepare('INSERT INTO wallets (user_id,currency,balance_cents) VALUES (?,?,?)')
+        .run(user.id, 'EGP', opening[index] == null ? 0 : opening[index]);
+    });
   }
 
   const money = (cents) => cents / 100;

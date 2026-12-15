@@ -7,6 +7,7 @@ const path = require('node:path');
 const fs = require('node:fs');
 const { DatabaseSync } = require('node:sqlite');
 const { hashPassword } = require('./util');
+const instance = require('./instance');
 
 const SCHEMA = `
 CREATE TABLE tenants (id INTEGER PRIMARY KEY, slug TEXT NOT NULL, name TEXT NOT NULL);
@@ -60,8 +61,8 @@ function open(dataDir) {
 
 function seed(db) {
   const tenant = db.prepare('INSERT INTO tenants (id, slug, name) VALUES (?, ?, ?)');
-  tenant.run(1, 'acme', 'Acme Trading');
-  tenant.run(2, 'globex', 'Globex Logistics');
+  tenant.run(instance.id('tenant', 1), 'acme', 'Acme Trading');
+  tenant.run(instance.id('tenant', 2), 'globex', 'Globex Logistics');
 
   const user = db.prepare(
     'INSERT INTO users (id, tenant_id, email, password_hash, role, mfa_enabled) VALUES (?, ?, ?, ?, ?, ?)'
@@ -69,20 +70,20 @@ function seed(db) {
   // Lab-only passwords, printed in the README. Never reuse them anywhere.
   // Alice has MFA switched on, so station 4 has something to skip.
   // Bob does not, so the other demos can log in with one request.
-  user.run(1, 1, 'alice@acme.test', hashPassword('alice123'), 'admin', 1);
-  user.run(2, 2, 'bob@globex.test', hashPassword('bob123'), 'user', 0);
+  user.run(instance.id('user', 1), instance.id('tenant', 1), 'alice@acme.test', hashPassword('alice123'), 'admin', 1);
+  user.run(instance.id('user', 2), instance.id('tenant', 2), 'bob@globex.test', hashPassword('bob123'), 'user', 0);
 
   const product = db.prepare('INSERT INTO products (id, tenant_id, name, price_cents) VALUES (?, ?, ?, ?)');
-  product.run(1, 1, 'Acme Desk Lamp', 12000);
-  product.run(2, 1, 'Acme Notebook', 1500);
-  product.run(3, 2, 'Globex Cargo Strap', 4500);
+  product.run(instance.id('product', 1), instance.id('tenant', 1), 'Acme Desk Lamp', 12000);
+  product.run(instance.id('product', 2), instance.id('tenant', 1), 'Acme Notebook', 1500);
+  product.run(instance.id('product', 3), instance.id('tenant', 2), 'Globex Cargo Strap', 4500);
 
   const order = db.prepare(
     'INSERT INTO orders (id, tenant_id, user_id, product_id, quantity, total_cents, status, address) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
   );
   // The two objects the whole series attacks.
-  order.run(1001, 1, 1, 1, 1, 12000, 'paid', '12 Nile Street, Cairo');
-  order.run(2001, 2, 2, 3, 2, 9000, 'new', '48 Harbour Road, Alexandria');
+  order.run(instance.id('order', 1001), instance.id('tenant', 1), instance.id('user', 1), instance.id('product', 1), 1, 12000, 'paid', '12 Nile Street, Cairo');
+  order.run(instance.id('order', 2001), instance.id('tenant', 2), instance.id('user', 2), instance.id('product', 3), 2, 9000, 'new', '48 Harbour Road, Alexandria');
 
   const review = db.prepare('INSERT INTO reviews (id, tenant_id, product_id, author, body) VALUES (?, ?, ?, ?, ?)');
   review.run(1, 1, 1, 'alice', 'Good lamp, arrived in two days.');

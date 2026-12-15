@@ -15,6 +15,7 @@ const { createRouter } = require('./src/router');
 const { parseCookies, cookie, readBody, readRawBody, newSessionId, escapeHtml } = require('./src/util');
 const { send, json, text, html, redirect, page } = require('./src/http');
 const mitigations = require('./src/mitigations');
+const instance = require('./src/instance');
 
 const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.LAB_HOST || '127.0.0.1';
@@ -133,6 +134,12 @@ router.get('/lab/outbox', (ctx) => {
   html(ctx.res, 200, page('Fake inbox', `<h1>Fake inbox</h1>
     <p>This stands in for the user's email. In a real system these codes would be secret;
        here they are visible so the lab needs no mail account.</p>${items}`, ctx.user));
+});
+
+// The instance's public name. A finding records this so a checker can tell
+// whether it was written against this instance or another learner's.
+router.get('/lab/instance', (ctx) => {
+  json(ctx.res, 200, { fingerprint: instance.fingerprint(), seeded: instance.seeded });
 });
 
 // Task pages: the assignment the viewer gets for each feature.
