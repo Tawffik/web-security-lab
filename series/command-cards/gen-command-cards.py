@@ -28,7 +28,10 @@ def parse_runs(text):
     """`run <label> <term>` lines, with the term as the shell would pass it."""
     runs = []
     for line in text.splitlines():
-        m = re.match(r"\s*run\s+(\S+|\"[^\"]+\"|'[^']+')\s+(.*?)\s*$", line)
+        # quoted labels FIRST: `\S+` would match `"quote` out of `run "quote or 1=1" ...` and the
+        # term would then carry the rest of the label. Caught 15 Dec 21:26 by reading a generated
+        # command that had the label mashed into the payload.
+        m = re.match(r"\s*run\s+(\"[^\"]+\"|'[^']+'|\S+)\s+(.*?)\s*$", line)
         if not m:
             continue
         label = m.group(1).strip("\"'")

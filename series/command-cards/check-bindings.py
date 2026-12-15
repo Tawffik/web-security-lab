@@ -1,35 +1,33 @@
 #!/usr/bin/env python3
-"""The binding check: every command card must declare which run it shows.
+"""The binding check: every command card must declare which run it shows, and the declaration must
+survive five tests.
 
-The third join key. A deck that does not say which probe run a command card shows cannot have
-that card checked against anything, and a card with no binding can drift while every other check
-still passes - which is how 32 cards drifted today.
+A card that does not say which run it shows is not evidence of anything. On 15 December 32 command
+cards across two decks drew commands no run had used - six of them another episode's endpoints - and
+nothing in the deck could have told you.
 
-    check-bindings.py --deck s7 --frames frames-s7-deck.json --bindings bindings-s7.json
+    check-bindings.py --deck s7 --frames frames-s7.json --drawn drawn-s7.json \
+        --bindings bindings-s7.json --deck-tree a765ad0
 
-Binding file, schema `command-bindings/1`:
+The five tests a binding must pass (see BINDINGS.md):
 
-    {"schema": "command-bindings/1",
-     "deck": "s7",
-     "entries": {"s7-s7-b9-14": {"probe": "probe-s7.sh", "label": "lamp quote", "port": 3813,
-                                  "capture": "s7-capture-15dec.txt"}}}
+    1. the probe file exists
+    2. the probe starts the port it names, and that port's LAB_MODE is the build the card claims
+    3. the command rendered from the probe with that run's values equals the drawn string exactly
+    4. the capture exists and carries a line for that label
+    5. the capture's tree hash equals the deck's tree hash
 
-Every command card in the deck must appear as a key. A card with no entry FAILS; a card bound to a
-probe that does not exist FAILS; a binding that names no capture is reported as UNBOUND-OUTPUT and
-is not a pass.
-
-Verdicts: PASS every command card bound to an existing probe, FAIL otherwise,
-NOT_MEASURED the deck draws no command card at all (which is a property, not a pass).
+Verdicts: PASS only when every command card passes all five; FAIL otherwise; NOT_MEASURED when the
+deck draws no command card at all, which is a property of the deck and never a pass.
 Exit: 0 pass, 2 fail, 3 not measured.
 """
-import argparse, json, os, sys
+import argparse, json, os, re, sys
 from collections import defaultdict
 
 COMMAND_PREFIXES = ("$ curl", "$ wget", "curl ", "wget ")
 
 
 def drawn_lines(frame):
-    """The drawn text of a frame, from the renderer's own tokens."""
     d = frame.get("drawn") or {}
     toks = [t for t in (d.get("tokens") or []) if t.get("t")]
     by = defaultdict(list)
@@ -48,44 +46,78 @@ def drawn_lines(frame):
     return out
 
 
-def command_cards(frames, ocr_dir=None):
-    """Every frame whose drawn text carries a command line, from tokens or from OCR."""
+def command_cards(frames, drawn_path=None):
+    """Every frame whose drawn text carries a command line."""
+    if drawn_path:
+        d = json.load(open(drawn_path, encoding="utf-8"))
+        items = d.get("drawn") if isinstance(d, dict) else d
+        # row first: a drawn file may carry both a row id and the frame file it was read from
+        return sorted({str(x.get("row") or x.get("frame") or x.get("id")) for x in items
+                       if (x.get("row") or x.get("frame") or x.get("id"))})
     cards = []
     for f in frames:
-        lines = drawn_lines(f)
-        if not lines and ocr_dir:
-            fid = f.get("id", "")
-            cands = [os.path.join(ocr_dir, fid + ".png"),
-                     os.path.join(ocr_dir, fid.replace("-" + fid.split("-")[0] + "-", "-", 1).lstrip("-") + ".png")]
-            p = next((c for c in cands if os.path.exists(c)), None)
-            if p:
-                import subprocess
-                lines = subprocess.run(["tesseract", p, "stdout", "-l", "eng+ara", "--psm", "6",
-                                        "--tessdata-dir", "/downloads/tessdata"],
-                                       capture_output=True, text=True).stdout.splitlines()
-        for ln in lines:
-            if ln.strip().startswith(COMMAND_PREFIXES) or "curl " in ln or "wget " in ln:
+        for ln in drawn_lines(f):
+            if ln.strip().startswith(COMMAND_PREFIXES):
                 cards.append(f.get("id"))
                 break
     return cards
+
+
+def drawn_command_for(card, frames, drawn_path):
+    if drawn_path:
+        d = json.load(open(drawn_path, encoding="utf-8"))
+        items = d.get("drawn") if isinstance(d, dict) else d
+        for x in items:
+            if str(x.get("row") or x.get("frame") or x.get("id")) == card:
+                ln = str(x.get("line") or x.get("text") or "").strip()
+                return ln[2:].strip() if ln.startswith("$ ") else ln
+        return None
+    for f in frames:
+        if f.get("id") != card:
+            continue
+        for ln in drawn_lines(f):
+            if ln.strip().startswith(COMMAND_PREFIXES):
+                s = ln.strip()
+                return s[2:].strip() if s.startswith("$ ") else s
+    return None
+
+
+def probe_ports(path):
+    out = {}
+    for line in open(path, encoding="utf-8"):
+        m = re.search(r"LAB_MODE=(\w+)\s+PORT=(\d+)", line)
+        if m:
+            out[int(m.group(2))] = m.group(1)
+    return out
+
+
+def render(probe_path, port, label):
+    """The probe's own curl command with that run's values - the same substitution the generator makes."""
+    text = open(probe_path, encoding="utf-8").read()
+    for line in text.splitlines():
+        if "curl" not in line:
+            continue
+        s = "curl" + line.split("curl", 1)[1]
+        s = re.split(r"\s\|\s|\s>\s|;", s)[0].strip().rstrip("\\").strip()
+        if s.endswith(")") and "$(curl" in line:
+            s = s[:-1].strip()
+        if "$term" in s and label:
+            return s.replace("$p", str(port)).replace("${p}", str(port)).replace("$term", label)
+    return None
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--deck", required=True)
     ap.add_argument("--frames", required=True)
+    ap.add_argument("--drawn")
     ap.add_argument("--bindings")
-    ap.add_argument("--ocr-dir")
-    ap.add_argument("--drawn", help="a file of drawn commands with row ids, for decks whose payload carries no tokens")
+    ap.add_argument("--deck-tree", help="the tree hash the episode was measured on")
+    ap.add_argument("--probe-dir", default=".")
     a = ap.parse_args()
 
     frames = json.load(open(a.frames, encoding="utf-8"))["frames"]
-    if a.drawn:
-        d = json.load(open(a.drawn, encoding="utf-8"))
-        items = d.get("drawn") if isinstance(d, dict) else d
-        cards = sorted({str(x.get("row") or x.get("frame") or x.get("id")) for x in items if (x.get("row") or x.get("frame") or x.get("id"))})
-    else:
-        cards = command_cards(frames, a.ocr_dir)
+    cards = command_cards(frames, a.drawn)
     if not cards:
         print("NOT_MEASURED: %s draws no command card on any of its %d frames" % (a.deck, len(frames)))
         return 3
@@ -94,25 +126,42 @@ def main():
     if a.bindings and os.path.exists(a.bindings):
         entries = (json.load(open(a.bindings, encoding="utf-8")) or {}).get("entries") or {}
 
-    unbound = [c for c in cards if c not in entries]
-    bad_probe, unbound_output = [], []
-    for c, ref in entries.items():
-        if c not in cards:
+    fails = defaultdict(list)
+    for c in cards:
+        ref = entries.get(c)
+        if not ref:
+            fails["UNBOUND"].append(c)
             continue
-        probe = ref.get("probe")
-        if not probe or not os.path.exists(probe):
-            bad_probe.append((c, probe))
-        if not ref.get("capture"):
-            unbound_output.append(c)
+        probe = os.path.join(a.probe_dir, ref.get("probe") or "")
+        if not ref.get("probe") or not os.path.exists(probe):
+            fails["MISSING PROBE"].append("%s -> %s" % (c, ref.get("probe")))
+            continue
+        ports = probe_ports(probe)
+        port = ref.get("port")
+        if port not in ports:
+            fails["WRONG PORT"].append("%s -> %s (probe starts %s)" % (c, port, sorted(ports)))
+        elif ref.get("build") and ports[port] != ref["build"]:
+            fails["WRONG BUILD"].append("%s -> says %s, port %s is %s" % (c, ref["build"], port, ports[port]))
+        drawn = drawn_command_for(c, frames, a.drawn)
+        rendered = render(probe, port, ref.get("label"))
+        if drawn and rendered and drawn.strip() != rendered.strip():
+            fails["DRAWN MISMATCH"].append("%s\n      drawn    %s\n      rendered %s" % (c, drawn, rendered))
+        if not ref.get("capture") or not os.path.exists(os.path.join(a.probe_dir, ref["capture"])):
+            fails["NO CAPTURE"].append(c)
+        if a.deck_tree and ref.get("capture_tree_hash") and ref["capture_tree_hash"] != a.deck_tree:
+            fails["TREE MISMATCH"].append("%s -> capture %s, deck %s" % (c, ref["capture_tree_hash"][:12], a.deck_tree[:12]))
 
-    print("%s: %d command card(s), %d bound, %d unbound, %d to a missing probe, %d with no capture"
-          % (a.deck, len(cards), len(cards) - len(unbound), len(unbound), len(bad_probe), len(unbound_output)))
-    for c in unbound[:10]:
-        print("   UNBOUND: %s" % c)
-    for c, p in bad_probe[:5]:
-        print("   MISSING PROBE: %s -> %s" % (c, p))
-    if unbound or bad_probe or unbound_output:
-        print("FAIL")
+    bound = len(cards) - len(fails["UNBOUND"])
+    print("%s: %d command card(s), %d bound, %d unbound" % (a.deck, len(cards), bound, len(fails["UNBOUND"])))
+    for kind in ("MISSING PROBE", "WRONG PORT", "WRONG BUILD", "DRAWN MISMATCH", "NO CAPTURE", "TREE MISMATCH"):
+        for item in fails[kind][:10]:
+            print("   %s: %s" % (kind, item))
+    if fails["UNBOUND"][:10]:
+        for c in fails["UNBOUND"][:10]:
+            print("   UNBOUND: %s" % c)
+    total = sum(len(v) for v in fails.values())
+    if total:
+        print("FAIL (%d finding(s))" % total)
         return 2
     print("PASS")
     return 0

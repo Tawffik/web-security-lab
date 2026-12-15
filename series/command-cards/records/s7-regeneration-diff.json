@@ -1,0 +1,258 @@
+{
+ "deck": "s7",
+ "schema": "regeneration-diff/1",
+ "why": "every command card's drawn string against the command the run used, produced BEFORE regeneration so the record shows which cards were fabricated and how rather than the replacement being silent.",
+ "totals": {
+  "cards": 27,
+  "exact": 0,
+  "by_class": {
+   "same port and payload, string differs": 19,
+   "port in the run, payload never sent": 8
+  }
+ },
+ "cards": [
+  {
+   "row": "s7-b2",
+   "drawn": "curl -sG localhost:3811/api/products/search --data-urlencode 'q=lamp'",
+   "port": 3811,
+   "payload": "lamp",
+   "recorded_twin": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp\"",
+   "class": "same port and payload, string differs",
+   "exact": false
+  },
+  {
+   "row": "s7-b2",
+   "drawn": "curl -sG localhost:3811/api/products/search --data-urlencode 'q=lamp'",
+   "port": 3811,
+   "payload": "lamp",
+   "recorded_twin": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp\"",
+   "class": "same port and payload, string differs",
+   "exact": false
+  },
+  {
+   "row": "s7-b2",
+   "drawn": "curl -sG localhost:3811/api/products/search --data-urlencode 'q=lamp'",
+   "port": 3811,
+   "payload": "lamp",
+   "recorded_twin": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp\"",
+   "class": "same port and payload, string differs",
+   "exact": false
+  },
+  {
+   "row": "s7-b5",
+   "drawn": "curl -sG localhost:3812/api/products/search --data-urlencode 'q=x\" OR \"1\"=\"1'",
+   "port": 3812,
+   "payload": "x\" OR \"1\"=\"1",
+   "recorded_twin": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\"",
+   "class": "same port and payload, string differs",
+   "exact": false
+  },
+  {
+   "row": "s7-b5",
+   "drawn": "curl -sG localhost:3812/api/products/search --data-urlencode 'q=x\" OR \"1\"=\"1'",
+   "port": 3812,
+   "payload": "x\" OR \"1\"=\"1",
+   "recorded_twin": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\"",
+   "class": "same port and payload, string differs",
+   "exact": false
+  },
+  {
+   "row": "s7-b5",
+   "drawn": "curl -sG localhost:3812/api/products/search --data-urlencode 'q=x\" OR \"1\"=\"1'",
+   "port": 3812,
+   "payload": "x\" OR \"1\"=\"1",
+   "recorded_twin": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\"",
+   "class": "same port and payload, string differs",
+   "exact": false
+  },
+  {
+   "row": "s7-b6",
+   "drawn": "curl -sG localhost:3812/api/products/search --data-urlencode \"q=' OR 1=1 --\"",
+   "port": 3812,
+   "payload": " OR 1=1 --",
+   "recorded_twin": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+   "class": "same port and payload, string differs",
+   "exact": false
+  },
+  {
+   "row": "s7-b6",
+   "drawn": "curl -sG localhost:3812/api/products/search --data-urlencode \"q=' OR 1=1 --\"",
+   "port": 3812,
+   "payload": " OR 1=1 --",
+   "recorded_twin": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+   "class": "same port and payload, string differs",
+   "exact": false
+  },
+  {
+   "row": "s7-b6",
+   "drawn": "curl -sG localhost:3812/api/products/search --data-urlencode \"q=' OR 1=1 --\"",
+   "port": 3812,
+   "payload": " OR 1=1 --",
+   "recorded_twin": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+   "class": "same port and payload, string differs",
+   "exact": false
+  },
+  {
+   "row": "s7-b7",
+   "drawn": "curl -sG localhost:3812/api/products/search --data-urlencode 'q=x\" OR \"1\"=\"1'",
+   "port": 3812,
+   "payload": "x\" OR \"1\"=\"1",
+   "recorded_twin": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\"",
+   "class": "same port and payload, string differs",
+   "exact": false
+  },
+  {
+   "row": "s7-b7",
+   "drawn": "curl -sG localhost:3812/api/products/search --data-urlencode 'q=x\" OR \"1\"=\"1'",
+   "port": 3812,
+   "payload": "x\" OR \"1\"=\"1",
+   "recorded_twin": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\"",
+   "class": "same port and payload, string differs",
+   "exact": false
+  },
+  {
+   "row": "s7-b7",
+   "drawn": "curl -sG localhost:3812/api/products/search --data-urlencode \"q=' OR 1=1 --\"",
+   "port": 3812,
+   "payload": " OR 1=1 --",
+   "recorded_twin": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+   "class": "same port and payload, string differs",
+   "exact": false
+  },
+  {
+   "row": "s7-b7",
+   "drawn": "curl -sG localhost:3812/api/products/search --data-urlencode \"q=' OR 1=1 --\"",
+   "port": 3812,
+   "payload": " OR 1=1 --",
+   "recorded_twin": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+   "class": "same port and payload, string differs",
+   "exact": false
+  },
+  {
+   "row": "s7-b9",
+   "drawn": "curl -sG localhost:3812/api/products/search --data-urlencode \"q=' OR 1=1 --\"",
+   "port": 3812,
+   "payload": " OR 1=1 --",
+   "recorded_twin": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+   "class": "same port and payload, string differs",
+   "exact": false
+  },
+  {
+   "row": "s7-b9",
+   "drawn": "curl -sG localhost:3812/api/products/search --data-urlencode \"q=' OR 1=1 --\"",
+   "port": 3812,
+   "payload": " OR 1=1 --",
+   "recorded_twin": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+   "class": "same port and payload, string differs",
+   "exact": false
+  },
+  {
+   "row": "s7-b9",
+   "drawn": "curl -sG localhost:3812/api/products/search --data-urlencode \"q=lamp'\"",
+   "port": 3812,
+   "payload": "lamp",
+   "recorded_twin": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp\"",
+   "class": "same port and payload, string differs",
+   "exact": false
+  },
+  {
+   "row": "s7-b9",
+   "drawn": "curl -sG localhost:3812/api/products/search --data-urlencode \"q=lamp'\"",
+   "port": 3812,
+   "payload": "lamp",
+   "recorded_twin": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp\"",
+   "class": "same port and payload, string differs",
+   "exact": false
+  },
+  {
+   "row": "s7-b13",
+   "drawn": "curl -sG localhost:3812/api/products/search --data-urlencode \"q=lamp'\"",
+   "port": 3812,
+   "payload": "lamp",
+   "recorded_twin": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp\"",
+   "class": "same port and payload, string differs",
+   "exact": false
+  },
+  {
+   "row": "s7-b13",
+   "drawn": "curl -sG localhost:3812/api/products/search --data-urlencode \"q=lamp'\"",
+   "port": 3812,
+   "payload": "lamp",
+   "recorded_twin": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp\"",
+   "class": "same port and payload, string differs",
+   "exact": false
+  },
+  {
+   "row": "s7-b13",
+   "drawn": "curl -sG localhost:3812/api/products/search --data-urlencode 'q=lamp%'",
+   "port": 3812,
+   "payload": "lamp%",
+   "recorded_twin": null,
+   "class": "port in the run, payload never sent",
+   "exact": false
+  },
+  {
+   "row": "s7-b13",
+   "drawn": "curl -sG localhost:3812/api/products/search --data-urlencode 'q=lamp_'",
+   "port": 3812,
+   "payload": "lamp_",
+   "recorded_twin": null,
+   "class": "port in the run, payload never sent",
+   "exact": false
+  },
+  {
+   "row": "s7-b14",
+   "drawn": "curl -s localhost:3812/api/admin/users -b alice.txt",
+   "port": 3812,
+   "payload": null,
+   "recorded_twin": null,
+   "class": "port in the run, payload never sent",
+   "exact": false
+  },
+  {
+   "row": "s7-b14",
+   "drawn": "curl -s localhost:3812/api/admin/users -b alice.txt",
+   "port": 3812,
+   "payload": null,
+   "recorded_twin": null,
+   "class": "port in the run, payload never sent",
+   "exact": false
+  },
+  {
+   "row": "s7-b14",
+   "drawn": "curl -s localhost:3812/api/orders/1001 -b bob.txt",
+   "port": 3812,
+   "payload": null,
+   "recorded_twin": null,
+   "class": "port in the run, payload never sent",
+   "exact": false
+  },
+  {
+   "row": "s7-b14",
+   "drawn": "curl -s localhost:3812/api/orders/1001 -b bob.txt",
+   "port": 3812,
+   "payload": null,
+   "recorded_twin": null,
+   "class": "port in the run, payload never sent",
+   "exact": false
+  },
+  {
+   "row": "s7-b14",
+   "drawn": "curl -s localhost:3812/api/admin/users -b bob.txt",
+   "port": 3812,
+   "payload": null,
+   "recorded_twin": null,
+   "class": "port in the run, payload never sent",
+   "exact": false
+  },
+  {
+   "row": "s7-b14",
+   "drawn": "‎$ curl -s localhost:3812/api/admin/users -b bob.txt",
+   "port": 3812,
+   "payload": null,
+   "recorded_twin": null,
+   "class": "port in the run, payload never sent",
+   "exact": false
+  }
+ ]
+}
