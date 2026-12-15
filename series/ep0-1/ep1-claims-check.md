@@ -31,7 +31,20 @@ Three things are reported per claim and then the disagreements: what the NARRATI
 | 7 | b8a | the fixed build: three of them, all 400 - `//evil.example`, the inverted one, and the third the same as the first but encoded | 121.5-124.5 s: the code card (s1 41-43). 128.0-144.5 s: the control terminal, vuln 302 /orders then naive 302 /orders. No frame in the beat shows the fixed build or a 400 | fixed: 400 on all three | UNPROVEN as a picture (the claim is true of the app; the beat that should show it does not) |
 | 8 | b8b | the thing that must work: same control request, 302, Location `/orders`; the fix is not confined | 148.5-151.5 s: "# the patch everyone writes first: naive build ... shape 1: //evil.example ... 302"; 154.5 s: vuln control, 302 Location /orders | fixed: /orders 302 Location /orders | PROVEN |
 | 9 | b9 | four sentences: the line, the control, what was not tested, what is next | 160.9 s: fixed control, 302 Location /orders; 168.0 s: naive build, `next=http://evil.example`, 400 Bad Request | fixed: /orders 302 Location /orders; naive: http://evil.example 400 | PROVEN |
-| 10 | b13 | what you did not test: the rest of the redirect routes in the app, the encoded variants left for you, and what `javascript:` does | 248.0 s: "THE GATE + FOUR SENTENCES" | s4.js:57 redirects to `/go?next=` with a caller-supplied `next`, and s5.js:22 builds `/login?next=`; neither is exercised in ep1. So "the rest of the redirect routes" is true | PROVEN for the route sentence |
+| 10 | b13 | what you did not test: the rest of the redirect routes in the app and the encoded variants left for you; `javascript:` is introduced as the next subject, not carried as an untested item | 248.0 s: "THE GATE + FOUR SENTENCES" | s4.js:57 redirects to `/go?next=` with a caller-supplied `next`, and s5.js:22 builds `/login?next=`; neither is exercised in ep1. So "the rest of the redirect routes" is true | PROVEN for the route sentence |
+
+## b13's third sentence, re-recorded 15 Dec 2026
+
+Row 10 above described the delivered take. In the delivered audio sentence three names no
+`javascript:` at all and sentence four introduces it as the next subject, so the claim column now
+reads that way rather than counting the word as an untested item.
+
+The third sentence is being re-recorded with approved text. The delivered sentence is
+`واللي ما اختبرتوش: باقي مسارات الـredirect في التطبيق، والشكل المتشفّر اللي سبتها لك.` and the
+replacement is `واللي ما اختبرناهوش: باقي أشكال التشفير زي الـdouble encoding.` - 62 characters, one
+untested item, the same shape as the sentence it replaces, with the redirect routes left to the row
+above that already says them. The row it produces has to be re-checked against
+this table when the take exists; until then this file describes v24, not the rebuilt row.
 
 ## The disagreements
 
