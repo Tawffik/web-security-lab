@@ -112,5 +112,63 @@
   "voice": "not recorded here: the ep9 voice of record lives in the re-cut lane voice manifest, which is not in this repo and not reachable from this lane.",
   "proposed_line_id": "ep9-b10-l4b (row 24 currently names ep9-b10-l4 and ep9-b10-l5, which carry the old copy)",
   "window_arithmetic": "each state plays over its own request: 2.974, 2.881, 2.846, 2.517 s, and 5.894 s for the last state over robots and the search together",
-  "question_for_the_lane": "the copy voices to about 10 s while the recording runs 17.913 s from the opening mark. If each state's picture sits at its own mark, everything fits and the row is about 10 s. If the row runs as one window from the first mark for the audio length, the picture stops at 0.8 + 10 = 10.8 s and the robots and search states would play over footage that never reaches their commands. The marks are in the file either way; which of the two the builder does decides whether this copy is long enough."
+  "outputs_measured": {
+    "s": [
+      2.58,
+      5.461,
+      8.307,
+      10.826,
+      13.066,
+      15.619
+    ],
+    "source": "runA/events.json, decoded pty stream: 404, 404, 404, 0, robots body, search JSON"
+  },
+  "windows_per_state": [
+    {
+      "state": 1,
+      "mark": "ctl-missing-vuln",
+      "from": 0.8,
+      "to": 2.58,
+      "window_s": 1.78,
+      "chars": 26,
+      "needs_ch_s": 14.61
+    },
+    {
+      "state": 2,
+      "mark": "ctl-missing-fixed",
+      "from": 3.775,
+      "to": 5.461,
+      "window_s": 1.686,
+      "chars": 15,
+      "needs_ch_s": 8.9
+    },
+    {
+      "state": 3,
+      "mark": "ctl-backup",
+      "from": 6.656,
+      "to": 8.307,
+      "window_s": 1.651,
+      "chars": 25,
+      "needs_ch_s": 15.14
+    },
+    {
+      "state": 4,
+      "mark": "ctl-header",
+      "from": 9.502,
+      "to": 10.826,
+      "window_s": 1.324,
+      "chars": 16,
+      "needs_ch_s": 12.08
+    },
+    {
+      "state": 5,
+      "mark": "ctl-robots",
+      "from": 12.019,
+      "to": 15.619,
+      "window_s": 3.6,
+      "chars": 39,
+      "needs_ch_s": 10.83
+    }
+  ],
+  "finding": "per state on its own mark, with the output times measured from the pty stream rather than assumed at the next mark. States 2, 4 and 5 have room. State 1 needs 14.6 ch/s and state 3 needs 15.1 ch/s to finish before their own output lands, which is inside what this voice does on short utterances but with little margin. State 5 has 3.6 s for 39 characters, and the row should run to at least 15.6 s so the JSON is on screen while it is named."
 }
