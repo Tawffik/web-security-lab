@@ -49,12 +49,9 @@ production machine; what is here is what has to survive the machine.
 2. live-gate/1.2.32 crashes on a schema-legal string `drawn` record (`checks.py`, `_slots_of_line`).
    The changelog says the drawn-text line changed again in 1.2.33 and 1.2.34, so the run waits on a
    gate built from main rather than on a payload reshaped to fit the reader.
-3. ep1's two narration takes are rendered and landed (15 Dec 21:42; files, hashes and the row
-   arithmetic are in `GAP-ep1-take-set.md`). The b13 row has to be re-derived around the new
-   sentence, and ep1's first gate has not run.
-4. The ep1 take set is missing from everywhere the estate can reach: 32 of ep1's 34 clips, and
-   ep0's 13, are on a production machine nothing can currently name. Named gap, with what it
-   blocks and what would close it: `GAP-ep1-take-set.md`.
+3. ep1's two narration takes are rendered and landed in `/downloads/ep01-lines`: the b13
+   replacement sentence, 12.960 s, and the b2 line with one clause cut, 8.280 s. The b13 row
+   has to be re-derived around the new sentence, and ep1's first gate has not run.
 
 ## A measurement worth keeping
 
