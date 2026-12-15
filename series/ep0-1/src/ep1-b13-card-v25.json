@@ -1,0 +1,35 @@
+{
+ "clip": "ep1-b13-card-v25.mp4",
+ "role": "record, not deliverable",
+ "what": "the b13 card re-rendered with the replacement line 3 as worded at 23:45 (باقي مسارات الـredirect، وأشكال التشفير التانية زي الـdouble encoding), four reveal states placed on frames 0/300/520/675",
+ "frames": 824,
+ "duration_s": 27.466667,
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "codec": "h264 crf16",
+ "audio": "none - picture only",
+ "md5": "c196b9cd877b74c5501f6249a69311a9",
+ "sha256": "67fb1d5d1c9dfb50bd1169829425170f542b7a670fd5d2dd4617b6535633df53",
+ "bytes": 311914,
+ "superseded_because": "the wording changed: double encoding is tested and handled by the app (400 on the fixed build, measured 23:45:40 and 23:47:28), so it cannot sit under what-you-did-not-test. This file is kept as the record of what v25 said.",
+ "placement": {
+  "rv1": [
+   0,
+   299
+  ],
+  "rv2": [
+   300,
+   519
+  ],
+  "rv3": [
+   520,
+   674
+  ],
+  "rv4": [
+   675,
+   823
+  ]
+ },
+ "verified": "eight frames pulled from the delivered file matched against the four states: 0.5 and 9.9 rv1, 10.1 and 16.9 rv2, 17.4 and 22.4 rv3, 22.6 and 27.4 rv4"
+}
