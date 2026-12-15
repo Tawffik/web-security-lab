@@ -109,5 +109,8 @@
     9.31,
     10.52
   ],
-  "voice": "not recorded here: the ep9 voice of record lives in the re-cut lane voice manifest, which is not in this repo and not reachable from this lane."
+  "voice": "not recorded here: the ep9 voice of record lives in the re-cut lane voice manifest, which is not in this repo and not reachable from this lane.",
+  "proposed_line_id": "ep9-b10-l4b (row 24 currently names ep9-b10-l4 and ep9-b10-l5, which carry the old copy)",
+  "window_arithmetic": "each state plays over its own request: 2.974, 2.881, 2.846, 2.517 s, and 5.894 s for the last state over robots and the search together",
+  "question_for_the_lane": "the copy voices to about 10 s while the recording runs 17.913 s from the opening mark. If each state's picture sits at its own mark, everything fits and the row is about 10 s. If the row runs as one window from the first mark for the audio length, the picture stops at 0.8 + 10 = 10.8 s and the robots and search states would play over footage that never reaches their commands. The marks are in the file either way; which of the two the builder does decides whether this copy is long enough."
 }

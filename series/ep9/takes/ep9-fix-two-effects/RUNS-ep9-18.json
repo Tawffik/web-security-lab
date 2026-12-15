@@ -1,0 +1,61 @@
+{
+  "row": "ep9-18",
+  "take": "takes/ep9-fix-two-effects",
+  "take_events_s": 9.745,
+  "render_s": 11.14,
+  "source": "series/ep9/takes/ep9-fix-two-effects/COPY-ep9-18.md at 2c5bc03, table \"The copy, one clause per state\". Texts copied byte for byte.",
+  "measured_from": "runA/events.json: duration 9.745 s, marks fix-file 800.0 ms and fix-header 4726.9 ms",
+  "proposed_line_id": "ep9-b8-l2b (row 18 currently names ep9-b8-l2 and ep9-b8-l3, which carry the old copy)",
+  "window_arithmetic": "states 1 to 3 play over the first command and its output, 3.927 s between the two marks; state 4 plays over the second command and its output, 5.018 s to the end of the recording",
+  "states": [
+    {
+      "state": 1,
+      "run": 1,
+      "text": "الفيكس، والإثبات",
+      "chars": 16,
+      "over": "the prompt for the fixed build",
+      "predicted_voice_s": [
+        1.23,
+        1.39
+      ]
+    },
+    {
+      "state": 2,
+      "run": 2,
+      "text": "نفس الريكوست، بعد الفيكس",
+      "chars": 24,
+      "over": "the first curl running",
+      "predicted_voice_s": [
+        1.85,
+        2.09
+      ]
+    },
+    {
+      "state": 3,
+      "run": 3,
+      "text": "بيرجع 404",
+      "chars": 9,
+      "over": "`Not found` / `404`",
+      "predicted_voice_s": [
+        0.69,
+        0.78
+      ]
+    },
+    {
+      "state": 4,
+      "run": 4,
+      "text": "والهيدر مش موجود",
+      "chars": 16,
+      "over": "the second curl printing `0`",
+      "predicted_voice_s": [
+        1.23,
+        1.39
+      ]
+    }
+  ],
+  "predicted_total_voice_s": [
+    5.0,
+    5.65
+  ],
+  "finding": "states 1 to 3 total 49 characters, which voices to 3.77 to 4.26 s against the 3.927 s between the two marks: it fits at the fast end and overruns by up to 0.33 s at the slow end, where the 404 output would land while state 3 is still being spoken. The whole copy voices to about 5.4 s, not the 10 to 11 s the copy file predicts for the row."
+}
