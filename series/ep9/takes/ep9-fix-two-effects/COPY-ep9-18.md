@@ -15,17 +15,21 @@ eight states narrated the fix's parts and the CWE-200 / OWASP A02 labels, which 
 the same two commands rather than work of their own; they are what makes the row eighteen seconds
 longer than its footage.
 
-## The copy, one clause per state, to what the two commands show
+## The copy, one clause per state
 
-| state | line | over |
-| --- | --- | --- |
-| 1 | الفيكس، والإثبات | the prompt for the fixed build |
-| 2 | نفس الريكوست، بعد الفيكس | the first curl running |
-| 3 | بيرجع 404 | `Not found` / `404` |
-| 4 | والهيدر مش موجود | the second curl printing `0` |
+Three states, not four. The 404 lands at 2.233 s in the take, 1.433 s after the opening mark, so
+the first two clauses (40 characters, 2.7-3.0 s of voice) could not both be said before the output
+appeared - the 404 would show while the words that name it were still being spoken. States one and
+two are merged.
 
-Four states, about 10-11 s of voice against 11.167 s of footage, so the row is the length of its
-capture rather than twice it.
+| state | line | chars | over |
+| --- | --- | --- | --- |
+| 1 | الفيكس، نفس الريكوست | 20 | the fixed build, the same request again |
+| 2 | بيرجع 404 | 9 | `Not found` / `404` at 2.233 s |
+| 3 | والهيدر مش موجود | 16 | the second curl printing `0` |
+
+The runs file the voice lane owns (RUNS-ep9-18.json, beside this) is the authority for the words
+and the windows; this table is the evidence they were written against.
 
 ## Why the labels are not in the copy
 

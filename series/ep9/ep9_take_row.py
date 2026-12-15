@@ -49,7 +49,10 @@ TAKE = {
     5: ('ep9-assumption', ['ep9-b2-l1']),
     6: ('ep9-assumption', ['ep9-b2-l2']),
     7: ('ep9-assumption', ['ep9-b2-l3']),
-    18: ('ep9-fix-two-effects', ['fix-file', 'fix-file', 'fix-file', 'fix-header']),
+    18: ('ep9-fix-two-effects', ['fix-file', 'fix-file', 'fix-header']),   # three states: the fix
+                                                                       # and the repeat in one
+                                                                       # picture, then the 404,
+                                                                       # then the header
     23: ('ep9-artifact-test', ['art-repo', 'art-run']),
     24: ('ep9-control', ['ctl-missing-vuln', 'ctl-missing-fixed', 'ctl-backup', 'ctl-header',
                          'ctl-robots']),
