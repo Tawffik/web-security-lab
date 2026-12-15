@@ -170,5 +170,35 @@
       "needs_ch_s": 10.83
     }
   ],
-  "finding": "per state on its own mark, with the output times measured from the pty stream rather than assumed at the next mark. States 2, 4 and 5 have room. State 1 needs 14.6 ch/s and state 3 needs 15.1 ch/s to finish before their own output lands, which is inside what this voice does on short utterances but with little margin. State 5 has 3.6 s for 39 characters, and the row should run to at least 15.6 s so the JSON is on screen while it is named."
+  "finding": "per state on its own mark, with the output times measured from the pty stream rather than assumed at the next mark. States 2, 4 and 5 have room. State 1 needs 14.6 ch/s and state 3 needs 15.1 ch/s to finish before their own output lands, which is inside what this voice does on short utterances but with little margin. State 5 has 3.6 s for 39 characters, and the row should run to at least 15.6 s so the JSON is on screen while it is named.",
+  "rate_rule": {
+    "rule": "the pace band depends on utterance length, and the long-line band must not be used for a short clause",
+    "measured_points": [
+      {
+        "chars": 252,
+        "seconds": 23.4,
+        "rate": 10.79,
+        "note": "derived from the ep0 limits render, file not on this box"
+      },
+      {
+        "chars": 126,
+        "seconds": 10.4,
+        "rate": 12.12
+      },
+      {
+        "chars": 66,
+        "seconds": 4.44,
+        "rate": 14.86
+      },
+      {
+        "chars": 62,
+        "seconds": 4.64,
+        "rate": 13.36
+      }
+    ],
+    "caveat": "ordering is not reliable under 70 characters: 66 came back faster than 62, so a short clause should be budgeted to about ten per cent rather than quoted to two decimals",
+    "consequence_for_these_rows": "11.5 to 13 ch/s is the band for the long ep9 narration lines. A 20 to 40 character clause runs at 13.4 to 14.9 ch/s, and measuring a short clause with the long-line band overstates it by about 1.5 s per state, which is how a row that fits gets called tight and a row that does not fit gets called fine."
+  },
+  "row_length_requirement": "at least 15.6 s, so the search JSON is on screen while it is named (approved by main, 16 Dec 00:51)",
+  "status": "copy approved as written, not yet voiced"
 }
