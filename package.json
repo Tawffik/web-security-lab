@@ -11,7 +11,7 @@
     "vuln": "LAB_MODE=vuln PORT=3000 DATA_DIR=data/vuln node server.js",
     "fixed": "LAB_MODE=fixed PORT=3001 DATA_DIR=data/fixed node server.js",
     "reset": "rm -rf data/vuln data/fixed",
-    "test": "node test/run-tests.js",
+    "test": "node test/run-tests.js && node scripts/check-build-stamp.js",
     "target": "node target/server.js",
     "proof-s10-s13": "bash scripts/proof-s10-s13.sh",
     "pipeline": "bash scripts/patch-pipeline.sh"

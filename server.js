@@ -17,6 +17,16 @@ const { send, json, text, html, redirect, page } = require('./src/http');
 const mitigations = require('./src/mitigations');
 const instance = require('./src/instance');
 
+// The build of record, in a file, because the two programs that have to agree
+// with an episode about "which build answered" cannot ask git from inside a
+// request: the checker that scores a finding, and the gate that signs an episode
+// off. scripts/check-build-stamp.js keeps this value to a real commit in this
+// history, so it cannot become a chip that reads like a reference and resolves to
+// nothing.
+const BUILD_STAMP = (() => {
+  try { return fs.readFileSync(path.join(__dirname, 'BUILD'), 'utf8').trim(); } catch { return null; }
+})();
+
 const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.LAB_HOST || '127.0.0.1';
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data', 'default');
@@ -140,6 +150,19 @@ router.get('/lab/outbox', (ctx) => {
 // whether it was written against this instance or another learner's.
 router.get('/lab/instance', (ctx) => {
   json(ctx.res, 200, { fingerprint: instance.fingerprint(), seeded: instance.seeded });
+});
+
+// What build this is. A verdict measured against a lab nobody can identify is not
+// a verdict about the build an episode quotes, so this route exists to be compared
+// with a pin instead of trusted.
+router.get('/lab/build', (ctx) => {
+  json(ctx.res, 200, {
+    commit: BUILD_STAMP,
+    mode: lab.forced,
+    saved_mode: lab.forced ? null : 'per-station, see /lab',
+    bind_host: HOST,
+    host_patch: HOST === '127.0.0.1' ? 'present' : 'overridden by LAB_HOST'
+  });
 });
 
 // Task pages: the assignment the viewer gets for each feature.

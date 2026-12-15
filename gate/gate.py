@@ -942,7 +942,10 @@ def main(argv=None) -> int:
         print("pass --tessdata /path/to/tessdata (holding ara.traineddata and "
               "eng.traineddata), or set TESSDATA_PREFIX. No check was run and no "
               "episode was judged.", file=sys.stderr)
-        return 3
+        # The README's contract: 2 is INCOMPLETE, a check that could not run; 3 is a
+        # bad invocation. A box with no OCR data is the first, not the second, and a
+        # lane that reads 3 goes to fix its arguments instead of its install.
+        return 2
 
     results = []
     if args.directory:

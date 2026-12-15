@@ -26,11 +26,21 @@ telemetry. It runs on your machine and stores its data in a file next to it.
 
 ### One patch on top of the recorded build
 
-The episodes show a build chip reading `bd155a05`. This repository is that build
-plus one safety patch, and nothing else in code: `server.js` binds `127.0.0.1`
-unless you ask it not to. The recorded build called `server.listen(PORT)` with no
-host, which puts a deliberately vulnerable app on every interface of whatever
-machine runs it.
+The build of record is `BUILD` (read it, do not retype it), and
+`GET /lab/build` returns it with the `LAB_MODE` the server was started under and
+whether the safety patch below is in effect, so a program can compare rather than
+trust. `scripts/check-build-stamp.js` fails if the stamp is not a real commit in
+this history.
+
+Episodes published before 15 December 2026 carry a chip reading `bd155a05`. That
+is not a commit in this history and never was, so it is a label, not a reference;
+the videos are not rewritten. From the commit that added `BUILD` the chip is the
+stamp, and every consumer agrees on one identity.
+
+This repository is that build plus one safety patch, and nothing else in code:
+`server.js` binds `127.0.0.1` unless you ask it not to. The recorded build called
+`server.listen(PORT)` with no host, which puts a deliberately vulnerable app on
+every interface of whatever machine runs it.
 
 ```diff
  const PORT = Number(process.env.PORT || 3000);
