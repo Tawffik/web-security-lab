@@ -69,6 +69,7 @@
     "evidence_cited_not_restated": [
       "ep1-encoding-matrix-2347.md",
       "app-observations-15dec.md",
+      "ep1-claims-check-addendum-15dec.md",
       "ep1-claims-check.md"
     ]
   },
@@ -89,5 +90,6 @@
     "chars": 95,
     "why_this_one": "both halves come from a measurement: the routes half from b10 limits plus s4.js:57 and s5.js:22 not being exercised anywhere in ep1, the malformed-input half from the twenty-payload matrix. Main ruled the coverage form over the crash on 15 Dec 23:49."
   },
-  "bytes": 188473
+  "bytes": 188473,
+  "retime": "ep1-retime-16dec.md"
 }
