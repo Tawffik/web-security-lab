@@ -39,12 +39,36 @@ Row 10 above described the delivered take. In the delivered audio sentence three
 `javascript:` at all and sentence four introduces it as the next subject, so the claim column now
 reads that way rather than counting the word as an untested item.
 
-The third sentence is being re-recorded with approved text. The delivered sentence is
-`واللي ما اختبرتوش: باقي مسارات الـredirect في التطبيق، والشكل المتشفّر اللي سبتها لك.` and the
-replacement is `واللي ما اختبرناهوش: باقي أشكال التشفير زي الـdouble encoding.` - 62 characters, one
-untested item, the same shape as the sentence it replaces, with the redirect routes left to the row
-above that already says them. The row it produces has to be re-checked against
-this table when the take exists; until then this file describes v24, not the rebuilt row.
+The delivered sentence is
+`واللي ما اختبرتوش: باقي مسارات الـredirect في التطبيق، والشكل المتشفّر اللي سبتها لك.`
+
+Three replacement texts have existed for it and only the third is grounded, so the history is here rather
+than only in the takes' sidecars:
+
+1. `واللي ما اختبرناهوش: باقي أشكال التشفير زي الـdouble encoding.` - 62 characters. Rendered and spliced
+   into the row at 27.480 s. **Withdrawn 15 Dec 23:47**: double encoding is tested. The pinned lab against
+   the fixed build returns 400 on `%252F%252Fevil.example`. Same defect as the sentence it replaced, in a
+   narrower form.
+2. `... أشكال التشفير التانية، زي الـdouble encoding` - 66 characters, the same claim worded for b9-p2.
+   Rendered and spliced. Withdrawn for the same reason.
+3. The twenty-payload table (15 Dec 23:48, run by the ep0-1 lane against the pinned lab): `%2F/` with one
+   slash encoded, `/%2F`, mixed-case hex, partial double encoding, overlong UTF-8, triple encoding, an
+   encoded scheme, NUL, backslash, tab and a port, twenty payloads in all. **Every one returns 400 on the
+   fixed build.** So nothing in the encoding space is untested, and "partial and mixed encoding" would have
+   been the same false claim in a fourth form. The lane declined to write it.
+
+What the table does support is the opposite kind of sentence. `//evil.example%00`, `%C0%AFevil.example` and
+`%E0%80%AFevil.example` return **HTTP 500 on both the naive and the vuln build**, and 400 on the fixed
+build: malformed input is not handled on the broken builds at all. That is a finding about the app, and it
+is stronger than a gap in the walkthrough, but it is not a claim about what was not tested, because the
+table is the test.
+
+The routes half is different and stands: s4.js:57 and s5.js:22 are not exercised anywhere in ep1, which is
+checkable inside the episode rather than in the app.
+
+Open question, 15 Dec 23:52: whether the second half of the replacement sentence can be said as "what we did
+not test" at all, given the 500s above, or whether it becomes the 500 finding instead. Not settled here,
+and the two rebuilt rows stay on hold until it is.
 
 ## The disagreements
 
@@ -61,3 +85,15 @@ ep0 (from /downloads/ep0-claims-check.md, unchanged, 14 rows and 70 states): 24 
 ## What is not in this count
 
 Claims with no outcome in them (questions, framing, instructions such as "change next to //evil.example, let it pass") are not counted as claims and are not in the denominators. b1, b3b and b9's closing sentence are of that kind.
+
+## What `javascript:` does, measured
+
+`javascript:alert(1)` returns `Location: javascript:alert(1)` on both vulnerable builds. The line does not
+reject the scheme, it hands it back as a redirect target. Reported by main on 15 Dec 23:48 from the
+ep0-1 lane's measurement of the pinned lab.
+
+This belongs to b13's fourth sentence, which introduces JavaScript as the next subject, and not to the
+untested-item sentence: an app that will emit `javascript:` in a Location header is a fact about the app,
+not a gap in the walkthrough. It also answers the note that had been open about what `javascript:` does.
+One limit kept with it: this is what the server sends. Whether a browser navigates on a `javascript:`
+Location is a separate question and is not measured here, so the episode should not claim it does.
