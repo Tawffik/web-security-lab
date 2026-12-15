@@ -1,0 +1,466 @@
+{
+ "key": "ep1",
+ "rows": [
+  {
+   "id": "ep1r-b1-p1",
+   "start": 0.0,
+   "dur": 6.767,
+   "states": [
+    {
+     "kind": "opening",
+     "start": 0.0,
+     "end": 6.767
+    }
+   ],
+   "plan_start_printed": 0.0
+  },
+  {
+   "id": "ep1r-b1-p2",
+   "start": 6.767,
+   "dur": 4,
+   "states": [
+    {
+     "kind": "opening",
+     "start": 6.767,
+     "end": 10.767
+    }
+   ],
+   "plan_start_printed": 6.767
+  },
+  {
+   "id": "ep1r-b1-p3",
+   "start": 10.767,
+   "dur": 5.933,
+   "states": [
+    {
+     "kind": "opening",
+     "start": 10.767,
+     "end": 16.7
+    }
+   ],
+   "plan_start_printed": 10.767
+  },
+  {
+   "id": "ep1r-b2-p1",
+   "start": 16.7,
+   "dur": 7.967,
+   "states": [
+    {
+     "kind": "lesson",
+     "start": 16.7,
+     "end": 24.667
+    }
+   ],
+   "plan_start_printed": 16.7
+  },
+  {
+   "id": "ep1r-b2-p2",
+   "start": 24.667,
+   "dur": 8.967,
+   "states": [
+    {
+     "kind": "lesson",
+     "start": 24.667,
+     "end": 33.634
+    }
+   ],
+   "plan_start_printed": 24.667
+  },
+  {
+   "id": "ep1r-b2-p3",
+   "start": 33.634,
+   "dur": 4.967,
+   "states": [
+    {
+     "kind": "lesson",
+     "start": 33.634,
+     "end": 38.601
+    }
+   ],
+   "plan_start_printed": 33.634
+  },
+  {
+   "id": "ep1r-b2-p4",
+   "start": 38.601,
+   "dur": 9.667,
+   "states": [
+    {
+     "kind": "lesson",
+     "start": 38.601,
+     "end": 48.268
+    }
+   ],
+   "plan_start_printed": 38.601
+  },
+  {
+   "id": "ep1r-b3-p1",
+   "start": 48.268,
+   "dur": 3.067,
+   "states": [
+    {
+     "kind": "terminal",
+     "start": 48.268,
+     "end": 51.335
+    }
+   ],
+   "plan_start_printed": 48.268
+  },
+  {
+   "id": "ep1r-b3-p2",
+   "start": 51.335,
+   "dur": 6.6,
+   "states": [
+    {
+     "kind": "terminal",
+     "start": 51.335,
+     "end": 57.935
+    }
+   ],
+   "plan_start_printed": 51.335
+  },
+  {
+   "id": "ep1r-b3-p3",
+   "start": 57.935,
+   "dur": 2.9,
+   "states": [
+    {
+     "kind": "terminal",
+     "start": 57.935,
+     "end": 60.835
+    }
+   ],
+   "plan_start_printed": 57.935
+  },
+  {
+   "id": "ep1r-b3b",
+   "start": 60.835,
+   "dur": 5.933,
+   "states": [
+    {
+     "kind": "terminal",
+     "start": 60.835,
+     "end": 66.768
+    }
+   ],
+   "plan_start_printed": 60.835
+  },
+  {
+   "id": "ep1r-b4-p1",
+   "start": 66.768,
+   "dur": 3.6,
+   "states": [
+    {
+     "kind": "terminal",
+     "start": 66.768,
+     "end": 70.368
+    }
+   ],
+   "plan_start_printed": 66.768
+  },
+  {
+   "id": "ep1r-b4-p2",
+   "start": 70.368,
+   "dur": 5.333,
+   "states": [
+    {
+     "kind": "terminal",
+     "start": 70.368,
+     "end": 75.701
+    }
+   ],
+   "plan_start_printed": 70.368
+  },
+  {
+   "id": "ep1r-b4-p3",
+   "start": 75.701,
+   "dur": 3.7,
+   "states": [
+    {
+     "kind": "terminal",
+     "start": 75.701,
+     "end": 79.401
+    }
+   ],
+   "plan_start_printed": 75.701
+  },
+  {
+   "id": "ep1r-b5-p1",
+   "start": 79.401,
+   "dur": 8.133,
+   "states": [
+    {
+     "kind": "lesson",
+     "start": 79.401,
+     "end": 87.534
+    }
+   ],
+   "plan_start_printed": 79.401
+  },
+  {
+   "id": "ep1r-b5-p2",
+   "start": 87.534,
+   "dur": 9.533,
+   "states": [
+    {
+     "kind": "lesson",
+     "start": 87.534,
+     "end": 97.067
+    }
+   ],
+   "plan_start_printed": 87.534
+  },
+  {
+   "id": "ep1r-b5-p3",
+   "start": 97.067,
+   "dur": 7.267,
+   "states": [
+    {
+     "kind": "lesson",
+     "start": 97.067,
+     "end": 104.334
+    }
+   ],
+   "plan_start_printed": 97.067
+  },
+  {
+   "id": "ep1r-b6-def",
+   "start": 104.334,
+   "dur": 6.467,
+   "states": [
+    {
+     "kind": "terminal",
+     "start": 104.334,
+     "end": 110.801
+    }
+   ],
+   "plan_start_printed": 104.334
+  },
+  {
+   "id": "ep1r-b7-p1",
+   "start": 110.801,
+   "dur": 10.1,
+   "states": [
+    {
+     "kind": "assumption",
+     "start": 110.801,
+     "end": 120.901
+    }
+   ],
+   "plan_start_printed": 110.801
+  },
+  {
+   "id": "ep1r-b7-p2",
+   "start": 120.901,
+   "dur": 3.367,
+   "states": [
+    {
+     "kind": "assumption",
+     "start": 120.901,
+     "end": 124.268
+    }
+   ],
+   "plan_start_printed": 120.901
+  },
+  {
+   "id": "ep1r-b7-p3",
+   "start": 124.268,
+   "dur": 3.6,
+   "states": [
+    {
+     "kind": "assumption",
+     "start": 124.268,
+     "end": 127.868
+    }
+   ],
+   "plan_start_printed": 124.268
+  },
+  {
+   "id": "ep1r-b8a-p1",
+   "start": 127.868,
+   "dur": 4.733,
+   "states": [
+    {
+     "kind": "terminal",
+     "start": 127.868,
+     "end": 132.601
+    }
+   ],
+   "plan_start_printed": 127.868
+  },
+  {
+   "id": "ep1r-b8a-p2",
+   "start": 132.601,
+   "dur": 4.567,
+   "states": [
+    {
+     "kind": "terminal",
+     "start": 132.601,
+     "end": 137.168
+    }
+   ],
+   "plan_start_printed": 132.601
+  },
+  {
+   "id": "ep1r-b8a-p3",
+   "start": 137.168,
+   "dur": 4,
+   "states": [
+    {
+     "kind": "fix",
+     "start": 137.168,
+     "end": 141.168
+    }
+   ],
+   "plan_start_printed": 137.168
+  },
+  {
+   "id": "ep1r-b8a-p4",
+   "start": 141.168,
+   "dur": 4.967,
+   "states": [
+    {
+     "kind": "terminal",
+     "start": 141.168,
+     "end": 146.135
+    }
+   ],
+   "plan_start_printed": 141.168
+  },
+  {
+   "id": "ep1r-b8a-p5",
+   "start": 146.135,
+   "dur": 5.833,
+   "states": [
+    {
+     "kind": "terminal",
+     "start": 146.135,
+     "end": 151.968
+    }
+   ],
+   "plan_start_printed": 146.135
+  },
+  {
+   "id": "ep1r-b8b-p1",
+   "start": 151.968,
+   "dur": 4.1,
+   "states": [
+    {
+     "kind": "terminal",
+     "start": 151.968,
+     "end": 156.068
+    }
+   ],
+   "plan_start_printed": 151.968
+  },
+  {
+   "id": "ep1r-b8b-p2",
+   "start": 156.068,
+   "dur": 4.1,
+   "states": [
+    {
+     "kind": "terminal",
+     "start": 156.068,
+     "end": 160.168
+    }
+   ],
+   "plan_start_printed": 156.068
+  },
+  {
+   "id": "ep1r-b8b-p3",
+   "start": 160.168,
+   "dur": 2.367,
+   "states": [
+    {
+     "kind": "terminal",
+     "start": 160.168,
+     "end": 162.535
+    }
+   ],
+   "plan_start_printed": 160.168
+  },
+  {
+   "id": "ep1r-b9-p1",
+   "start": 162.535,
+   "dur": 10.033,
+   "states": [
+    {
+     "kind": "terminal",
+     "start": 162.535,
+     "end": 172.568
+    }
+   ],
+   "plan_start_printed": 162.535
+  },
+  {
+   "id": "ep1r-b9-p2",
+   "start": 172.568,
+   "dur": 7.4667,
+   "states": [
+    {
+     "kind": "terminal",
+     "start": 172.568,
+     "end": 180.0347
+    }
+   ],
+   "plan_start_printed": 172.568
+  },
+  {
+   "id": "ep1r-b9-p3",
+   "start": 180.0347,
+   "dur": 9.167,
+   "states": [
+    {
+     "kind": "terminal",
+     "start": 180.0347,
+     "end": 189.2017
+    }
+   ],
+   "plan_start_printed": 180.035
+  },
+  {
+   "id": "b10",
+   "start": 189.2017,
+   "dur": 52.367,
+   "states": [
+    {
+     "kind": "report",
+     "start": 189.2017,
+     "end": 241.5687
+    }
+   ],
+   "plan_start_printed": 189.202
+  },
+  {
+   "id": "b13",
+   "start": 241.5687,
+   "dur": 29.9333,
+   "states": [
+    {
+     "kind": "gate",
+     "start": 241.5687,
+     "end": 271.502
+    }
+   ],
+   "plan_start_printed": 241.569
+  }
+ ],
+ "total": 271.502,
+ "plan_frames": 8145,
+ "length_source": "v24 build timeline with the two rebuilt rows",
+ "declarations": {
+  "note": "kind and interval declarations for the lesson criterion, made from frames read out of the clips the spec points at. Two corrections to the v22 file: every state's `end` held a DURATION (33 of 34 were less than their own start), so the gate's kind_at could not find a kind past the first row; and card rows were labelled terminal.",
+  "frames_read": [
+   "/downloads/probe-2100/ep1-b1a-6.0.png (question card ep1-q)",
+   "/downloads/probe-2100/ep1-b2u-2.png, ep1-b2u-12.png (URL four parts)",
+   "/downloads/probe-2100/ep1-b2o-12.png (origin = scheme+host+port)",
+   "/downloads/probe-2100/p5-ep1-b5a.png (two readers card ep1-two)",
+   "/downloads/probe-2100/b7-c20-3.png (code panel: src/features/s1.js lines 41-43)",
+   "/downloads/probe-2100/ep1-b8a2-band-12.png (the ladder, band on a control line)",
+   "/downloads/probe-2100/p2-b6-B-1.0.png (vuln 302 Location: //evil.example)"
+  ],
+  "opening": "declared on the three b1 rows: their picture is the question card ep1-q (frame at 6.0 s of ep1-b1a.mp4)",
+  "assumption": "declared on the b7 rows: their picture is the code panel naming src/features/s1.js lines 41-43, whose line 43 is the test that decides by spelling",
+  "fix": "declared on ep1r-b8a-p3: its narration points at the line that compares the origin (src/features/s1.js line 52). Its picture is the ladder, so the line is referenced, not shown",
+  "not_declared": "surface on any row. Every row still takes the gate default bound"
+ }
+}
