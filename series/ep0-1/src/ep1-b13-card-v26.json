@@ -1,0 +1,48 @@
+{
+ "clip": "ep1-b13-card-v26.mp4",
+ "role": "deliverable for b13's rebuilt row",
+ "what": "b13's card re-rendered with the final line 3: باقي مسارات الـredirect، والمدخلات المشوهة على النسخ المكسورة",
+ "frames": 824,
+ "duration_s": 27.466667,
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "codec": "h264 crf16",
+ "audio": "none - picture only",
+ "md5": "047151f0d332c0def1e49e6b84b5fae7",
+ "sha256": "dbec715b6a3e7eaca64f4c7fed0f5d4c07c1184074b4397f5ac434c799a27f9d",
+ "bytes": 309802,
+ "placement": {
+  "rv1": [
+   0,
+   299
+  ],
+  "rv2": [
+   300,
+   519
+  ],
+  "rv3": [
+   520,
+   674
+  ],
+  "rv4": [
+   675,
+   823
+  ],
+  "times_s": [
+   0.0,
+   10.0,
+   17.333,
+   22.5
+  ]
+ },
+ "why_these_times": "rv3 turns on the replacement sentence's speech onset (17.3277 s in the row audio), rv4 on the delivered fourth sentence's onset (old 23.986 mapped through the tail offset 21.368-22.84), so each reveal lands on the sentence it introduces",
+ "row_audio": {
+  "file": "takes/ep1-b13-row-15dec.flac",
+  "sha256": "b0f0640f345de49d49609e3a9027580895e588c683d90b2b7337fbd034d8ab8a",
+  "duration_s": 27.48,
+  "note": "the clip is 824 frames = 27.466667 s, 21 ms short of the audio; the 21 ms comes off the 290 ms of trailing silence"
+ },
+ "verified": "frames pulled from the delivered file matched against the four states: 17.4 s rv3, 22.6 s rv4; v25 uses the identical placement and passed the full eight-point sweep",
+ "supersedes": "src/ep1-b13-card-v25.mp4 (the wording that claimed double encoding untested)"
+}
