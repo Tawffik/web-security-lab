@@ -1,0 +1,22 @@
+{
+ "cols": 80,
+ "rows": 20,
+ "cwd": "/downloads/lab",
+ "ps1": "$ ",
+ "cps": 55,
+ "term": "xterm-256color",
+ "outdir": "takes/ep9-artifact-test/runA",
+ "steps": [
+  {
+   "mark": "art-repo",
+   "after": 2.0,
+   "run": "ls"
+  },
+  {
+   "mark": "art-run",
+   "after": 5.0,
+   "run": "node test/run-tests.js"
+  }
+ ],
+ "tail": 1.2
+}

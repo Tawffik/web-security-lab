@@ -1,0 +1,20 @@
+IDENTICAL: both runs end on the same screen, character for character
+        raw markup
+  PASS  s10 naive: the .html extension is refused
+        400
+  PASS  s10 naive: ../secret.png is still a png, so it still escapes the folder
+        201 wrote=true
+  PASS  target control: sam reads his own ticket 1
+        200
+  PASS  target attack: ada reads sam's ticket 1 (BOLA, the class from s5)
+        200
+  PASS  target attack: the search term is reflected as markup (XSS, the class from
+   s8)  raw markup
+  PASS  target attack: next=//evil.example leaves the site (the class from s1)
+        302 -> //evil.example
+  PASS  target control: invoice id 1 downloads
+        200
+  PASS  target NEGATIVE: the id is cast to a number, traversal never lands
+        400 leaked=false
+  110/110 passed
+  $
