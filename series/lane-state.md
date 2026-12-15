@@ -5745,3 +5745,20 @@ v7 sha256 is in out/ep8.frames.json.sha256. What v7 carries that the gated v5 di
 - The gate session died once to a sandbox restart at 00:07 (edge pass, 4 of 28 rows) and was
   relaunched once; the dead session's log is out/.gate-ep7-v2.run.dead-0007.log. Classification
   was served from cache on the relaunch (311 hits), so the rerun cost only the edge pass.
+
+## 00:41 - ep7 v2's 9.867 s hold is a frozen card in the row, not the assembly
+
+- The hold at 2:57.13 is inside row ep7-b4-reader-two.mp4 (timeline start 169.658 s, 30.833 s),
+  7.44 s into that row. The master's frame at 177.1 and the row's frame at 7.44 are pixel-identical
+  (mean abs diff 0.000 on the 1920x1080 grey decode, 0 pixels over 20 grey levels), so the assembly
+  carries the row faithfully.
+- On screen: the card "القارئ التاني، والريكوست اللي الاتنين بيقبلوه" with five bullet lines.
+- It does not animate: 7.0-18.5 s of the row, 480x270, 20 grey levels - only 5 of 344 frames differ
+  from the frame before, and each is a whole-state swap (8,144 / 9,296 changed pixels), not a
+  character arriving. The card draws discrete states with no in-between motion, so a ~10 s
+  narration span over one state is a frozen picture. It fails the 6 s card bar as well as 3.5 s.
+- Fix is the row: more states, or a shorter row, so no still runs near 9.9 s.
+- Instrument caveat: my own 192x108 measure gives 7.6 s for the same stretch, not 9.867 s, because
+  my run-breaking approximates the gate's text-cell forgiveness. The gate's number is the verdict.
+  The gate says four frames run over 3.5 s and prints only the worst; the other three are not
+  recovered from the sheet and are NOT inferred from my instrument.
