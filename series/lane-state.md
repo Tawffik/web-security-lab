@@ -5679,3 +5679,34 @@ yet know which of the two the check is entitled to call wrong.
 
 v7 sha256 is in out/ep8.frames.json.sha256. What v7 carries that the gated v5 did not: the
 `drawn_text` field removed (the placeholders fix) and the two frames the baseline has no line for.
+
+## 23:56 - ep9: the card builder painted a take row, and now refuses
+
+- ep9-plan-assembled.json carries a `surface` per row: 18 card, 7 take (ep9-03, ep9-05, ep9-06,
+  ep9-07, ep9-18, ep9-23, ep9-24). The count we were working to, 18 cards + 4 take rows, had the
+  three terminal rows uncounted; that arithmetic error is what turns into a missing section at
+  assembly.
+- src/ep9_row_build.py never read `surface`. It built ep9-03 (a take row) as a painted card on
+  15 Dec - 8 states, 13.652 s picture, 13.652 s audio - which is the exact defect this re-cut
+  exists to remove: a drawing where a capture belongs. It would have assembled cleanly and gated
+  cleanly. The file is at out/rows/rejected/ep9-03.mp4, not deleted, and not in the assembly.
+- The builder now reads the plan's surface and REFUSES a non-card row by name (exit 1), rather
+  than skipping: a skipped row is a gap nobody sees until the master is short. Exercised, not
+  assumed: ep9-03, ep9-05 and ep9-24 all refuse with the row id, the row's name and the surface
+  it found. A row the plan does not name at all also refuses.
+- Card rows built and probed (picture / audio, off the files): 01 11.400/11.458, 02 19.800/19.793,
+  04 10.800/10.773, 08 27.700/27.689, 09 12.533/12.542, 10 10.167/10.184, 11 16.067/16.090,
+  12 19.900/19.909, 13 11.567/11.563, 14 22.500/22.497. Picture runs up to two frames under
+  audio; assemble_rows.py clone-pads the picture and trims the audio to it, so the row length in
+  the master is the audio clock.
+- The seven footage rows are NOT unbuilt, they are built to the old plan: out/rows/ep9-b2-l1.mp4
+  27.200 s, ep9-b2-l2.mp4 18.300 s, ep9-b2-l3.mp4 11.867 s from 14 Dec, against the assembled
+  plan's 19.864 / 13.745 / 9.666 s. Each needs re-cutting to the new window, and the window has to
+  move across its span; the check for that is a picture-difference measure at the gate's own
+  resolution and threshold (1920x1080 grey decode, 20 grey levels, 0.30 per cent or one text
+  cell), never an eyeball - a typed character is ~0.007 per cent of the frame.
+- GitHub push is BLOCKED as of 23:54. The credential file the push route reads,
+  /home/sandbox/.vault/github-token-tawffik-all-repos-replaces-github-token-tawffik-a6896e/password,
+  no longer exists; it was deleted at 23:46 in the same run as the push, per the cleanup rule.
+  Local commits 24640d8 (rows 02, 04, 08-11) and b93d62d (rows 12-14) are in /downloads/wslab on
+  main, ahead of origin/main. Nothing is lost; nothing is claimed as landed on the remote.
