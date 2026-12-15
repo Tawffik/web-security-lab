@@ -857,5 +857,6 @@
    "file": "/downloads/ep0s-b0-open-3.png",
    "source": "card-orig.html?n=open&r=2, matched to this still at r=1.0000"
   }
- }
+ },
+ "plan_source": "baseline extracted from this deck: the plan /downloads/timeline-states-ep0v47.json, drawn text taken from the render sidecars of public/card.html and public/card-orig.html and from the row command records"
 }

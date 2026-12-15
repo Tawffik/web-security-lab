@@ -6,9 +6,9 @@ production machine; what is here is what has to survive the machine.
 
 ## State at 15 December 2026, 21:20
 
-- **ep0 v47: no failing check, no verdict.** Gated on live-gate/1.2.32 (sheet `gate-ep0v47-232e.json`,
-  md5 `10b5353d8ac266b7b828232e3b9d48fe`): 8 pass, 1 fail, 4 not_measured, 1 not_run. The one fail is
-  DRAWN TEXT, on a payload that has since been rebuilt. The master is
+- **ep0 v47: gated on live-gate/1.2.37, FAIL on one check.** Sheet `gate-ep0v47-237b.json`, md5
+  `e0417165ce4fcff445c099b288d64d4f`: 8 pass, 1 fail, 4 not_measured, 1 not_run, 1 review, 4 diagnostic.
+  The one fail is DRAWN TEXT, on the four card states that carry no drawn record (named below). The master is
   `web-security-ep0v47.mp4`, 15,865,286 B, md5 `9a7af06a675a209aad5c1529303deeba`, 202.700 s,
   6,081 frames, 30 fps, and it is NOT in git.
 - **Every terminal row in ep0 is a recording, not a still.** Six rows are motion takes whose command
