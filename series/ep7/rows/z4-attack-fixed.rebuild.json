@@ -1,0 +1,57 @@
+{
+ "row": "z4-attack-fixed.delivered",
+ "source": "out/rows/z4-attack-fixed.delivered.mp4",
+ "audio": "carried from out/rows/z4-attack-fixed.delivered.mp4",
+ "frames": 932,
+ "state_frames": [
+  0,
+  46,
+  133,
+  221,
+  308,
+  396,
+  456,
+  532,
+  623,
+  726,
+  829
+ ],
+ "state_s": [
+  0.0,
+  1.533,
+  4.433,
+  7.367,
+  10.267,
+  13.2,
+  15.2,
+  17.733,
+  20.767,
+  24.2,
+  27.633
+ ],
+ "state_durations_s": [
+  1.533,
+  2.9,
+  2.933,
+  2.9,
+  2.933,
+  2.0,
+  2.533,
+  3.033,
+  3.433,
+  3.433,
+  3.433
+ ],
+ "motion": {
+  "kind": "travelling head",
+  "head_px": [
+   60,
+   10
+  ],
+  "y": 980,
+  "alpha": 0.65,
+  "travels": "from the content edge at 96 px to 1824 minus its own width, once over the state's own duration; it never leaves the content edge",
+  "changes": "motion only: no text, no area, no timing"
+ },
+ "built_by": "src/ep7_card_row.py"
+}

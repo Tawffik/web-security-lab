@@ -1,0 +1,39 @@
+{
+ "row": "ep7-b4-reader-one.delivered",
+ "source": "out/rows/ep7-b4-reader-one.delivered.mp4",
+ "audio": "carried from out/rows/ep7-b4-reader-one.delivered.mp4",
+ "frames": 395,
+ "state_frames": [
+  0,
+  39,
+  117,
+  196,
+  299
+ ],
+ "state_s": [
+  0.0,
+  1.3,
+  3.9,
+  6.533,
+  9.967
+ ],
+ "state_durations_s": [
+  1.3,
+  2.6,
+  2.633,
+  3.433,
+  3.2
+ ],
+ "motion": {
+  "kind": "travelling head",
+  "head_px": [
+   60,
+   10
+  ],
+  "y": 980,
+  "alpha": 0.65,
+  "travels": "from the content edge at 96 px to 1824 minus its own width, once over the state's own duration; it never leaves the content edge",
+  "changes": "motion only: no text, no area, no timing"
+ },
+ "built_by": "src/ep7_card_row.py"
+}

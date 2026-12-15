@@ -1,0 +1,36 @@
+{
+ "row": "ep7-b4-xss.delivered",
+ "source": "out/rows/ep7-b4-xss.delivered.mp4",
+ "audio": "carried from out/rows/ep7-b4-xss.delivered.mp4",
+ "frames": 360,
+ "state_frames": [
+  0,
+  88,
+  191,
+  295
+ ],
+ "state_s": [
+  0.0,
+  2.933,
+  6.367,
+  9.833
+ ],
+ "state_durations_s": [
+  2.933,
+  3.433,
+  3.467,
+  2.167
+ ],
+ "motion": {
+  "kind": "travelling head",
+  "head_px": [
+   60,
+   10
+  ],
+  "y": 980,
+  "alpha": 0.65,
+  "travels": "from the content edge at 96 px to 1824 minus its own width, once over the state's own duration; it never leaves the content edge",
+  "changes": "motion only: no text, no area, no timing"
+ },
+ "built_by": "src/ep7_card_row.py"
+}

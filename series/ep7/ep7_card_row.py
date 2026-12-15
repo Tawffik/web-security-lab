@@ -95,8 +95,8 @@ def make_bar():
 
 def main():
     row = arg('--row')
-    audio = arg('--audio')
-    if not row or not audio:
+    audio = arg('--audio')          # omitted: the row's own audio track is carried over as-is
+    if not row:
         raise SystemExit(__doc__)
     out = arg('--out', row)
     dry = '--dry' in sys.argv
@@ -136,11 +136,12 @@ def main():
                     '-c:v', 'libx264', '-crf', '18', '-preset', 'veryfast', '-pix_fmt', 'yuv420p',
                     '-r', str(FPS), silent], check=True)
     tmp = out + '.building.mp4'
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', silent, '-i', audio,
+    src_audio = audio if audio else row      # the delivered row is its own record of its audio
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', silent, '-i', src_audio,
                     '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-ar', '48000',
                     '-b:a', '192k', '-shortest', tmp], check=True)
     os.replace(tmp, out)
-    json.dump({'row': os.path.basename(row)[:-4], 'source': row, 'audio': audio,
+    json.dump({'row': os.path.basename(row)[:-4], 'source': row, 'audio': audio or ('carried from ' + row),
                'frames': frames, 'state_frames': bounds[:-1], 'state_s': [round(b / FPS, 3) for b in bounds[:-1]],
                'state_durations_s': gaps,
                'motion': {'kind': 'travelling head', 'head_px': [HEAD_W, RULE_H], 'y': RULE_Y,
