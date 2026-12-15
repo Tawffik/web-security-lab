@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""Build one ep9 take row: a window of a rendered take, with the row's own audio as the clock.
+
+The picture is the emulator's. src/render.py replays the take's recorded pty byte stream through
+pyte and encodes it to the series canvas, so every character on screen was emitted by the shell
+and placed by the emulator. Nothing here draws anything: a take row whose picture is a drawing is
+the exact defect this re-cut exists to remove, which is why ep9_row_build.py now refuses
+surface='take' by name.
+
+The window is the take's own mark for the line, run for the row's audio length. The audio is cut
+per STATE from the line's measured runs by ep9_row_build.audio_for, so a take row's voice is cut
+the same way a card row's is and the row length is the audio clock.
+
+  python3 src/ep9_take_row.py <row index 1..25> [--start SECONDS]
+
+Refuses, by name, when:
+  - the plan does not declare the row a take row (this builder does not paint cards either);
+  - no take is mapped to the row;
+  - the take's render is missing (it names the render.py command that makes it);
+  - the window would run past the end of the footage. A row cannot be longer than its footage, and
+    stretching it would hold one picture where the row needs motion. Say so rather than ship it.
+"""
+import json
+import os
+import subprocess
+import sys
+
+sys.path.insert(0, '/downloads/recut')
+sys.path.insert(0, '/downloads/recut/src')
+
+import ep9_row_copy as copy            # noqa: E402
+import ep9_row_build as card           # noqa: E402  audio_for: the same cut a card row uses
+
+PLAN = '/downloads/recut/out/ep9-plan-assembled.json'
+RENDERS = os.environ.get('KC_RENDERS', '/downloads/recut/out/renders9')
+ROWS = os.environ.get('KC_ROWS', '/downloads/recut/out/rows')
+FPS = 30
+
+# row -> (take, the mark in that take the row opens on)
+TAKE = {
+    3: ('ep9-hunt-surface', 'hunt-robots'),
+    5: ('ep9-assumption', 'ep9-b2-l1'),
+    6: ('ep9-assumption', 'ep9-b2-l2'),
+    7: ('ep9-assumption', 'ep9-b2-l3'),
+    18: ('ep9-fix-two-effects', 'fix-file'),
+    23: ('ep9-artifact-test', 'art-repo'),
+    24: ('ep9-two-lines', 'lines-paths'),
+}
+
+
+def plan_row(idx):
+    rid = 'ep9-%02d' % idx
+    plan = json.load(open(PLAN, encoding='utf-8'))
+    hit = [r for r in plan['rows'] if r['row'] == rid]
+    if not hit:
+        raise SystemExit('REFUSED %s: the plan names no such row' % rid)
+    return hit[0]
+
+
+def probe(path):
+    out = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
+                          '-of', 'csv=p=0', path], capture_output=True, text=True, check=True).stdout
+    return float(out.strip())
+
+
+def main():
+    idx = int(sys.argv[1])
+    row = plan_row(idx)
+    rid = row['row']
+    if row.get('surface') != 'take':
+        raise SystemExit('REFUSED %s: the plan declares surface=%r and this builder cuts footage, '
+                         'not cards. Use src/ep9_row_build.py.' % (rid, row.get('surface')))
+    if idx not in TAKE:
+        raise SystemExit('REFUSED %s (%s): no take is mapped to this row. The plan says it is a '
+                         'take row but nothing here says which take or which mark, and a guess is '
+                         'how a row ends up showing the wrong screen.' % (rid, row['name']))
+    take, mark = TAKE[idx]
+    render = os.path.join(RENDERS, take + '.mp4')
+    if not os.path.exists(render):
+        raise SystemExit('REFUSED %s: the take %r is not rendered. Make it first:\n'
+                         '  python3 src/render.py takes/%s/runA/events.json %s'
+                         % (rid, take, take, render))
+    seg = render + '.segments.json'
+    if not os.path.exists(seg):
+        raise SystemExit('REFUSED %s: %s has no segments record, so the mark %r has no time and '
+                         'the window would be a guess.' % (rid, render, mark))
+    marks = {m['label']: m['ms'] / 1000.0 for m in json.load(open(seg))['marks']}
+    if mark not in marks:
+        raise SystemExit('REFUSED %s: the mark %r is not in %s; it carries %s'
+                         % (rid, mark, seg, ', '.join(sorted(marks))))
+    dur = float(row['dur'])
+    start = marks[mark]
+    if '--start' in sys.argv:
+        start = float(sys.argv[sys.argv.index('--start') + 1])
+    total = probe(render)
+    if start + dur > total + 0.001:
+        raise SystemExit('REFUSED %s: the row is %.3f s and the footage has %.3f s from the mark '
+                         '%r at %.3f s (%.3f s of it). A row longer than its footage can only be '
+                         'had by holding one picture, which is the defect. Record a longer take or '
+                         're-time the row; do not stretch this.'
+                         % (rid, dur, total, mark, start, total - start))
+
+    states, line_of_state = [], []
+    for lid in row['lines']:
+        for st in copy.states_for(lid):
+            states.append(st)
+            line_of_state.append(lid)
+    wav, aud = card.audio_for(states, line_of_state)
+    if abs(aud - dur) > 0.05:
+        raise SystemExit('REFUSED %s: the states cut %.3f s of audio against a plan duration of '
+                         '%.3f s. One of the two is stale and the row would not be the length the '
+                         'assembly expects.' % (rid, aud, dur))
+    out = os.path.join(ROWS, rid + '.mp4')
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', '%.3f' % start, '-t', '%.3f' % dur,
+                    '-i', render, '-i', wav, '-map', '0:v', '-map', '1:a',
+                    '-c:v', 'libx264', '-crf', '18', '-preset', 'veryfast', '-pix_fmt', 'yuv420p',
+                    '-r', str(FPS), '-c:a', 'aac', '-ar', '48000', '-b:a', '192k',
+                    '-t', '%.3f' % dur, out], check=True)
+    json.dump({'row': rid, 'name': row['name'], 'surface': 'take', 'take': take, 'mark': mark,
+               'window_start': round(start, 3), 'window_s': round(dur, 3),
+               'footage_s': round(total, 3),
+               'states': [{'text': s[0], 'start': s[3], 'end': s[4], 'dur': s[5]} for s in states],
+               'audio_s': round(aud, 3)},
+              open(out[:-4] + '.states.json', 'w'), ensure_ascii=False, indent=1)
+    print('built %s  take %s mark %s at %.3f s  window %.3f s of %.3f s  audio %.3f s'
+          % (out, take, mark, start, dur, total, aud))
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
