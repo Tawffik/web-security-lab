@@ -51,7 +51,7 @@ Two takes rendered on 15 Dec are also in hand and landed in `/downloads/ep01-lin
 - Any rebuild of the 32 rows without a take: they cannot be re-cut, re-synced or re-mixed.
 - Any re-voice of those rows: without their text there is nothing to render from.
 
-## The masters: one stale hash, one master nobody can produce
+## The masters: one stale hash, one master in a private workspace
 
 Checked on the production box, 15 Dec 2026 21:48.
 
@@ -68,10 +68,17 @@ three times and the recorded hash belongs to a build that is not here. That is a
 missing file, and a hash that names a build nobody can produce is worse than no hash, because it
 reads as provenance.
 
-**ep1v24 does not exist anywhere reachable.** No mp4 of 269.633 s is on the box. The ep1 masters that
-are there: `ep1v18` 296.333 s, `ep1v7` 304.199 s, `ep1v5` 290.399 s, `ep1-gatecopy` 421.567 s,
-`ep1-v` 214.965 s. Whether ep1v24 was never saved or lives in another lane's box is not established,
-and it is not going to be guessed at.
+**ep1v24 exists, in another lane's private workspace.** Corrected 15 Dec 23:33, after two searches
+came back empty and the file was found anyway. `/downloads/web-security-ep1v24.mp4`, 23,004,518 B,
+md5 `50034adc182d7097f05572bf8f82c5de`, sha256
+`06e86e52e2f5b74cdd00cbdd505cb0e99eb95a7c6bcbc119fee03d83bbb1af63`, 269.633 s, 8,089 frames. The
+recorded md5 was right all along; the file was simply in a private workspace that no search can reach.
+The ep1 masters on the production box are `ep1v18` 296.333 s, `ep1v7` 304.199 s, `ep1v5` 290.399 s,
+`ep1-gatecopy` 421.567 s and `ep1-v` 214.965 s, and none of them is v24.
+
+This is the second time in one night that "not reachable from this box" was written down as "does not
+exist": the first was the take set, which was on the box under a different directory name. An empty
+search is evidence about the search, not about the world.
 
 ## The recovery path is conditional, not available
 
@@ -79,10 +86,10 @@ The 32 beats can be recovered as text from a master, by transcribing the master 
 having a reader of Egyptian Arabic restore the copy against b10 and b13 as the register baseline. The
 method is proven on ep0, whose row transcripts exist, and it was proven again on b13 tonight.
 
-It is **not an available route for ep1**, because it needs ep1v24 and ep1v24 cannot currently be
-produced from anything on the box. So the path is unproven rather than disproven, and it is blocked on
-one question: does ep1v24 exist at all. If it does not, ep1's remaining 32 beats have to be re-scripted
-and priced as a re-script. That is a morning question with a named blocker, not a task to start.
+It needs ep1v24. That file exists (above) and is not in this repository, so the route is open as soon
+as it is in hand, and it is not open before: 32 beats at 32 boundary placements is a night's work with
+the master and impossible without it. If the master cannot be produced after all, the remaining 32
+beats have to be re-scripted and priced as a re-script.
 
 ## What would close it
 
