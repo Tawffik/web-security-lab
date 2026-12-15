@@ -1,0 +1,22 @@
+{
+ "cols": 80,
+ "rows": 20,
+ "cwd": "/downloads/lab",
+ "ps1": "$ ",
+ "cps": 55,
+ "term": "xterm-256color",
+ "outdir": "takes/ep9-fix-two-effects/runA",
+ "steps": [
+  {
+   "mark": "fix-file",
+   "after": 2.5,
+   "run": "curl -s -w '\\n%{http_code}\\n' -H'x-lab-build: fixed' localhost:3000/backup.sql"
+  },
+  {
+   "mark": "fix-header",
+   "after": 2.5,
+   "run": "curl -sI -H 'x-lab-build: fixed' localhost:3000/ | grep -ci x-powered-by"
+  }
+ ],
+ "tail": 1.2
+}

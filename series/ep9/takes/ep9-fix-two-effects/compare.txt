@@ -1,0 +1,7 @@
+IDENTICAL: both runs end on the same screen, character for character
+  $ curl -s -w '\n%{http_code}\n' -H'x-lab-build: fixed' localhost:3000/backup.sql
+  Not found
+  404
+  $ curl -sI -H 'x-lab-build: fixed' localhost:3000/ | grep -ci x-powered-by
+  0
+  $
