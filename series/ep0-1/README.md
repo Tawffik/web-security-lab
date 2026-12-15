@@ -58,12 +58,12 @@ and derivable from their rows; a take that exists once does not.
    gate built from main rather than on a payload reshaped to fit the reader.
 3. ep1's two narration takes are rendered and landed in `/downloads/ep01-lines`: the b13
    replacement sentence, 12.960 s, and the b2 line with one clause cut, 8.280 s. The b13 row is
-   re-cut with the replacement spliced in, `takes/ep1-b13-row-15dec.flac`, 35.740 s against a
-   29.47 s share, and its terminal capture has to be re-recorded to run the row's whole length.
-   A re-voice of that sentence in the row's own register is pending, because the delivered take
-   says `al-redirect` with the article and `al-javascript` in Arabic letters where the first
-   render said them in Latin; the sentence for it is
-   `takes/ep1-b13-replacement-register.txt`, 126 characters. ep1's first gate has not run.
+   re-cut with the replacement spliced in, `takes/ep1-b13-row-15dec.flac`, 33.170 s against a
+   29.47 s share: share 33.67 s, +4.20 s on the episode, 8,089 to 8,215 frames. The sentence is
+   the register re-voice, `al-redirect` with the article and `al-javascript` in Arabic letters,
+   matching the delivered take; the first build in Latin is named and hashed in the sidecar. Its
+   terminal capture has to be re-recorded to run the row's whole 33.67 s. ep1's first gate has
+   not run.
 4. 32 of ep1's 34 takes, and the text their beats are spoken from, are unaccounted for on the
    production box and in this repository. b10, b13 and the two new takes are in hand, so b13 is
    not blocked. What is missing and what would close it: `GAP-ep1-take-set.md`.
