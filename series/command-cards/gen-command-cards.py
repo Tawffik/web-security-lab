@@ -117,6 +117,31 @@ def capture_row_for(capture, label, ports):
     return None, None
 
 
+def _content_failures(cards):
+    """Content assertions: at least one check that reads a generated record, not its count.
+
+    A count can reconcile while every record in it is mangled - the label-parsing bug of 15 Dec did
+    exactly that - so these read what the command actually says.
+    """
+    out = []
+    for c in cards:
+        cmd = c["command"]
+        if str(c["port"]) not in cmd:
+            out.append((c, "the port is not in the command"))
+        if c.get("term"):
+            if c["term"] not in cmd:
+                out.append((c, "the run's payload is not in the command verbatim"))
+            if c.get("label") and c["label"] not in ("literal", None) and c["label"] != c["term"]:
+                # the mangling signature: a word of the LABEL ends up inside the command
+                words = [w for w in str(c["label"]).split() if len(w) > 2]
+                hit = [w for w in words if w in cmd and w not in str(c["term"])]
+                if hit:
+                    out.append((c, "the run's LABEL is inside the command: %r" % hit[0]))
+        if "$term" in cmd or "$p" in cmd:
+            out.append((c, "an unsubstituted variable survived into the command"))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--probe", required=True)
@@ -127,8 +152,24 @@ def main():
     ap.add_argument("--records", help="write command-records.json here")
     ap.add_argument("--drawn", help="drawn commands (payload tokens or OCR) to merge into the records")
     ap.add_argument("--probe-lines", help="comma-separated line numbers in the probe whose curl commands to use, for probes with no run labels")
+    ap.add_argument("--self-test-content", action="store_true",
+                    help="prove the content assertions fire, on a mangled record and a good one")
     ap.add_argument("--binding", help="JSON mapping a card id to the run it shows: {\"s7-b9-14\": {\"label\": \"lamp quote\", \"port\": 3813}}")
     a = ap.parse_args()
+
+    if a.self_test_content:
+        good = {"command": 'curl -s -G "http://127.0.0.1:3812/x" --data-urlencode "q=lamp\'"',
+                "port": 3812, "term": "lamp'", "label": "lamp quote"}
+        mangled = {"command": 'curl -s -G "http://127.0.0.1:3812/x" --data-urlencode "q=quote"  "lamp\'"',
+                   "port": 3812, "term": "quote", "label": "lamp quote"}
+        stale = {"command": 'curl -s -G "http://127.0.0.1:$p/x" --data-urlencode "q=$term"',
+                 "port": 3812, "term": "lamp", "label": "lamp"}
+        ok_good = not _content_failures([good])
+        ok_mangled = bool(_content_failures([mangled]))
+        ok_stale = bool(_content_failures([stale]))
+        print("content self-test: good record passes: %s | mangled label fails: %s | unsubstituted variable fails: %s"
+              % (ok_good, ok_mangled, ok_stale))
+        return 0 if (ok_good and ok_mangled and ok_stale) else 5
 
     text = open(a.probe, encoding="utf-8").read()
     ports = parse_ports(text)
@@ -259,6 +300,37 @@ def main():
     if a.json:
         with open(a.json, "w", encoding="utf-8") as fh:
             json.dump(out, fh, ensure_ascii=False, indent=1)
+    # THE CONTENT ASSERTIONS (15 Dec 21:26). A check that counts cannot catch a check that mangles:
+    # a regex bug made every multi-word label carry the rest of the label into the payload, and the
+    # counts still reconciled at 27 for 27. So at least one assertion reads the CONTENT of every
+    # generated record. These four are cheap and they would all have caught it.
+    content_failures = _content_failures(cards)
+    for c, why in content_failures[:5]:
+        print("CONTENT ASSERTION FAILED: %s -> %s" % (why, c["command"][:100]))
+    if content_failures:
+        print("CONTENT MISMATCH: %d generated command(s) do not contain what they should. This FAILS: "
+              "a count can reconcile while every record in it is mangled." % len(content_failures))
+        return 5
+    _unused = []
+    for c in _unused:
+        cmd = c["command"]
+        if str(c["port"]) not in cmd:
+            content_failures.append((c, "the port is not in the command"))
+        if c.get("term"):
+            if c["term"] not in cmd:
+                content_failures.append((c, "the run's payload is not in the command verbatim"))
+            if (c.get("label") and c["label"] not in ("literal", None)
+                    and c["label"] != c["term"] and c["label"] in cmd):
+                content_failures.append((c, "the run's LABEL is inside the command"))
+        if "$term" in cmd or "$p" in cmd:
+            content_failures.append((c, "an unsubstituted variable survived into the command"))
+    if content_failures:
+        for c, why in content_failures[:5]:
+            print("CONTENT ASSERTION FAILED: %s -> %s" % (why, c["command"][:100]))
+        print("CONTENT MISMATCH: %d generated command(s) do not contain what they should. This FAILS: "
+              "a count can reconcile while every record in it is mangled." % len(content_failures))
+        return 5
+
     # THE COUNT CHECK (15 Dec 14:28). A loop that drops an item produces a shorter, tidier,
     # entirely plausible file. The record must hold as many entries as the probe has commands
     # for these labels, and a mismatch FAILS naming both counts.

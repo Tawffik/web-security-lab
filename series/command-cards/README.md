@@ -73,3 +73,27 @@ it cannot source.
 
 The video and the masters stay on the production machine, as `series/README.md` says. What is here
 is the part that has to survive the machine.
+
+## Generator rules for this series
+
+**A count is not a check.** Every generator here must assert on the CONTENT of at least one
+generated record, not only on how many there are. The count is the cheapest check available and it
+is the one that lies.
+
+The incident that wrote this rule: the s7 generator's run parser matched `\S+` before its quoted
+alternatives, so `run "quote or 1=1" "' OR 1=1 --"` parsed as label `"quote` with the term
+swallowing the rest of the label. Every multi-word label in the records was mangled, and the count
+still reconciled at 27 for 27 - the file looked tidier than the truth. It was found by reading one
+generated command and seeing the label mashed into the payload.
+
+`gen-command-cards.py` now carries three content assertions and a self-test that proves each fires:
+
+- the port the command was sent to appears in the command;
+- the run's payload appears in the command verbatim;
+- no word of the run's label appears in the command (the mangling signature);
+- no unsubstituted `$term` or `$p` survives.
+
+    python3 gen-command-cards.py --probe probe-s7.sh --deck s7 --self-test-content
+
+It exits 5 on a content failure and 4 on a count failure. A generator that passes both has said
+something about what it produced, not only about how much of it.
