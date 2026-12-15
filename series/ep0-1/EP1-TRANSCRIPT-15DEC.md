@@ -1,0 +1,107 @@
+# ep1's 34 rows, transcribed from the master
+
+Built 15 Dec 2026, 23:40, from the delivered master rather than from the takes, because 32 of the 34 takes
+are not in the estate (see `GAP-ep1-take-set.md`). This is a machine transcript. It is here to say what each
+row says, not how it is spelled.
+
+## Provenance
+
+- master: `web-security-ep01.mp4`, 23,004,518 B, sha256 `06e86e52e2f5b74cdd00cbdd505cb0e99eb95a7c6bcbc119fee03d83bbb1af63`, 269.633 s, 30 fps
+- segmentation: `spec-ep1-v24.json` from bounty-targets f52bd4d, cumulative `src[].share`, which sums to 269.630 s against the master's 269.633
+- method: the row's window cut from the master's audio to 24,000 Hz mono pcm_s16le, then faster-whisper `small`, int8, language ar, beam 5, no VAD, no conditioning - the settings `series/ep0-1/tools/transcribe-rows.py` already uses
+- 34 rows, 269.63 s of audio
+
+## The rows
+
+`read` is a judgement about whether the row can be used, not about the row's audio. **clean** reads as a sentence;
+**suspect** has one or more corrupted tokens, named; **unreadable** cannot be reconstructed from the transcript at
+all. 7 clean, 21 suspect, 6 unreadable. A suspect row is where a re-voiced beat would silently say something else.
+
+| row | start | dur | read | text as transcribed |
+|---|---|---|---|---|
+| `ep1r-b1-p1` | 0.00 | 6.78 | suspect | فتسؤال العلقة كلها وهو لنك جوة تطبيق ممكن يطلع المستقدم بر الموقع |
+| `ep1r-b1-p2` | 6.78 | 3.98 | suspect | والإجابة مش رأي صطر الوجهة فرد |
+| `ep1r-b1-p3` | 10.76 | 5.94 | unreadable | لو طلع منه حاجة برا يبقى ايوه ازغر سؤال ورقة مواضح |
+| `ep1r-b2-p1` | 16.70 | 7.98 | suspect | بص على الأساسيات اللنك 4 أجزاء البروتكول والدومين والمصار والاستعلام |
+| `ep1r-b2-p2` | 24.68 | 8.94 | suspect | الارجن هو البروتكول والدومين والبورت وهو اللي بيقرر حاجة واحدة انت لسه جو الموقع ولا لا |
+| `ep1r-b2-p3` | 33.62 | 4.98 | suspect | واللي هم هنا حاجة واحدة قيمة واحدة بتعد على قرئين |
+| `ep1r-b2-p4` | 38.60 | 9.66 | suspect | في السرور بيأخدها نص وبيحطها في صطر الواجهة والبراوزر بيقر الصطر ده لنكي جديد نفس القيمة وقرأتين مختلفتين |
+| `ep1r-b3-p1` | 48.26 | 3.06 | unreadable | الخطوة 5. الكنترول |
+| `ep1r-b3-p2` | 51.32 | 6.62 | suspect | البراميطر بيسوي slash orders و الرض تلتميهو تنين على slash orders |
+| `ep1r-b3-p3` | 57.94 | 2.90 | suspect | وعلى النسخةين اللي تنين |
+| `ep1r-b3b` | 60.84 | 5.94 | suspect | نفس ركوزت الكنترول بس واقف slash slash evil dot example سيبو يعدي |
+| `ep1r-b4-p1` | 66.78 | 3.58 | clean | نفس الريكوست بالهجوم على المكسورة |
+| `ep1r-b4-p2` | 70.36 | 5.34 | suspect | والوقهة Evil.example من غير HTTPS خالص |
+| `ep1r-b4-p3` | 75.70 | 3.70 | suspect | الموقع والفر صطر واحد |
+| `ep1r-b5-p1` | 79.40 | 8.14 | unreadable | والتنين صح التشك اللي المطور بيكتبه بقار النص بيبدأ بسلاش يبقى مصر عندنا |
+| `ep1r-b5-p2` | 87.54 | 9.54 | suspect | والبروزر بيعمل حاجة تانية بيفك الإيمة ويشوف slash slash يبقى دومين مش مصار والدومين ده مش موقعنا |
+| `ep1r-b5-p3` | 97.08 | 7.26 | clean | من نفس القيمة وحكمين مختلفين وكل واحد مبني على قاعدة صحة وده مكان الثغرة |
+| `ep1r-b6-def` | 104.34 | 6.46 | clean | ومتشفر يعني ايه؟ يعني الحرف مكتوب بشكل تاني والسيرفر بيفكوا قبل ما يقرى |
+| `ep1r-b7-p1` | 110.80 | 10.10 | unreadable | الفحص فكر إن أي حاجة مش بتبدأ بحاجة زي Http.2.slash دي مصار عندنا Http.s.slash |
+| `ep1r-b7-p2` | 120.90 | 3.38 | clean | بس بسلاش واحدة |
+| `ep1r-b7-p3` | 124.28 | 3.58 | clean | من غير HTTPS خلص |
+| `ep1r-b8a-p1` | 127.86 | 4.74 | suspect | وعلى المتصلحة 3 وكلهم 400 |
+| `ep1r-b8a-p2` | 132.60 | 4.58 | clean | في الأول evil.example |
+| `ep1r-b8a-p3` | 137.18 | 3.98 | suspect | وبصفو الصطر اللي بيقارن الأصل |
+| `ep1r-b8a-p4` | 141.16 | 4.98 | clean | تاني www.evil.example.com |
+| `ep1r-b8a-p5` | 146.14 | 5.82 | unreadable | يمكنك أن تخبرها بشكل جيد. تقوم بعملها بشكل جيد. |
+| `ep1r-b8b-p1` | 151.96 | 4.10 | suspect | والحاجة للازم تشتغل نفس الريكوست الكنترول |
+| `ep1r-b8b-p2` | 156.06 | 4.10 | suspect | الرادي تلتومية وتنين وعلى slash orders |
+| `ep1r-b8b-p3` | 160.16 | 2.37 | suspect | الفيكس مكسر هاش |
+| `ep1r-b9-p1` | 162.53 | 10.02 | suspect | وقفل باربع قمل مش تلخيص الصطر اللي في الثغرة الكنترول اللي أزبت ان العادي شغل اللي ما اختبرتوش و اللي بعده |
+| `ep1r-b9-p2` | 172.55 | 6.06 | suspect | و اللي ما اختبرتوش الشكل المتشفر و نفس الأولى بس متشفرين |
+| `ep1r-b9-p3` | 178.61 | 9.18 | unreadable | نجاح لو المتصلحة رجعت ربع مي علي يبقى بتفوق قبل متقارن جربوا وانتعرف الشرط |
+| `b10` | 187.79 | 52.37 | suspect | وبنكتب التقرير هنا والشغل الشغال بالشكل اللي العميل بيستلموا تسع خانات بنقولهم وحنا بنملة العنوان Open redirect Go والEndpoint Get على Slash Go والمدخل البرامتر Next والحدود التشكي اللي كان المفروض يكون قبل الريداركت والControl Next Yousave Slash Orders الرد تلتمية وتنين وعلى Slash Orders والهجوم نفس الريكوست بسلاش سلاش evil.example والأثر باللغة صاحب المدجر أي لنك على موقعك يقدر يودي عميلك على صفحة الدخول مزائفة بتجب صفحتك وتأخذ الباسورد والفيكس safe next والحدود بأي مصرات الريض ايركت متفحصتش والتاريخ مكتوب فوق التقارير |
+| `b13` | 240.16 | 29.47 | suspect | والجات أربع قمل الساطر الري داي راكت بياخد next من الكويري من غير أي تحقق والكونترول next you say we slash orders بيرجعت 3200 على slash orders في كل النسخ والما اختبرتوش بأي مصارات الري داي راكت في التطبيق والشكل المتشفر اللي سبتهالك واللي بعده الجافة سكريبت جهز |
+
+### What each suspect and unreadable row got wrong
+
+- `ep1r-b1-p1` - suspect - الحلقة as العلقة, المستخدم as المستقدم
+- `ep1r-b1-p2` - suspect - the clause does not parse
+- `ep1r-b1-p3` - unreadable
+- `ep1r-b2-p1` - suspect - المسار as المصار
+- `ep1r-b2-p2` - suspect - الأوريجن as الارجن
+- `ep1r-b2-p3` - suspect - بتعدي على قارئين as بتعد على قرئين
+- `ep1r-b2-p4` - suspect - السيرفر as السرور, سطر as صطر
+- `ep1r-b3-p1` - unreadable - reads as a step number and a label, not a sentence
+- `ep1r-b3-p2` - suspect - 302 as الرض تلتميهو تنين
+- `ep1r-b3-p3` - suspect - النسختين as النسخةين
+- `ep1r-b3b` - suspect - ريكوست as ركوزت
+- `ep1r-b4-p2` - suspect - الوجهة as والوقهة
+- `ep1r-b4-p3` - suspect - the episode's own line, والفرق سطر واحد, as والفر صطر واحد
+- `ep1r-b5-p1` - unreadable
+- `ep1r-b5-p2` - suspect - الإيميل and المصار corrupted
+- `ep1r-b7-p1` - unreadable - the Latin shapes are not recoverable
+- `ep1r-b8a-p1` - suspect - the count and the 400 are there, the sentence around them is not
+- `ep1r-b8a-p3` - suspect - بيقارن الأصل garbled
+- `ep1r-b8a-p5` - unreadable - comes back as modern standard Arabic that says nothing
+- `ep1r-b8b-p1` - suspect - والحاجة اللي لازم garbled
+- `ep1r-b8b-p2` - suspect - 302 garbled
+- `ep1r-b8b-p3` - suspect - الفيكس garbled
+- `ep1r-b9-p1` - suspect - أربع جمل as اربع قمل, أثبت as أزبت
+- `ep1r-b9-p2` - suspect - reads, but see the note below: it repeats a claim the claims check attributes to b13
+- `ep1r-b9-p3` - unreadable
+- `b10` - suspect - 52 s, mostly readable, يساوي as Yousave and the Latin shapes corrupted
+- `b13` - suspect - 302 as 3200, الجافاسكريبت as الجافة سكريبت; the delivered take's own row
+
+## Two things to know before using this table
+
+**The orthography is not stable.** The same audio comes back as `الـ redirect` from one pass and
+`الريدايركت` from another, and `الـ JavaScript` from one and `الجافاسكريبت` from another. So a
+transcript is evidence that a row says a word once or twice, and never evidence of how it is
+spelled. Anyone checking a re-voiced beat against this table should compare words, not letters, or
+they will correct a spelling and call it a finding.
+
+**The pace is per-utterance, not per-voice.** The same voice and the same instruction string returned
+10.79 ch/s on a 252-character line, 12.12 on 126 characters, 13.36 on 62. A shorter sentence comes back
+faster, so a take's length can be predicted from its character count only against a sentence of similar
+length, and never from the episode's average.
+
+## One observation that is not a finding yet
+
+`ep1r-b9-p2` transcribes as "what you did not test: the encoded form, and the same as the first but
+encoded". The claims check attributes that contradicted claim to b13, and b8a shows the encoded variant
+tested and 400. If the transcript is right, the contradicted claim is in two rows and not one. It is a
+machine transcript of a row nobody has listened to, so it is recorded here as something to check
+against the audio before anyone acts on it.
+

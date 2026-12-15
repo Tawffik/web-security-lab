@@ -4,9 +4,9 @@
   "built": "2026-12-15T21:47+02:00",
   "audio": "ep1-b13-row-15dec.flac",
   "format": "flac, 24,000 Hz, mono, from pcm_s16le 16-bit",
-  "duration_s": 33.17,
-  "md5": "95f77eb7b5ff23c84d5f97d38fcd0623",
-  "sha256": "0113ac9f699317cd092a0242ec96bda03c034a0a06e698697a4b7a24e451a1eb",
+  "duration_s": 27.48,
+  "md5": "76d4ac7e4f50e4f3a127c0e14ec83f4d",
+  "sha256": "b0f0640f345de49d49609e3a9027580895e588c683d90b2b7337fbd034d8ab8a",
   "sources": {
     "delivered_take": {
       "file": "speech-20261213-165049.wav",
@@ -16,12 +16,13 @@
       "text_file": "ep1-b13-text.txt"
     },
     "replacement": {
-      "file": "speech-20261215-194717.wav",
-      "md5": "d613009b9b8ebb210d0ece58a847dfbf",
-      "duration_s": 10.4,
-      "chars": 126,
-      "text_file": "ep1-b13-replacement-register.txt",
-      "instruction_string": "the series string plus: unhurried, a clear beat between clauses, every Latin token articulated as an English word"
+      "file": "speech-20261215-213831.wav",
+      "md5": "489b1f0f91d894a9e76ad5d2ba456416",
+      "duration_s": 4.64,
+      "chars": 62,
+      "text_file": "ep1-b13-replacement-final.txt",
+      "instruction_string": "the voice_of_record string below, unchanged",
+      "voice_check": "long-term-spectrum cosine 0.9904 against the delivered take, 0.9918 and 0.9940 against the two earlier renders; median F0 136.4 Hz against the delivered take's 134.8, inside the band the three delivered files agree in"
     }
   },
   "splice": {
@@ -33,24 +34,25 @@
     "sentence_span_s": 5.57,
     "sentence_speech_s": 3.88,
     "replacement_trim": [
-      0.17,
-      9.95
+      0.26,
+      4.35
     ],
-    "replacement_trimmed_s": 9.78,
+    "replacement_trimmed_s": 4.09,
     "tail_kept_s": 6.12,
-    "sum_s": 33.17
+    "sum_s": 27.48
   },
   "measurements": {
-    "share_s": 33.67,
+    "share_s": 27.98,
     "share_rule": "share = narration + 0.50",
-    "old_share_s": 29.47,
-    "delta_s": 4.2,
-    "delta_frames_30fps": 126,
+    "delivered_share_s": 29.47,
+    "delta_s": -1.49,
+    "delta_frames_30fps": -45,
     "episode_before_s": 269.633,
-    "episode_after_s": 273.83,
+    "episode_after_s": 268.14,
     "frames_before": 8089,
-    "frames_after": 8215,
-    "row_speech_s": 17.93
+    "frames_after": 8044,
+    "row_speech_s": null,
+    "take_pace": "62 chars, 4.640 s total = 13.36 ch/s; 3.16 s of speech inside a 3.99 s span = 19.6 ch/s on speech against the delivered take's 18.7"
   },
   "builds": [
     {
@@ -68,17 +70,24 @@
       "share_s": 33.67,
       "sha256": "0113ac9f699317cd092a0242ec96bda03c034a0a06e698697a4b7a24e451a1eb",
       "why": "the same sentence in the row's own register; current build"
+    },
+    {
+      "v": 3,
+      "replacement": "speech-20261215-213831.wav (62 chars, 4.640 s, Charon verified)",
+      "duration_s": 27.48,
+      "share_s": 27.98,
+      "sha256": "b0f0640f345de49d49609e3a9027580895e588c683d90b2b7337fbd034d8ab8a",
+      "why": "the sentence cut to one untested item so javascript is said once in the row, not twice; current build, 1.49 s under the delivered share, so no capture"
     }
   ],
   "verification": {
-    "transcript_ar_gemini": "والجات اربع جمل السطر الريدايركت بياخد نكست من الكويري من غير اي تحقق والكنترول نكست يساوي سلاش أوردرز بيرجع 302 على سلاش أوردرز في كل النسخ واللي ما اختبرناهوش باقي مسارات الريدايركت في التطبيق وباقي اشكال التشفير زي الدبل إنكودينج واللي بيعمله الجافاسكريبت واللي بعده الجافاسكريبت وايه اللي بيحصل قبل ما الداتا تسيب الجهاز",
-    "transcript_en_deepgram": "Will get. Redirect next query. Will control. Next slash orders. Slash orders. Redirect double encoding JavaScript. JavaScript.",
-    "what_it_shows": "the five utterances are in order with nothing clipped, and both javascript instances now come back as the same word, which is the register match the first build did not have. The transcriber writes the Latin tokens in Arabic letters in both places, so the transcript is evidence of sameness, not of spelling.",
-    "known_consequence": "the row says javascript in the third sentence and again at the start of the fourth. That is the replacement sentence's own wording, kept as approved; it is repetition of the term, not of the claim."
+    "transcript_ar_gemini": "والـ get أربع جمل. السطر الـ redirect بياخد next من الـ query من غير أي تحقق. والـ control next يساوي slash orders بيرجع 302 على slash orders في كل النسخ. واللي ما اختبرناهوش باقي أشكال التشفير، زي الـ double encoding. واللي بعده الـ JavaScript، وإيه اللي بيحصل قبل ما الـ data تسيب الجهاز؟",
+    "what_it_shows": "five utterances in order, nothing clipped, the new sentence in place, javascript once",
+    "orthography_note": "the same audio came back as al-redirect in Latin from this pass and as الريدايركت from an earlier one, so a transcript is evidence of sameness, not of spelling"
   },
   "capture": {
-    "row_s": 33.67,
-    "needs": "the terminal capture has to be re-recorded to run the row's whole 33.67 s; the 29.5 s one cannot cover it and stretching it makes the row a hold"
+    "row_s": 27.98,
+    "needs": "nothing. b13 is a card with a four-step reveal, so the 1.49 s is a re-timing of the reveal states inside the existing picture, not a shoot, a stretch or a hold."
   },
   "why_the_estimate_was_wrong": {
     "estimate": "2.48 s, from 27 characters at the line's average pace of 10.9 ch/s",
