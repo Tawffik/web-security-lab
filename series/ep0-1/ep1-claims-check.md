@@ -57,18 +57,22 @@ than only in the takes' sidecars:
    fixed build.** So nothing in the encoding space is untested, and "partial and mixed encoding" would have
    been the same false claim in a fourth form. The lane declined to write it.
 
-What the table does support is the opposite kind of sentence. `//evil.example%00`, `%C0%AFevil.example` and
-`%E0%80%AFevil.example` return **HTTP 500 on both the naive and the vuln build**, and 400 on the fixed
-build: malformed input is not handled on the broken builds at all. That is a finding about the app, and it
-is stronger than a gap in the walkthrough, but it is not a claim about what was not tested, because the
-table is the test.
+The table itself is `series/ep0-1/ep1-encoding-matrix-2347.md`, committed by that lane, and it should be
+cited rather than summarised.
 
-The routes half is different and stands: s4.js:57 and s5.js:22 are not exercised anywhere in ep1, which is
+What it supports besides killing the encoding claim is a different kind of sentence. `//evil.example%00`,
+`%C0%AFevil.example` and `%E0%80%AFevil.example` return **HTTP 500 on both the naive and the vuln build**,
+and 400 on the fixed build. The lane's own reading is that this is a real behaviour shown nowhere in the
+episode and that it is "an untested thing that is genuinely untested". So the second half of the replacement
+sentence is defensible, with one distinction kept in view: it is untested as coverage, meaning this
+walkthrough never tried it and nothing in the app handles it, and it is not untested as a question about
+the app, because the table is the test. The stronger sentence available is the crash itself rather than the
+gap, and that is main's call, not one to settle here.
+
+The routes half stands on its own ground: s4.js:57 and s5.js:22 are not exercised anywhere in ep1, which is
 checkable inside the episode rather than in the app.
 
-Open question, 15 Dec 23:52: whether the second half of the replacement sentence can be said as "what we did
-not test" at all, given the 500s above, or whether it becomes the 500 finding instead. Not settled here,
-and the two rebuilt rows stay on hold until it is.
+Both rebuilt rows stay on hold until the new text exists as a take.
 
 ## The disagreements
 
