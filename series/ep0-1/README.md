@@ -17,16 +17,25 @@ and derivable from their rows; a take that exists once does not.
   `e0417165ce4fcff445c099b288d64d4f`: 8 pass, 1 fail, 4 not_measured, 1 not_run, 1 review, 4 diagnostic.
   The one fail is DRAWN TEXT, on the four card states that carry no drawn record (named below). The master is
   `web-security-ep0v47.mp4`, 15,865,286 B, md5 `9a7af06a675a209aad5c1529303deeba`, 202.700 s,
-  6,081 frames, 30 fps, and it is NOT in git.
+  6,081 frames, 30 fps, and it is NOT in git. Checked on the production box 15 Dec 2026: no build
+  with that size or that md5 is there. Two builds are, both 202.700 s:
+  `web-security-ep0v47-9482c394.mp4`, 14,262,582 B, md5 `599e4aeec442415f1f73df5ad3f25c6a`, and
+  `web-security-ep0v47-e2eb9ce9.mp4`, 15,058,864 B, md5 `afa0d2c5c4998d3fef73245865652145`. The
+  recorded size and hash name a build that cannot currently be produced, so read them as a label and
+  not as provenance; `GAP-ep1-take-set.md` carries the check.
 - **Every terminal row in ep0 is a recording, not a still.** Six rows are motion takes whose command
   was run against the lab and whose output was captured as it arrived (ep0-r2, r3, r5, r5-b, r6-b, r7).
   `VERSIONS-ep0.md` carries why: a still of a terminal's final state is not the same picture as the run,
   and the gate caught it as a 16.733 s unchanged picture.
 - **ep1 v24: built, not gated, two narration defects open.** `/downloads/web-security-ep1v24.mp4`,
-  269.633 s, md5 `50034adc182d7097f05572bf8f82c5de`. The claims check found one CONTRADICTED sentence
+  269.633 s, md5 `50034adc182d7097f05572bf8f82c5de`. Checked on the production box 15 Dec 2026: no mp4
+  of 269.633 s is there. The ep1 masters present are v18 (296.333 s), v7 (304.199 s), v5 (290.399 s),
+  gatecopy (421.567 s) and ep1-v (214.965 s); whether v24 was never saved or lives in another lane's
+  box is not established. The claims check found one CONTRADICTED sentence
   (b13 says the encoded variants were untested; b8a shows the encoded variant tested and 400 on the
   fixed build) and two UNPROVEN pictures (b2's line, b8a's three 400s). The replacement wording is
-  written and approved; the cuts need the voice lane.
+  written and approved. Both are voiced as of 15 Dec: the b13 sentence is spliced into its row (item 3
+  below) and the b2 line is rendered and not yet cut in.
 - **Sync: 14 of 14 rows within tolerance**, each anchored on its own clip by waveform match at
   correlation 1.000, +0 ms. The witness file was missing one row entirely and has been re-transcribed
   from the takes in the delivered master.

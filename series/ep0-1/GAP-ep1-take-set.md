@@ -50,9 +50,39 @@ Two takes rendered on 15 Dec are also in hand and landed in `/downloads/ep01-lin
 
 - Any rebuild of the 32 rows without a take: they cannot be re-cut, re-synced or re-mixed.
 - Any re-voice of those rows: without their text there is nothing to render from.
-- The masters are named in the record and are **not checked by main**: `web-security-ep1v24.mp4`
-  (269.633 s, md5 `50034adc182d7097f05572bf8f82c5de`) and `web-security-ep0v47.mp4` (202.700 s, md5
-  `9a7af06a675a209aad5c1529303deeba`). Whether they exist is unchecked, not unknown-by-assertion.
+
+## The masters: one stale hash, one master nobody can produce
+
+Checked on the production box, 15 Dec 2026 21:48.
+
+**ep0v47 exists, twice, and neither build is the one this record names.** The record carries
+202.700 s, 15,865,286 B, md5 `9a7af06a675a209aad5c1529303deeba`. What is on the box:
+
+| file | bytes | duration | md5 |
+|---|---|---|---|
+| `web-security-ep0v47-9482c394.mp4` | 14,262,582 | 202.700 s | `599e4aeec442415f1f73df5ad3f25c6a` |
+| `web-security-ep0v47-e2eb9ce9.mp4` | 15,058,864 | 202.700 s | `afa0d2c5c4998d3fef73245865652145` |
+
+Same duration, three different md5s across the record and the box, so ep0v47 was rebuilt at least
+three times and the recorded hash belongs to a build that is not here. That is a stale hash and not a
+missing file, and a hash that names a build nobody can produce is worse than no hash, because it
+reads as provenance.
+
+**ep1v24 does not exist anywhere reachable.** No mp4 of 269.633 s is on the box. The ep1 masters that
+are there: `ep1v18` 296.333 s, `ep1v7` 304.199 s, `ep1v5` 290.399 s, `ep1-gatecopy` 421.567 s,
+`ep1-v` 214.965 s. Whether ep1v24 was never saved or lives in another lane's box is not established,
+and it is not going to be guessed at.
+
+## The recovery path is conditional, not available
+
+The 32 beats can be recovered as text from a master, by transcribing the master row by row and then
+having a reader of Egyptian Arabic restore the copy against b10 and b13 as the register baseline. The
+method is proven on ep0, whose row transcripts exist, and it was proven again on b13 tonight.
+
+It is **not an available route for ep1**, because it needs ep1v24 and ep1v24 cannot currently be
+produced from anything on the box. So the path is unproven rather than disproven, and it is blocked on
+one question: does ep1v24 exist at all. If it does not, ep1's remaining 32 beats have to be re-scripted
+and priced as a re-script. That is a morning question with a named blocker, not a task to start.
 
 ## What would close it
 
