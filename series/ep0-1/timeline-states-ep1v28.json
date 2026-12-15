@@ -402,7 +402,9 @@
      "end": 180.0347
     }
    ],
-   "plan_start_printed": 172.568
+   "plan_start_printed": 172.568,
+   "narrStart": 172.625,
+   "voiceStart": 172.625
   },
   {
    "id": "ep1r-b9-p3",
@@ -441,7 +443,9 @@
      "end": 271.502
     }
    ],
-   "plan_start_printed": 241.569
+   "plan_start_printed": 241.569,
+   "narrStart": 241.794,
+   "voiceStart": 241.794
   }
  ],
  "total": 271.502,
@@ -461,6 +465,7 @@
   "opening": "declared on the three b1 rows: their picture is the question card ep1-q (frame at 6.0 s of ep1-b1a.mp4)",
   "assumption": "declared on the b7 rows: their picture is the code panel naming src/features/s1.js lines 41-43, whose line 43 is the test that decides by spelling",
   "fix": "declared on ep1r-b8a-p3: its narration points at the line that compares the origin (src/features/s1.js line 52). Its picture is the ladder, so the line is referenced, not shown",
-  "not_declared": "surface on any row. Every row still takes the gate default bound"
+  "not_declared": "surface on any row. Every row still takes the gate default bound",
+  "narrStart_source": "measured, not assumed: b13 241.794 and ep1r-b9-p2 172.625 are the speech onsets measured in the delivered bed (envelope, 60 ms sustain at 2% of peak), against row starts 241.565 and 172.566"
  }
 }

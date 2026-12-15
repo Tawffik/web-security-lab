@@ -1,0 +1,23 @@
+{
+ "rows": [
+  {
+   "row": "ep1r-b9-p2",
+   "clip": "ep1-b9p2-row-v2.flac",
+   "lead_trim": 0.002,
+   "speech": 0.059,
+   "source_sha256": "ffccd89661a430d3337eb423959098c8575c546be0c201437275f814a5ee3967"
+  },
+  {
+   "row": "b13",
+   "clip": "ep1-b13-row-v4.flac",
+   "lead_trim": 0.0037,
+   "speech": 0.229,
+   "source_sha256": "74869062aa7ca25657350fe054a60ef0c5c51de94d27ef5f7ea72af18fde2400"
+  }
+ ],
+ "provenance": {
+  "what": "the two rebuilt rows' own audio, where it sits in the master and where the speech starts inside it",
+  "measured_by": "ep0-1 lane, 16 Dec 00:49 EET",
+  "method": "cross-correlation of the row flac against the master's audio for the position (peak 0.387 at 241.865 for a pattern starting 0.30 s into the row), envelope for the onset (60 ms sustain at 2% of peak)"
+ }
+}
