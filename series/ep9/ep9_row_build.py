@@ -69,19 +69,33 @@ def audio_for(states, line_of_state):
     """
     parts, total = [], 0.0
     for i, (text, l1, l2, start, end, span) in enumerate(states):
+        # WITHIN A STATE THE RUNS ARE BUTTED. The old cut took the span from the first run's start
+        # to the last run's end, which carries every pause between them into the row: on ep9-24
+        # that is the difference between 1.754 s of words and a 1.780 s window that leaves 26 ms.
+        # Each run is cut on its own and the cuts are concatenated, so a state is exactly as long
+        # as the words in it. Between states the marks decide, not this.
         lid = line_of_state[i]
         runs = {r['i']: r for r in copy.man[lid]['runs']}
-        a = float(runs[l1]['start'])
-        last = runs[l2]
-        b = float(last['start']) + float(last['len'])
         src = build_row.MAN[lid]['wav']
         if not os.path.exists(src):
             src = '/downloads/downloads/' + os.path.basename(src)
+        sub, sub_total = [], 0.0
+        for ri in range(l1, l2 + 1):
+            r = runs[ri]
+            a = float(r['start'])
+            b = a + float(r['len'])
+            q = '/tmp/ep9-run-%02d-%02d.wav' % (i, ri)
+            subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', '%.3f' % a, '-t', '%.3f' % (b - a),
+                            '-i', src, '-c:a', 'pcm_s16le', '-ar', '48000', q], check=True)
+            sub.append(q)
+            sub_total += (b - a)
         p = '/tmp/ep9-st-%02d.wav' % i
-        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', '%.3f' % a, '-t', '%.3f' % (b - a),
-                        '-i', src, '-c:a', 'pcm_s16le', '-ar', '48000', p], check=True)
+        sl = '/tmp/ep9-runs-%02d.txt' % i
+        open(sl, 'w').write(''.join("file '%s'\n" % q for q in sub))
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', sl,
+                        '-c:a', 'pcm_s16le', '-ar', '48000', p], check=True)
         parts.append(p)
-        total += (b - a)
+        total += sub_total
     lst = '/tmp/ep9-audio.txt'
     open(lst, 'w').write(''.join("file '%s'\n" % q for q in parts))
     wav = '/tmp/ep9-row.wav'

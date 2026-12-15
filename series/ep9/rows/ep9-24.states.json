@@ -1,0 +1,72 @@
+{
+ "row": "ep9-24",
+ "name": "terminal the line and the control",
+ "surface": "take",
+ "take": "ep9-control",
+ "per_state": [
+  {
+   "state": 1,
+   "mark": "ctl-missing-vuln",
+   "at": 0.8,
+   "len": 1.754
+  },
+  {
+   "state": 2,
+   "mark": "ctl-missing-fixed",
+   "at": 3.775,
+   "len": 1.488
+  },
+  {
+   "state": 3,
+   "mark": "ctl-backup",
+   "at": 6.656,
+   "len": 1.333
+  },
+  {
+   "state": 4,
+   "mark": "ctl-header",
+   "at": 9.502,
+   "len": 0.984
+  },
+  {
+   "state": 5,
+   "mark": "ctl-robots",
+   "at": 12.018,
+   "len": 2.782
+  }
+ ],
+ "footage_s": 19.333,
+ "states": [
+  {
+   "text": "والـcontrol؟ مسار مش موجود",
+   "start": 0.0,
+   "end": 1.754,
+   "dur": 1.754
+  },
+  {
+   "text": "404 في النسختين",
+   "start": 1.754,
+   "end": 3.242,
+   "dur": 1.488
+  },
+  {
+   "text": "والنسخة الاحتياطية اتشالت",
+   "start": 3.242,
+   "end": 4.575,
+   "dur": 1.333
+  },
+  {
+   "text": "والهيدر مش موجود",
+   "start": 4.575,
+   "end": 5.559,
+   "dur": 0.984
+  },
+  {
+   "text": "وrobots مش بيخفي حاجة، والبحث بيرجع صفر",
+   "start": 5.559,
+   "end": 8.341000000000001,
+   "dur": 2.782
+  }
+ ],
+ "audio_s": 8.341
+}

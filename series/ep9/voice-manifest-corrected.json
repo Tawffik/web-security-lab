@@ -1060,5 +1060,23 @@
   "wav": "/downloads/speech-20261213-054009.wav",
   "chars": 111,
   "dur": 11.88
+ },
+ {
+  "ep": "ep9",
+  "part": 3,
+  "idx": 8,
+  "id": "ep9-b8-l2b",
+  "wav": "/downloads/speech-20261215-225229-d7df17dc.wav",
+  "chars": 45,
+  "dur": 6.52
+ },
+ {
+  "ep": "ep9",
+  "part": 3,
+  "idx": 9,
+  "id": "ep9-b10-l4b",
+  "wav": "/downloads/speech-20261215-225235-a4acd944.wav",
+  "chars": 121,
+  "dur": 12.52
  }
 ]

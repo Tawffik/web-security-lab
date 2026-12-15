@@ -1,0 +1,48 @@
+{
+ "row": "ep9-18",
+ "name": "terminal the fix and its proof",
+ "surface": "take",
+ "take": "ep9-fix-two-effects",
+ "per_state": [
+  {
+   "state": 1,
+   "mark": "fix-file",
+   "at": 0.8,
+   "len": 1.297
+  },
+  {
+   "state": 2,
+   "mark": "fix-file",
+   "at": 1.4,
+   "len": 1.352
+  },
+  {
+   "state": 3,
+   "mark": "fix-header",
+   "at": 4.727,
+   "len": 1.135
+  }
+ ],
+ "footage_s": 11.167,
+ "states": [
+  {
+   "text": "الفيكس، نفس الريكوست",
+   "start": 0.0,
+   "end": 1.297,
+   "dur": 1.297
+  },
+  {
+   "text": "بيرجع 404",
+   "start": 1.297,
+   "end": 2.649,
+   "dur": 1.352
+  },
+  {
+   "text": "والهيدر مش موجود",
+   "start": 2.649,
+   "end": 3.784,
+   "dur": 1.135
+  }
+ ],
+ "audio_s": 3.784
+}

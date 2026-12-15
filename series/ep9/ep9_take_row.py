@@ -103,11 +103,19 @@ def main():
     dur = float(row['dur'])
     total = probe(render)
 
+    # The plan's own states are the spec. states_for() is the generator that wrote them for the
+    # older rows; reading the plan means a row whose copy has been rewritten and voiced under a
+    # new line id does not need that id added to ep9_marks' split table first.
     states, line_of_state = [], []
-    for lid in row['lines']:
-        for st in copy.states_for(lid):
-            states.append(st)
-            line_of_state.append(lid)
+    lid = row['lines'][0]
+    for st in row['states']:
+        a, b = st['lines']
+        states.append((st['text'], a, b, st['start'], st['start'] + st['dur'], st['dur']))
+        line_of_state.append(lid)
+    # a state may name an absolute time in the take when the output it describes lands after the
+    # state's own mark: the picture has to contain the thing the words name, and a mark is when the
+    # command starts, not when its answer arrives.
+    at_override = [st.get('at') for st in row['states']]
     wav, aud = card.audio_for(states, line_of_state)
     if abs(aud - dur) > 0.05:
         raise SystemExit('REFUSED %s: the states cut %.3f s of audio against a plan duration of '
@@ -147,7 +155,7 @@ def main():
                                'rather than restarting at each state'})
     for i, (st, mk) in enumerate(zip(states, state_marks or [])):
         span = float(st[5])
-        t0 = marks[mk]
+        t0 = float(at_override[i]) if at_override[i] is not None else marks[mk]
         if t0 + span > total + 0.001:
             raise SystemExit('REFUSED %s: state %d needs %.3f s from the mark %r at %.3f s and the '
                              'footage ends at %.3f s. A row longer than its footage can only be had '
