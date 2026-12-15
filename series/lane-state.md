@@ -5762,3 +5762,21 @@ v7 sha256 is in out/ep8.frames.json.sha256. What v7 carries that the gated v5 di
   my run-breaking approximates the gate's text-cell forgiveness. The gate's number is the verdict.
   The gate says four frames run over 3.5 s and prints only the worst; the other three are not
   recovered from the sheet and are NOT inferred from my instrument.
+
+## 00:46 - CORRECTION: ep7-b4-reader-two is not a frozen card, and my first re-cut dropped 7 states
+
+- What I said at 00:41 was wrong in the important part. The card is not frozen: it carries 14
+  states, changing every 0.73-2.77 s (gaps measured on the delivered row at a 0.05 per cent swap
+  threshold at 480x270). In the 9.867 s the gate calls a hold there are five state changes. What
+  makes them invisible is their size: each state reveals one line of text, which is under the
+  gate's 0.30 per cent at 192x108, so the run never breaks. The gate's 9.867 s is a real reading of
+  its own rule and the picture is not actually still.
+- My first re-cut (5cd156c) used a 1 per cent swap threshold, merged those 14 states into 7 and
+  silently dropped seven of them. Caught by comparing the rebuilt row against the delivered one
+  frame by frame outside the head band: 7,584 px differing at t=26.0 in the text rows.
+- Fixed at 46ff4f6: threshold 0.05 per cent, all 14 states rebuilt from their own stills, and the
+  same comparison now gives 25-263 px outside the head band at nine sampled times (re-encode plus
+  at most a one-frame boundary offset).
+- The travelling head stays: it is what makes the picture move continuously for the viewer and for
+  the check. The reason is now stated correctly - a one-line change is below the gate's measurement
+  scale, not that the card was frozen.
