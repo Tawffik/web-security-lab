@@ -13,8 +13,8 @@ and derivable from their rows; a take that exists once does not.
 
 ## State at 15 December 2026, 21:20
 
-- **ep0 v47: gated on live-gate/1.2.37, FAIL on one check.** Sheet `gate-ep0v47-237b.json`, md5
-  `e0417165ce4fcff445c099b288d64d4f`: 8 pass, 1 fail, 4 not_measured, 1 not_run, 1 review, 4 diagnostic.
+- **ep0 v47: gated on live-gate/1.2.37, FAIL on one check.** Sheet `gate-ep0v47-237d.json`, md5
+  `092e928a7396928147939a61a799f221`: 8 pass, 1 fail, 4 not_measured, 1 not_run, 1 review, 4 diagnostic.
   The one fail is DRAWN TEXT, on the four card states that carry no drawn record (named below). The master is
   `web-security-ep0v47.mp4`, 15,865,286 B, md5 `9a7af06a675a209aad5c1529303deeba`, 202.700 s,
   6,081 frames, 30 fps, and it is NOT in git. Checked on the production box 15 Dec 2026: no build
@@ -55,7 +55,7 @@ and derivable from their rows; a take that exists once does not.
 | `VERSIONS-ep0.md` | what changed and why, including the voice-placement measurement |
 | `ep0-claims-check.md` | every ep0 narration claim against the frames that show it: 15 PROVEN, 6 UNPROVEN, 3 CONTRADICTED |
 | `ep1-claims-check.md` | the same for ep1: 7 PROVEN, 2 UNPROVEN, 1 CONTRADICTED |
-| `gate-ep0v47-232e.json` | the sheet from the last run that completed |
+| `gate-ep0v47-237d.json` | the sheet from the last run, on live-gate/1.2.37, with `plan_source_kind` declared so the baseline caveat prints |
 
 ## Open
 
