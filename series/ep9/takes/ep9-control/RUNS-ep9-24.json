@@ -1,0 +1,113 @@
+{
+  "row": "ep9-24",
+  "take": "takes/ep9-control",
+  "take_duration_s": 17.913,
+  "source": "series/ep9/takes/ep9-control/CONTROL-EVIDENCE.md at d84ce98, table \"The copy for the row, one clause per state\". Texts copied byte for byte from that table, not retyped.",
+  "measured_from": "runA/events.json marks (ms) and duration 17.913 s",
+  "note": "the words the voice has to say. The row audio is cut per state from the voice, and each state picture window runs from its mark for the audio length, so no line may be longer than its window.",
+  "states": [
+    {
+      "state": 1,
+      "marks": [
+        "ctl-missing-vuln",
+        "ctl-missing-fixed"
+      ],
+      "window_s": 2.974,
+      "window_ms": [
+        800.1,
+        3774.6
+      ],
+      "text": "والـcontrol؟ مسار مش موجود",
+      "chars": 26,
+      "predicted_voice_s": [
+        2.0,
+        2.26
+      ],
+      "fits": true,
+      "request": "`no-such-path`"
+    },
+    {
+      "state": 2,
+      "marks": [
+        "ctl-missing-fixed"
+      ],
+      "window_s": 2.881,
+      "window_ms": [
+        3774.6,
+        6656.0
+      ],
+      "text": "404 في النسختين",
+      "chars": 15,
+      "predicted_voice_s": [
+        1.15,
+        1.3
+      ],
+      "fits": true,
+      "request": "the same path on both builds"
+    },
+    {
+      "state": 3,
+      "marks": [
+        "ctl-backup"
+      ],
+      "window_s": 2.846,
+      "window_ms": [
+        6656.0,
+        9501.7
+      ],
+      "text": "والنسخة الاحتياطية اتشالت",
+      "chars": 25,
+      "predicted_voice_s": [
+        1.92,
+        2.17
+      ],
+      "fits": true,
+      "request": "`backup.sql`"
+    },
+    {
+      "state": 4,
+      "marks": [
+        "ctl-header"
+      ],
+      "window_s": 2.517,
+      "window_ms": [
+        9501.7,
+        12018.5
+      ],
+      "text": "والهيدر مش موجود",
+      "chars": 16,
+      "predicted_voice_s": [
+        1.23,
+        1.39
+      ],
+      "fits": true,
+      "request": "`x-powered-by`"
+    },
+    {
+      "state": 5,
+      "marks": [
+        "ctl-robots",
+        "ctl-search"
+      ],
+      "window_s": 5.894,
+      "window_ms": [
+        12018.5,
+        17913.0
+      ],
+      "text": "وrobots مش بيخفي حاجة، والبحث بيرجع صفر",
+      "chars": 39,
+      "predicted_voice_s": [
+        3.0,
+        3.39
+      ],
+      "fits": true,
+      "request": "`robots.txt` and the search"
+    }
+  ],
+  "total_chars": 121,
+  "predicted_total_voice_s": [
+    9.31,
+    10.52
+  ],
+  "voice": "not recorded here: the ep9 voice of record lives in the re-cut lane voice manifest, which is not in this repo and not reachable from this lane."
+}
