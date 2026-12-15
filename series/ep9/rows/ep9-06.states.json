@@ -3,9 +3,15 @@
  "name": "take ep9-b2-l2",
  "surface": "take",
  "take": "ep9-assumption",
- "mark": "ep9-b2-l2",
- "window_start": 30.039,
- "window_s": 13.745,
+ "per_state": [
+  {
+   "window": "continuous",
+   "mark": "ep9-b2-l2",
+   "at": 30.039,
+   "len": 13.745,
+   "note": "the footage from this mark covers the row, so the picture runs on rather than restarting at each state"
+  }
+ ],
  "footage_s": 65.8,
  "states": [
   {

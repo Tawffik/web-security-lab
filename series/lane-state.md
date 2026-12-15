@@ -5796,3 +5796,20 @@ out/ep7.timeline.json:
 Only the first is diagnosed. The other three are named and NOT diagnosed - I have not looked at
 their frames, and the fact that they are all labelled "live" by the gate's classifier is the
 classifier's label, not evidence about the picture.
+
+## 00:52 - the ep9 count, corrected
+
+The count "four of seven footage rows built" is WRONG and is withdrawn. Under the per-state rule
+(a take row's picture sits at each state's own mark, refused otherwise), the honest state of ep9's
+seven footage rows tonight is:
+
+- rebuilt and measured under the per-state rule: 1 - ep9-03 (8 states, 8 marks, longest held run
+  2.433 s).
+- waiting on voice before they can be assembled: 2 - ep9-18 (three states) and ep9-24 (five
+  states). Their takes, copy, evidence and builder mappings are in the repo; the plans still carry
+  the old states, so the builder refuses them by name.
+- carrying one-window builds that the new rule refuses: 3 - ep9-05, ep9-06, ep9-07. Their plans
+  have a single line each and their take has one mark per line, so they need per-state marks
+  derived from their own footage, or a shorter copy if the states genuinely exceed it.
+
+The eighteen card rows are unaffected and remain on the remote.

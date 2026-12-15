@@ -113,13 +113,39 @@ def main():
         raise SystemExit('REFUSED %s: the states cut %.3f s of audio against a plan duration of '
                          '%.3f s. One of the two is stale and the row would not be the length the '
                          'assembly expects.' % (rid, aud, dur))
-    if len(state_marks) != len(states):
+    # Two honest shapes. Per state: each state sits on its own mark, for its own audio length.
+    # Continuous: one mark, and the footage from it covers the row's whole audio, so the picture
+    # reaches everything the states name. One mark with footage SHORTER than the row is neither -
+    # that is the row padded to its audio, and it refuses.
+    continuous = len(state_marks) == 1
+    only_mark = state_marks[0] if continuous else None
+    if not continuous and len(state_marks) != len(states):
         raise SystemExit('REFUSED %s: %d state(s) and %d mark(s). Every state needs its own mark, '
                          'or the picture runs as one window and the later states describe what the '
                          'footage has not reached yet.' % (rid, len(states), len(state_marks)))
+    if continuous:
+        t0 = marks[only_mark]
+        if t0 + dur > total + 0.001:
+            raise SystemExit('REFUSED %s: one mark and the footage has %.3f s from it, against a '
+                             'row of %.3f s. A continuous window only works when the picture reaches '
+                             'the end of the audio; otherwise the last states describe what the '
+                             'footage has not reached yet. Record a longer take or shorten the copy.'
+                             % (rid, total - t0, dur))
+        state_marks = None          # handled as one continuous segment below
     os.makedirs('/tmp/ep9-take-segs', exist_ok=True)
     segs, placed = [], []
-    for i, (st, mk) in enumerate(zip(states, state_marks)):
+    if continuous:
+        t0 = marks[only_mark]
+        sg = '/tmp/ep9-take-segs/%s-00.mp4' % rid
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', '%.3f' % t0, '-t', '%.3f' % dur,
+                        '-i', render, '-c:v', 'libx264', '-crf', '18', '-preset', 'veryfast',
+                        '-pix_fmt', 'yuv420p', '-r', str(FPS), sg], check=True)
+        segs.append(sg)
+        placed.append({'window': 'continuous', 'mark': only_mark, 'at': round(t0, 3),
+                       'len': round(dur, 3),
+                       'note': 'the footage from this mark covers the row, so the picture runs on '
+                               'rather than restarting at each state'})
+    for i, (st, mk) in enumerate(zip(states, state_marks or [])):
         span = float(st[5])
         t0 = marks[mk]
         if t0 + span > total + 0.001:
