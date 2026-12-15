@@ -5813,3 +5813,15 @@ seven footage rows tonight is:
   derived from their own footage, or a shorter copy if the states genuinely exceed it.
 
 The eighteen card rows are unaffected and remain on the remote.
+
+## 00:55 - ep9 pre-assembly inventory: 24 of 25 rows present and matching the plan
+
+- Every row file in out/rows/ probed against out/ep9-plan-assembled.json: 24 of 25 exist, and on
+  every one the picture is within 0.12 s and the audio within 0.06 s of the plan's duration. No
+  drift.
+- Missing: ep9-23. Its copy is written to the artifact take (four clauses, the thirteen recap
+  states out) and committed, but it is not voiced, so the row cannot be cut.
+- ep9's plan timeline is 460.453 s after rows 18 and 24 came down to 3.784 s and 8.341 s. That is
+  the plan's number, not a master's: no ep9 master exists.
+- Rows 18 and 24 were assembled per state with the butted-run audio; 05, 06 and 07 as continuous
+  windows their footage covers; 03 per state; the eighteen cards as before.
