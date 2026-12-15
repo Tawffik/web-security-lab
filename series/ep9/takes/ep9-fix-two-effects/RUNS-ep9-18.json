@@ -212,8 +212,11 @@
   ],
   "measured_finding": "the only thing wrong with row 18 is the 0.773 s pause the render placed inside state 1. Butted, its two runs are 1.297 s against a 1.433 s window with 0.136 s to spare; spanned, they are 2.070 s and the 404 lands 0.637 s before the clause that names it finishes. Whether the builder can butt two runs inside one state, or whether the two runs become two states placed at 0.800 and about 1.35 s, is the lane call.",
   "manifest_entries": {
-    "note": "ready to merge. Two things I will not guess: part/idx in the voice manifest, and whether the runs manifest span means the file duration or the speech from the first run start to the last run end (5.896 s here against a 6.520 s file). The wav path is the one I was sent and has to be copied to wherever the lane keeps voice audio, with the path updated.",
+    "note": "part 3 and idx 8 continue the existing ep9 run (part 1 to 3, idx 1 to 7, last ep9-b10-l7). span is 6.299 s, the wav minus its 0.221 s lead, which is what the 38 existing entries do: span runs 0.25 to 0.47 s past the last run end and sits within 0.07 s of the voice manifest dur.",
     "voice_manifest": {
+      "ep": "ep9",
+      "part": 3,
+      "idx": 8,
       "id": "ep9-b8-l2b",
       "wav": "/downloads/speech-20261215-225229-d7df17dc.wav",
       "chars": 45,
@@ -221,8 +224,7 @@
     },
     "runs_manifest": {
       "ep9-b8-l2b": {
-        "span": 6.52,
-        "span_speech": 5.896,
+        "span": 6.299,
         "runs": [
           {
             "i": 1,
@@ -247,5 +249,50 @@
         ]
       }
     }
-  }
+  },
+  "butt_rule": {
+    "rule": "within a state, butt the runs; between states, the marks decide (main, 16 Dec 00:53)",
+    "why": "a pause inside a state is silence between two halves of one sentence, and the picture does not change across it, so the pause costs window and buys nothing"
+  },
+  "digit_note": {
+    "rule": "a digit is not a character for pacing",
+    "measured": [
+      {
+        "text": "بيرجع 404",
+        "chars": 9,
+        "seconds": 1.352
+      },
+      {
+        "text": "404 في النسختين",
+        "chars": 15,
+        "seconds": 1.488
+      }
+    ],
+    "why": "404 is spoken as words",
+    "consequence": "a row budgeted on character count with digits in it comes in long, and worse where the digits are the content"
+  },
+  "butted_fit": [
+    {
+      "state": 1,
+      "runs": "1-2",
+      "butted_s": 1.297,
+      "window_s": 1.433,
+      "spare_s": 0.136
+    },
+    {
+      "state": 2,
+      "runs": "3",
+      "butted_s": 1.352,
+      "window_s": 2.494,
+      "spare_s": 1.142
+    },
+    {
+      "state": 3,
+      "runs": "4",
+      "butted_s": 1.135,
+      "window_s": 1.323,
+      "spare_s": 0.188
+    }
+  ],
+  "build_to": "the butted numbers above are the ones to build to"
 }

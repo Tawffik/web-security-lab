@@ -25,6 +25,26 @@ One entry per narration line: where each spoken run sits inside that line's own 
 - Override the path with `EP9_RUNS_MANIFEST`. Defaults, in order: that variable,
   `/downloads/recut/out/ep9-runs-manifest.json`, `/tmp/ep9runs/manifest.json`.
 
+### What `span` means, measured on the 38 entries that were here first
+
+`span` is the line's spoken length **including its trailing silence and excluding its lead**: the wav's duration
+minus any silence before the first run. It is not the file duration and it is not the first run start to the last
+run end either. On the 38 entries already in the file, `span` runs 0.25 to 0.47 s past the last run's end, and
+sits within 0.07 s of that line's `dur` in the voice manifest. Stated as a rule so the next entry does not
+invent a third convention: `span = wav duration - leading silence`.
+
+### How states cut runs, and the pause rule
+
+A state names a run range `[from, to]`. **Within a state, butt the runs; between states, the marks decide.**
+A pause inside a state is silence between two halves of one sentence, and the picture does not change across it,
+so the pause costs window and buys nothing. On 16 Dec this decided two rows: row 18's first state is 2.070 s
+spanned against a 1.433 s window and 1.297 s butted, and row 24's first state is 2.172 s against 1.780 s and
+1.754 s butted. Both fit only butted.
+
+A corollary from the same night: **a digit is not a character for pacing.** "404" is spoken as words, so
+`بيرجع 404` is 1.352 s for 9 characters and `404 في النسختين` is 1.488 s for 15. A row budgeted on character
+count with digits in it comes in long, and worse where the digits are the content.
+
 ## 2. The voice manifest — `voice-manifest-corrected.json`
 
 One entry per line: which wav holds it.

@@ -306,8 +306,11 @@
   ],
   "measured_finding": "row 24 fits everywhere except state 1, and there only because of the 0.419 s pause inside it: 2.172 s spanned against 1.780 s of window. Butted it is 1.754 s and fits by 26 ms, which is a quarter of a frame of margin and worth naming rather than celebrating. The digits are why these clauses run longer than their character counts suggest: 404 is spoken as words, so \"404 في النسختين\" is 1.488 s for 15 characters and \"بيرجع 404\" is 1.352 s for 9.",
   "manifest_entries": {
-    "note": "ready to merge, same two unknowns as row 18: part/idx, and whether span means the file duration (12.520 s) or the speech from the first run start to the last run end (11.864 s).",
+    "note": "part 3 idx 9 follows idx 8. span is 12.256 s, the wav minus its 0.264 s lead, the same convention as the 38 existing entries. State 1 butted fits by 26 ms, under a frame: inside the window with no room to spend.",
     "voice_manifest": {
+      "ep": "ep9",
+      "part": 3,
+      "idx": 9,
       "id": "ep9-b10-l4b",
       "wav": "/downloads/speech-20261215-225235-a4acd944.wav",
       "chars": 121,
@@ -315,8 +318,7 @@
     },
     "runs_manifest": {
       "ep9-b10-l4b": {
-        "span": 12.52,
-        "span_speech": 11.864,
+        "span": 12.256,
         "runs": [
           {
             "i": 1,
@@ -361,5 +363,64 @@
         ]
       }
     }
-  }
+  },
+  "butt_rule": {
+    "rule": "within a state, butt the runs; between states, the marks decide (main, 16 Dec 00:53)",
+    "why": "a pause inside a state is silence between two halves of one sentence, and the picture does not change across it, so the pause costs window and buys nothing"
+  },
+  "digit_note": {
+    "rule": "a digit is not a character for pacing",
+    "measured": [
+      {
+        "text": "بيرجع 404",
+        "chars": 9,
+        "seconds": 1.352
+      },
+      {
+        "text": "404 في النسختين",
+        "chars": 15,
+        "seconds": 1.488
+      }
+    ],
+    "why": "404 is spoken as words",
+    "consequence": "a row budgeted on character count with digits in it comes in long, and worse where the digits are the content"
+  },
+  "butted_fit": [
+    {
+      "state": 1,
+      "runs": "1-2",
+      "butted_s": 1.754,
+      "window_s": 1.78,
+      "spare_s": 0.026
+    },
+    {
+      "state": 2,
+      "runs": "3",
+      "butted_s": 1.488,
+      "window_s": 1.686,
+      "spare_s": 0.198
+    },
+    {
+      "state": 3,
+      "runs": "4",
+      "butted_s": 1.333,
+      "window_s": 1.651,
+      "spare_s": 0.318
+    },
+    {
+      "state": 4,
+      "runs": "5",
+      "butted_s": 0.984,
+      "window_s": 1.324,
+      "spare_s": 0.34
+    },
+    {
+      "state": 5,
+      "runs": "6-8",
+      "butted_s": 2.782,
+      "window_s": 3.6,
+      "spare_s": 0.818
+    }
+  ],
+  "build_to": "the butted numbers above are the ones to build to"
 }
