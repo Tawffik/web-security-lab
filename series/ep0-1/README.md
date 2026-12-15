@@ -50,8 +50,13 @@ production machine; what is here is what has to survive the machine.
    The changelog says the drawn-text line changed again in 1.2.33 and 1.2.34, so the run waits on a
    gate built from main rather than on a payload reshaped to fit the reader.
 3. ep1's two narration takes are rendered and landed in `/downloads/ep01-lines`: the b13
-   replacement sentence, 12.960 s, and the b2 line with one clause cut, 8.280 s. The b13 row
-   has to be re-derived around the new sentence, and ep1's first gate has not run.
+   replacement sentence, 12.960 s, and the b2 line with one clause cut, 8.280 s. The b13 row is
+   re-cut with the replacement spliced in, `takes/ep1-b13-row-15dec.flac`, 35.740 s against a
+   29.47 s share, and its terminal capture has to be re-recorded to run the row's whole length.
+   ep1's first gate has not run.
+4. 32 of ep1's 34 takes, and the text their beats are spoken from, are unaccounted for on the
+   production box and in this repository. b10, b13 and the two new takes are in hand, so b13 is
+   not blocked. What is missing and what would close it: `GAP-ep1-take-set.md`.
 
 ## A measurement worth keeping
 
