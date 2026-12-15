@@ -1,0 +1,273 @@
+{
+ "ep": "s7",
+ "deck": "s7",
+ "timeline": "s7.timeline.json",
+ "source": "projection of the code declarations already carried by frames-s7-deck.json; no new claim was made for this file",
+ "note": "no build is declared per row on this deck either; the path and line are the frame's own declaration",
+ "rows": [
+  {
+   "row": "b1",
+   "kind": "question",
+   "kinds": [
+    "question"
+   ],
+   "states": 3
+  },
+  {
+   "row": "b2",
+   "kind": "terminal",
+   "kinds": [
+    "terminal"
+   ],
+   "states": 3
+  },
+  {
+   "row": "b3",
+   "kind": "assumption",
+   "kinds": [
+    "assumption"
+   ],
+   "states": 3,
+   "code": {
+    "path": "src/features/s7.js",
+    "line": 57,
+    "text": "    // VULNERABLE: string concatenation. Try q = ' OR 1=1 --"
+   },
+   "code_states": [
+    {
+     "state": "s7-s7-b3-1",
+     "path": "src/features/s7.js",
+     "line": 57,
+     "text": "    // VULNERABLE: string concatenation. Try q = ' OR 1=1 --",
+     "hit": [
+      58
+     ],
+     "miss": []
+    },
+    {
+     "state": "s7-s7-b3-2",
+     "path": "src/features/s7.js",
+     "line": 57,
+     "text": "    // VULNERABLE: string concatenation. Try q = ' OR 1=1 --",
+     "hit": [
+      58
+     ],
+     "miss": []
+    },
+    {
+     "state": "s7-s7-b3-3",
+     "path": "src/features/s7.js",
+     "line": 57,
+     "text": "    // VULNERABLE: string concatenation. Try q = ' OR 1=1 --",
+     "hit": [
+      58
+     ],
+     "miss": []
+    }
+   ]
+  },
+  {
+   "row": "b4",
+   "kind": "fix",
+   "kinds": [
+    "fix"
+   ],
+   "states": 3,
+   "code": {
+    "path": "src/features/s7.js",
+    "line": 41,
+    "text": "      // one, so the attack does not even notice the patch."
+   },
+   "code_states": [
+    {
+     "state": "s7-s7-b4-1",
+     "path": "src/features/s7.js",
+     "line": 41,
+     "text": "      // one, so the attack does not even notice the patch.",
+     "hit": [
+      42
+     ],
+     "miss": []
+    },
+    {
+     "state": "s7-s7-b4-2",
+     "path": "src/features/s7.js",
+     "line": 41,
+     "text": "      // one, so the attack does not even notice the patch.",
+     "hit": [
+      42
+     ],
+     "miss": []
+    },
+    {
+     "state": "s7-s7-b4-3",
+     "path": "src/features/s7.js",
+     "line": 41,
+     "text": "      // one, so the attack does not even notice the patch.",
+     "hit": [
+      42
+     ],
+     "miss": []
+    }
+   ]
+  },
+  {
+   "row": "b5",
+   "kind": "terminal",
+   "kinds": [
+    "terminal"
+   ],
+   "states": 3
+  },
+  {
+   "row": "b6",
+   "kind": "terminal",
+   "kinds": [
+    "terminal"
+   ],
+   "states": 3
+  },
+  {
+   "row": "b7",
+   "kind": "terminal",
+   "kinds": [
+    "terminal"
+   ],
+   "states": 4
+  },
+  {
+   "row": "b8",
+   "kind": "fix",
+   "kinds": [
+    "fix"
+   ],
+   "states": 7,
+   "code": {
+    "path": "src/features/s7.js",
+    "line": 53,
+    "text": "      // is told where the value goes, so a quote in the value is just a quote."
+   },
+   "code_states": [
+    {
+     "state": "s7-s7-b8-1",
+     "path": "src/features/s7.js",
+     "line": 53,
+     "text": "      // is told where the value goes, so a quote in the value is just a quote.",
+     "hit": [
+      54
+     ],
+     "miss": []
+    },
+    {
+     "state": "s7-s7-b8-2",
+     "path": "src/features/s7.js",
+     "line": 53,
+     "text": "      // is told where the value goes, so a quote in the value is just a quote.",
+     "hit": [
+      54
+     ],
+     "miss": []
+    },
+    {
+     "state": "s7-s7-b8-3",
+     "path": "src/features/s7.js",
+     "line": 53,
+     "text": "      // is told where the value goes, so a quote in the value is just a quote.",
+     "hit": [
+      54
+     ],
+     "miss": []
+    },
+    {
+     "state": "s7-s7-b8-4",
+     "path": "src/features/s7.js",
+     "line": 53,
+     "text": "      // is told where the value goes, so a quote in the value is just a quote.",
+     "hit": [
+      54
+     ],
+     "miss": []
+    },
+    {
+     "state": "s7-s7-b8-5",
+     "path": "src/features/s7.js",
+     "line": 53,
+     "text": "      // is told where the value goes, so a quote in the value is just a quote.",
+     "hit": [
+      54
+     ],
+     "miss": []
+    },
+    {
+     "state": "s7-s7-b8-6",
+     "path": "src/features/s7.js",
+     "line": 53,
+     "text": "      // is told where the value goes, so a quote in the value is just a quote.",
+     "hit": [
+      54
+     ],
+     "miss": []
+    },
+    {
+     "state": "s7-s7-b8-7",
+     "path": "src/features/s7.js",
+     "line": 53,
+     "text": "      // is told where the value goes, so a quote in the value is just a quote.",
+     "hit": [
+      54
+     ],
+     "miss": []
+    }
+   ]
+  },
+  {
+   "row": "b9",
+   "kind": "terminal",
+   "kinds": [
+    "terminal"
+   ],
+   "states": 4
+  },
+  {
+   "row": "b10",
+   "kind": "table",
+   "kinds": [
+    "table"
+   ],
+   "states": 4
+  },
+  {
+   "row": "b11",
+   "kind": "drill",
+   "kinds": [
+    "drill"
+   ],
+   "states": 3
+  },
+  {
+   "row": "b12",
+   "kind": "table",
+   "kinds": [
+    "table"
+   ],
+   "states": 4
+  },
+  {
+   "row": "b13",
+   "kind": "terminal",
+   "kinds": [
+    "terminal"
+   ],
+   "states": 4
+  },
+  {
+   "row": "b14",
+   "kind": "terminal",
+   "kinds": [
+    "terminal",
+    "table"
+   ],
+   "states": 7
+  }
+ ]
+}

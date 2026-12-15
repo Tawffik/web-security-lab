@@ -1,0 +1,346 @@
+{
+ "ep": "s14",
+ "deck": "s14",
+ "timeline": "s14-1.timeline.json",
+ "source": "projection of the code declarations already carried by frames-s14-deck.json; no new claim was made for this file",
+ "note": "the deck declares no build per row: one s14.js serves all three builds and tests build === 'fixed' at :145, so no row carries a fourth field",
+ "rows": [
+  {
+   "row": "b1",
+   "kind": "question",
+   "kinds": [
+    "question"
+   ],
+   "states": 3
+  },
+  {
+   "row": "b2",
+   "kind": "assumption",
+   "kinds": [
+    "assumption"
+   ],
+   "states": 3,
+   "code": {
+    "path": "src/features/s14.js",
+    "line": 133,
+    "text": "    const sessionUser = ctx.user.id;",
+    "src_hash": "3f5b8336707292b9"
+   },
+   "code_states": [
+    {
+     "state": "s14-s14-b2-1",
+     "path": "src/features/s14.js",
+     "line": 133,
+     "text": "    const sessionUser = ctx.user.id;",
+     "src_hash": "3f5b8336707292b9"
+    },
+    {
+     "state": "s14-s14-b2-2",
+     "path": "src/features/s14.js",
+     "line": 145,
+     "text": "      const who = build === 'fixed' ? sessionUser : Number(args.user_id ?? sessionUser);",
+     "src_hash": "3f5b8336707292b9"
+    },
+    {
+     "state": "s14-s14-b2-3",
+     "path": "src/features/s14.js",
+     "line": 146,
+     "text": "      const row = db.prepare('SELECT user_id, currency, balance_cents FROM wallets WHERE user_id = ?').get(who);",
+     "src_hash": "3f5b8336707292b9"
+    }
+   ]
+  },
+  {
+   "row": "b3",
+   "kind": "assumption",
+   "kinds": [
+    "assumption"
+   ],
+   "states": 3,
+   "code": {
+    "path": "src/features/s14.js",
+    "line": 145,
+    "text": "      const who = build === 'fixed' ? sessionUser : Number(args.user_id ?? sessionUser);",
+    "src_hash": "3f5b8336707292b9"
+   },
+   "code_states": [
+    {
+     "state": "s14-s14-b3-1",
+     "path": "src/features/s14.js",
+     "line": 145,
+     "text": "      const who = build === 'fixed' ? sessionUser : Number(args.user_id ?? sessionUser);",
+     "src_hash": "3f5b8336707292b9"
+    },
+    {
+     "state": "s14-s14-b3-2",
+     "path": "src/features/s14.js",
+     "line": 146,
+     "text": "      const row = db.prepare('SELECT user_id, currency, balance_cents FROM wallets WHERE user_id = ?').get(who);",
+     "src_hash": "3f5b8336707292b9"
+    },
+    {
+     "state": "s14-s14-b3-3",
+     "path": "src/features/s14.js",
+     "line": 145,
+     "text": "      const who = build === 'fixed' ? sessionUser : Number(args.user_id ?? sessionUser);",
+     "src_hash": "3f5b8336707292b9"
+    }
+   ]
+  },
+  {
+   "row": "b7",
+   "kind": "lesson",
+   "kinds": [
+    "lesson"
+   ],
+   "states": 6
+  },
+  {
+   "row": "b8",
+   "kind": "fix",
+   "kinds": [
+    "fix"
+   ],
+   "states": 3,
+   "code": {
+    "path": "src/features/s14.js",
+    "line": 133,
+    "text": "    const sessionUser = ctx.user.id;",
+    "src_hash": "3f5b8336707292b9"
+   },
+   "code_states": [
+    {
+     "state": "s14-s14-b8-1",
+     "path": "src/features/s14.js",
+     "line": 133,
+     "text": "    const sessionUser = ctx.user.id;",
+     "src_hash": "3f5b8336707292b9"
+    },
+    {
+     "state": "s14-s14-b8-2",
+     "path": "src/features/s14.js",
+     "line": 136,
+     "text": "      const extra = Object.keys(args).filter((k) => !(ALLOWED_ARGS[name] || []).includes(k));",
+     "src_hash": "3f5b8336707292b9"
+    },
+    {
+     "state": "s14-s14-b8-3",
+     "path": "src/features/s14.js",
+     "line": 145,
+     "text": "      const who = build === 'fixed' ? sessionUser : Number(args.user_id ?? sessionUser);",
+     "src_hash": "3f5b8336707292b9"
+    }
+   ]
+  },
+  {
+   "row": "b5",
+   "kind": "terminal",
+   "kinds": [
+    "terminal",
+    "lesson"
+   ],
+   "states": 4
+  },
+  {
+   "row": "b6",
+   "kind": "terminal",
+   "kinds": [
+    "terminal",
+    "lesson"
+   ],
+   "states": 4
+  },
+  {
+   "row": "b9",
+   "kind": "terminal",
+   "kinds": [
+    "terminal",
+    "lesson"
+   ],
+   "states": 5
+  },
+  {
+   "row": "b10",
+   "kind": "table",
+   "kinds": [
+    "table",
+    "terminal",
+    "lesson"
+   ],
+   "states": 5
+  },
+  {
+   "row": "b4",
+   "kind": "terminal",
+   "kinds": [
+    "terminal",
+    "assumption",
+    "lesson"
+   ],
+   "states": 5,
+   "code": {
+    "path": "src/features/s14.js",
+    "line": 63,
+    "text": "      // THE FIX THAT FAILS: the parameter is gone from the schema. The handler",
+    "src_hash": "3f5b8336707292b9"
+   },
+   "code_states": [
+    {
+     "state": "s14-s14-b4-2",
+     "path": "src/features/s14.js",
+     "line": 63,
+     "text": "      // THE FIX THAT FAILS: the parameter is gone from the schema. The handler",
+     "src_hash": "3f5b8336707292b9"
+    },
+    {
+     "state": "s14-s14-b4-3",
+     "path": "src/features/s14.js",
+     "line": 64,
+     "text": "      // below still reads args.user_id.",
+     "src_hash": "3f5b8336707292b9"
+    }
+   ]
+  },
+  {
+   "row": "b8b",
+   "kind": "card",
+   "kinds": [
+    "card",
+    "assumption",
+    "lesson"
+   ],
+   "states": 5,
+   "code": {
+    "path": "src/features/s14.js",
+    "line": 95,
+    "text": "const ALLOWED_ARGS = {",
+    "src_hash": "3f5b8336707292b9"
+   },
+   "code_states": [
+    {
+     "state": "s14-s14-b8-b-3",
+     "path": "src/features/s14.js",
+     "line": 95,
+     "text": "const ALLOWED_ARGS = {",
+     "src_hash": "3f5b8336707292b9"
+    }
+   ]
+  },
+  {
+   "row": "b10b",
+   "kind": "lesson",
+   "kinds": [
+    "lesson"
+   ],
+   "states": 5
+  },
+  {
+   "row": "b11",
+   "kind": "table",
+   "kinds": [
+    "table",
+    "lesson"
+   ],
+   "states": 3
+  },
+  {
+   "row": "b12b",
+   "kind": "assumption",
+   "kinds": [
+    "assumption",
+    "lesson"
+   ],
+   "states": 4,
+   "code": {
+    "path": "src/features/s14.js",
+    "line": 177,
+    "text": "    const msg = ctx.body || {};",
+    "src_hash": "3f5b8336707292b9"
+   },
+   "code_states": [
+    {
+     "state": "s14-s14-b12-b-1",
+     "path": "src/features/s14.js",
+     "line": 177,
+     "text": "    const msg = ctx.body || {};",
+     "src_hash": "3f5b8336707292b9"
+    },
+    {
+     "state": "s14-s14-b12-b-2",
+     "path": "src/features/s14.js",
+     "line": 186,
+     "text": "    if (msg.method === 'tools/call') {",
+     "src_hash": "3f5b8336707292b9"
+    },
+    {
+     "state": "s14-s14-b12-b-3",
+     "path": "src/features/s14.js",
+     "line": 187,
+     "text": "      const p = msg.params || {};",
+     "src_hash": "3f5b8336707292b9"
+    }
+   ]
+  },
+  {
+   "row": "b12c",
+   "kind": "table",
+   "kinds": [
+    "table",
+    "lesson",
+    "card"
+   ],
+   "states": 6
+  },
+  {
+   "row": "b12d",
+   "kind": "card",
+   "kinds": [
+    "card",
+    "lesson"
+   ],
+   "states": 6
+  },
+  {
+   "row": "b13",
+   "kind": "lesson",
+   "kinds": [
+    "lesson"
+   ],
+   "states": 4
+  },
+  {
+   "row": "b13b",
+   "kind": "lesson",
+   "kinds": [
+    "lesson"
+   ],
+   "states": 4
+  },
+  {
+   "row": "b14",
+   "kind": "gate",
+   "kinds": [
+    "gate",
+    "lesson"
+   ],
+   "states": 8
+  },
+  {
+   "row": "b12",
+   "kind": "card",
+   "kinds": [
+    "card",
+    "lesson"
+   ],
+   "states": 3
+  },
+  {
+   "row": "b12e",
+   "kind": "lesson",
+   "kinds": [
+    "lesson"
+   ],
+   "states": 6
+  }
+ ]
+}

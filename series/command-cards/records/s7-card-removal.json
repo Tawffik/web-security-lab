@@ -1,0 +1,81 @@
+{
+ "deck": "s7",
+ "frames_before": 55,
+ "frames_removed": 18,
+ "frames_after": 37,
+ "removed": [
+  {
+   "frame": "s7-s7-b13-17",
+   "reason": "every one calls port 3812 (naive) while labelling itself vuln or fixed"
+  },
+  {
+   "frame": "s7-s7-b13-18",
+   "reason": "every one calls port 3812 (naive) while labelling itself vuln or fixed"
+  },
+  {
+   "frame": "s7-s7-b13-19",
+   "reason": "every one calls port 3812 (naive) while labelling itself vuln or fixed"
+  },
+  {
+   "frame": "s7-s7-b13-20",
+   "reason": "every one calls port 3812 (naive) while labelling itself vuln or fixed"
+  },
+  {
+   "frame": "s7-s7-b14-21",
+   "reason": "endpoints from probe-s5.sh, never run by probe-s7.sh"
+  },
+  {
+   "frame": "s7-s7-b14-22",
+   "reason": "endpoints from probe-s5.sh, never run by probe-s7.sh"
+  },
+  {
+   "frame": "s7-s7-b14-23",
+   "reason": "endpoints from probe-s5.sh, never run by probe-s7.sh"
+  },
+  {
+   "frame": "s7-s7-b14-24",
+   "reason": "endpoints from probe-s5.sh, never run by probe-s7.sh"
+  },
+  {
+   "frame": "s7-s7-b14-25",
+   "reason": "endpoints from probe-s5.sh, never run by probe-s7.sh"
+  },
+  {
+   "frame": "s7-s7-b14-26",
+   "reason": "endpoints from probe-s5.sh, never run by probe-s7.sh"
+  },
+  {
+   "frame": "s7-s7-b7-10",
+   "reason": "every one calls port 3812 (naive) while labelling itself vuln or fixed"
+  },
+  {
+   "frame": "s7-s7-b7-11",
+   "reason": "every one calls port 3812 (naive) while labelling itself vuln or fixed"
+  },
+  {
+   "frame": "s7-s7-b7-12",
+   "reason": "every one calls port 3812 (naive) while labelling itself vuln or fixed"
+  },
+  {
+   "frame": "s7-s7-b7-9",
+   "reason": "every one calls port 3812 (naive) while labelling itself vuln or fixed"
+  },
+  {
+   "frame": "s7-s7-b9-13",
+   "reason": "every one calls port 3812 (naive) while labelling itself vuln or fixed"
+  },
+  {
+   "frame": "s7-s7-b9-14",
+   "reason": "every one calls port 3812 (naive) while labelling itself vuln or fixed"
+  },
+  {
+   "frame": "s7-s7-b9-15",
+   "reason": "every one calls port 3812 (naive) while labelling itself vuln or fixed"
+  },
+  {
+   "frame": "s7-s7-b9-16",
+   "reason": "every one calls port 3812 (naive) while labelling itself vuln or fixed"
+  }
+ ],
+ "note": "The payload on disk is NOT edited and the master still contains these cards. A deck is what its evidence supports only after a re-render; this file records the removal that a rebuild must perform."
+}

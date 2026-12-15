@@ -1,0 +1,277 @@
+{
+ "ep": "s1",
+ "deck": "s1",
+ "timeline": "s1.timeline.v4.json",
+ "source": "projection of the code declarations frames-s1.json carries - the payload the deck was rendered from and the one the gate reads. No new claim is made for this file.",
+ "supersedes": "s1.plan-v1-superseded.json, which declared code on 15 rows and carried the lab source's line for several of them rather than the card's. It described an earlier intent, not the deck of record.",
+ "note": "no build is declared per frame on this deck, so no row carries a fourth field",
+ "rows": [
+  {
+   "row": "b1",
+   "kind": "question",
+   "kinds": [
+    "question",
+    "lesson"
+   ],
+   "states": 3
+  },
+  {
+   "row": "b2",
+   "kind": "terminal",
+   "kinds": [
+    "terminal",
+    "lesson"
+   ],
+   "states": 7
+  },
+  {
+   "row": "b3",
+   "kind": "lesson",
+   "kinds": [
+    "lesson",
+    "table"
+   ],
+   "states": 4
+  },
+  {
+   "row": "b4",
+   "kind": "fix",
+   "kinds": [
+    "fix",
+    "terminal"
+   ],
+   "states": 3,
+   "code": {
+    "path": "lab/lab/src/features/s1.js:43",
+    "line": 43,
+    "text": "if (/^[a-z][a-z0-9+.-]*:\\/\\//i.test(String(next || ''))) {"
+   },
+   "code_states": [
+    {
+     "state": "s1-b4-1",
+     "path": "lab/lab/src/features/s1.js:43",
+     "line": 43,
+     "text": "if (/^[a-z][a-z0-9+.-]*:\\/\\//i.test(String(next || ''))) {",
+     "lines": [
+      43
+     ]
+    },
+    {
+     "state": "s1-b4-2",
+     "path": "lab/lab/src/features/s1.js:43",
+     "line": 43,
+     "text": "if (/^[a-z][a-z0-9+.-]*:\\/\\//i.test(String(next || ''))) {",
+     "lines": [
+      43
+     ]
+    }
+   ]
+  },
+  {
+   "row": "b5",
+   "kind": "terminal",
+   "kinds": [
+    "terminal",
+    "lesson"
+   ],
+   "states": 4
+  },
+  {
+   "row": "b5b",
+   "kind": "lesson",
+   "kinds": [
+    "lesson",
+    "table",
+    "terminal"
+   ],
+   "states": 11
+  },
+  {
+   "row": "b6",
+   "kind": "fix",
+   "kinds": [
+    "fix",
+    "lesson"
+   ],
+   "states": 3,
+   "code": {
+    "path": "lab/lab/src/features/s1.js:52",
+    "line": 52,
+    "text": "const safe = safeNext(next);"
+   },
+   "code_states": [
+    {
+     "state": "s1-b6-1",
+     "path": "lab/lab/src/features/s1.js:52",
+     "line": 52,
+     "text": "const safe = safeNext(next);",
+     "lines": [
+      52
+     ]
+    },
+    {
+     "state": "s1-b6-2",
+     "path": "lab/lab/src/features/s1.js:52",
+     "line": 52,
+     "text": "const safe = safeNext(next);",
+     "lines": [
+      52
+     ]
+    }
+   ]
+  },
+  {
+   "row": "b7",
+   "kind": "lesson",
+   "kinds": [
+    "lesson",
+    "terminal"
+   ],
+   "states": 7
+  },
+  {
+   "row": "b8",
+   "kind": "terminal",
+   "kinds": [
+    "terminal",
+    "lesson"
+   ],
+   "states": 8
+  },
+  {
+   "row": "b8b",
+   "kind": "lesson",
+   "kinds": [
+    "lesson",
+    "table"
+   ],
+   "states": 6
+  },
+  {
+   "row": "b9a",
+   "kind": "fix",
+   "kinds": [
+    "fix",
+    "lesson"
+   ],
+   "states": 4,
+   "code": {
+    "path": "lab92/lab/src/features/s1.js:43",
+    "line": 43,
+    "text": "if (parsed.pathname.startsWith('//')) return null;"
+   },
+   "code_states": [
+    {
+     "state": "s1-b9a-1",
+     "path": "lab92/lab/src/features/s1.js:43",
+     "line": 43,
+     "text": "if (parsed.pathname.startsWith('//')) return null;",
+     "lines": [
+      43
+     ]
+    },
+    {
+     "state": "s1-b9a-2",
+     "path": "lab92/lab/src/features/s1.js:43",
+     "line": 43,
+     "text": "if (parsed.pathname.startsWith('//')) return null;",
+     "lines": [
+      43
+     ]
+    }
+   ]
+  },
+  {
+   "row": "b9b",
+   "kind": "lesson",
+   "kinds": [
+    "lesson"
+   ],
+   "states": 2
+  },
+  {
+   "row": "b9c",
+   "kind": "fix",
+   "kinds": [
+    "fix",
+    "lesson"
+   ],
+   "states": 3,
+   "code": {
+    "path": "lab92/lab/src/features/s1.js:48",
+    "line": 48,
+    "text": "if (again.origin !== base) return null;"
+   },
+   "code_states": [
+    {
+     "state": "s1-b9c-1",
+     "path": "lab92/lab/src/features/s1.js:48",
+     "line": 48,
+     "text": "if (again.origin !== base) return null;",
+     "lines": [
+      48
+     ]
+    },
+    {
+     "state": "s1-b9c-2",
+     "path": "lab92/lab/src/features/s1.js:48",
+     "line": 48,
+     "text": "if (again.origin !== base) return null;",
+     "lines": [
+      48
+     ]
+    }
+   ]
+  },
+  {
+   "row": "b9d",
+   "kind": "lesson",
+   "kinds": [
+    "lesson"
+   ],
+   "states": 4
+  },
+  {
+   "row": "b10",
+   "kind": "terminal",
+   "kinds": [
+    "terminal",
+    "lesson"
+   ],
+   "states": 7
+  },
+  {
+   "row": "b11",
+   "kind": "terminal",
+   "kinds": [
+    "terminal"
+   ],
+   "states": 3
+  },
+  {
+   "row": "b12",
+   "kind": "terminal",
+   "kinds": [
+    "terminal"
+   ],
+   "states": 3
+  },
+  {
+   "row": "b13",
+   "kind": "lesson",
+   "kinds": [
+    "lesson"
+   ],
+   "states": 3
+  },
+  {
+   "row": "b14",
+   "kind": "gate",
+   "kinds": [
+    "gate",
+    "statement"
+   ],
+   "states": 8
+  }
+ ]
+}

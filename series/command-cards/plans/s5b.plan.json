@@ -1,0 +1,398 @@
+{
+ "ep": "s5b",
+ "deck": "s5b",
+ "timeline": "s5b-1.timeline.json",
+ "source": "projection of the code declarations already carried by frames-s5b-deck.json; no new claim was made for this file",
+ "note": "no build is declared per row on this deck either; the path and line are the frame's own declaration",
+ "rows": [
+  {
+   "row": "b1",
+   "kind": "question",
+   "kinds": [
+    "question"
+   ],
+   "states": 5
+  },
+  {
+   "row": "b2",
+   "kind": "lesson",
+   "kinds": [
+    "lesson"
+   ],
+   "states": 3
+  },
+  {
+   "row": "b3",
+   "kind": "lesson",
+   "kinds": [
+    "lesson"
+   ],
+   "states": 3
+  },
+  {
+   "row": "b4",
+   "kind": "assumption",
+   "kinds": [
+    "assumption"
+   ],
+   "states": 4,
+   "code": {
+    "path": "src/features/s5.js",
+    "line": 38,
+    "text": "  function loadOrder(ctx, id, screen) {"
+   },
+   "code_states": [
+    {
+     "state": "s5b-b4-1",
+     "path": "src/features/s5.js",
+     "line": 38,
+     "text": "  function loadOrder(ctx, id, screen) {",
+     "hit": [
+      38
+     ],
+     "miss": []
+    },
+    {
+     "state": "s5b-b4-2",
+     "path": "src/features/s5.js",
+     "line": 38,
+     "text": "  function loadOrder(ctx, id, screen) {",
+     "hit": [
+      38
+     ],
+     "miss": []
+    },
+    {
+     "state": "s5b-b4-3",
+     "path": "src/features/s5.js",
+     "line": 38,
+     "text": "  function loadOrder(ctx, id, screen) {",
+     "hit": [
+      38
+     ],
+     "miss": []
+    },
+    {
+     "state": "s5b-b4-4",
+     "path": "src/features/s5.js",
+     "line": 38,
+     "text": "  function loadOrder(ctx, id, screen) {",
+     "hit": [
+      38
+     ],
+     "miss": []
+    }
+   ]
+  },
+  {
+   "row": "b5",
+   "kind": "assumption",
+   "kinds": [
+    "assumption"
+   ],
+   "states": 4,
+   "code": {
+    "path": "src/features/s5.js",
+    "line": 59,
+    "text": "    // VULNERABLE: id only. Any logged-in user can name any order."
+   },
+   "code_states": [
+    {
+     "state": "s5b-b5-1",
+     "path": "src/features/s5.js",
+     "line": 59,
+     "text": "    // VULNERABLE: id only. Any logged-in user can name any order.",
+     "hit": [
+      60
+     ],
+     "miss": []
+    },
+    {
+     "state": "s5b-b5-2",
+     "path": "src/features/s5.js",
+     "line": 59,
+     "text": "    // VULNERABLE: id only. Any logged-in user can name any order.",
+     "hit": [
+      60
+     ],
+     "miss": []
+    },
+    {
+     "state": "s5b-b5-3",
+     "path": "src/features/s5.js",
+     "line": 59,
+     "text": "    // VULNERABLE: id only. Any logged-in user can name any order.",
+     "hit": [
+      60
+     ],
+     "miss": []
+    },
+    {
+     "state": "s5b-b5-4",
+     "path": "src/features/s5.js",
+     "line": 59,
+     "text": "    // VULNERABLE: id only. Any logged-in user can name any order.",
+     "hit": [
+      60
+     ],
+     "miss": []
+    }
+   ]
+  },
+  {
+   "row": "b6",
+   "kind": "fix",
+   "kinds": [
+    "fix"
+   ],
+   "states": 4,
+   "code": {
+    "path": "src/features/s5.js",
+    "line": 45,
+    "text": "      if (screen === 'page') {"
+   },
+   "code_states": [
+    {
+     "state": "s5b-b6-1",
+     "path": "src/features/s5.js",
+     "line": 45,
+     "text": "      if (screen === 'page') {",
+     "hit": [
+      45
+     ],
+     "miss": []
+    },
+    {
+     "state": "s5b-b6-2",
+     "path": "src/features/s5.js",
+     "line": 45,
+     "text": "      if (screen === 'page') {",
+     "hit": [
+      45,
+      46
+     ],
+     "miss": []
+    },
+    {
+     "state": "s5b-b6-3",
+     "path": "src/features/s5.js",
+     "line": 45,
+     "text": "      if (screen === 'page') {",
+     "hit": [
+      45,
+      46
+     ],
+     "miss": []
+    },
+    {
+     "state": "s5b-b6-4",
+     "path": "src/features/s5.js",
+     "line": 45,
+     "text": "      if (screen === 'page') {",
+     "hit": [
+      49
+     ],
+     "miss": []
+    }
+   ]
+  },
+  {
+   "row": "b7",
+   "kind": "terminal",
+   "kinds": [
+    "terminal"
+   ],
+   "states": 5
+  },
+  {
+   "row": "b8a",
+   "kind": "lesson",
+   "kinds": [
+    "lesson"
+   ],
+   "states": 3
+  },
+  {
+   "row": "b8b",
+   "kind": "table",
+   "kinds": [
+    "table"
+   ],
+   "states": 4
+  },
+  {
+   "row": "b9",
+   "kind": "fix",
+   "kinds": [
+    "fix"
+   ],
+   "states": 4,
+   "code": {
+    "path": "src/features/s5.js",
+    "line": 55,
+    "text": "      // exist as far as this request is concerned."
+   },
+   "code_states": [
+    {
+     "state": "s5b-b9-1",
+     "path": "src/features/s5.js",
+     "line": 55,
+     "text": "      // exist as far as this request is concerned.",
+     "hit": [
+      56
+     ],
+     "miss": []
+    },
+    {
+     "state": "s5b-b9-2",
+     "path": "src/features/s5.js",
+     "line": 55,
+     "text": "      // exist as far as this request is concerned.",
+     "hit": [
+      56
+     ],
+     "miss": []
+    },
+    {
+     "state": "s5b-b9-3",
+     "path": "src/features/s5.js",
+     "line": 55,
+     "text": "      // exist as far as this request is concerned.",
+     "hit": [
+      56
+     ],
+     "miss": []
+    },
+    {
+     "state": "s5b-b9-4",
+     "path": "src/features/s5.js",
+     "line": 55,
+     "text": "      // exist as far as this request is concerned.",
+     "hit": [
+      56
+     ],
+     "miss": []
+    }
+   ]
+  },
+  {
+   "row": "b9b",
+   "kind": "assumption",
+   "kinds": [
+    "assumption"
+   ],
+   "states": 4,
+   "code": {
+    "path": "src/features/s5.js",
+    "line": 116,
+    "text": "  // tenant and nothing from the other one."
+   },
+   "code_states": [
+    {
+     "state": "s5b-b9b-1",
+     "path": "src/features/s5.js",
+     "line": 116,
+     "text": "  // tenant and nothing from the other one.",
+     "hit": [
+      117
+     ],
+     "miss": []
+    },
+    {
+     "state": "s5b-b9b-2",
+     "path": "src/features/s5.js",
+     "line": 116,
+     "text": "  // tenant and nothing from the other one.",
+     "hit": [
+      117
+     ],
+     "miss": []
+    },
+    {
+     "state": "s5b-b9b-3",
+     "path": "src/features/s5.js",
+     "line": 116,
+     "text": "  // tenant and nothing from the other one.",
+     "hit": [
+      117
+     ],
+     "miss": []
+    },
+    {
+     "state": "s5b-b9b-4",
+     "path": "src/features/s5.js",
+     "line": 116,
+     "text": "  // tenant and nothing from the other one.",
+     "hit": [
+      117
+     ],
+     "miss": []
+    }
+   ]
+  },
+  {
+   "row": "b9c",
+   "kind": "table",
+   "kinds": [
+    "table"
+   ],
+   "states": 3
+  },
+  {
+   "row": "b9cb",
+   "kind": "table",
+   "kinds": [
+    "table"
+   ],
+   "states": 3
+  },
+  {
+   "row": "b10",
+   "kind": "lesson",
+   "kinds": [
+    "lesson"
+   ],
+   "states": 3
+  },
+  {
+   "row": "b10b",
+   "kind": "table",
+   "kinds": [
+    "table"
+   ],
+   "states": 5
+  },
+  {
+   "row": "b11a",
+   "kind": "lesson",
+   "kinds": [
+    "lesson"
+   ],
+   "states": 5
+  },
+  {
+   "row": "b11b",
+   "kind": "table",
+   "kinds": [
+    "table"
+   ],
+   "states": 4
+  },
+  {
+   "row": "b13",
+   "kind": "lesson",
+   "kinds": [
+    "lesson"
+   ],
+   "states": 6
+  },
+  {
+   "row": "b14",
+   "kind": "gate",
+   "kinds": [
+    "gate"
+   ],
+   "states": 6
+  }
+ ]
+}

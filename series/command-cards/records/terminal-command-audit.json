@@ -1,0 +1,29 @@
+{
+ "s1": {
+  "frames": 93,
+  "terminal": 35,
+  "drawn_source": "drawn.tokens in the payload",
+  "command_cards": 0
+ },
+ "s5b": {
+  "frames": 78,
+  "terminal": 5,
+  "drawn_source": "drawn.tokens in the payload",
+  "command_cards": 5
+ },
+ "s7": {
+  "frames": 55,
+  "terminal": 27,
+  "drawn_source": "OCR of the master (payload has no drawn records)",
+  "command_cards": 27,
+  "ocr_command_lines": 27
+ },
+ "s14": {
+  "frames": 95,
+  "terminal": 14,
+  "drawn_source": "OCR of the master (payload has no drawn records)",
+  "command_cards": 0,
+  "ocr_command_lines": 0
+ },
+ "note": "command_cards counts cards whose drawn text carries a line starting with curl or wget. s1 and s5b read from drawn.tokens in the payload; s7 and s14 read from OCR of the master at each terminal state's midpoint, because their payloads carry no drawn records."
+}

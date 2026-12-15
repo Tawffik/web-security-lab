@@ -1,0 +1,52 @@
+{
+ "schema": "provisional-runs/1",
+ "deck": "s7",
+ "why": "the two payloads no recorded s7 run ever sent (s7-b13-19 q=lamp%, s7-b13-20 q=lamp_) were run against the lab copy on this box to answer whether they are real LIKE probes. THIS IS NOT THE EPISODE'S TREE and these outputs may not be used as the cards' output.",
+ "tree": {
+  "commit": null,
+  "tree_hash": "31a8b89acc908c2bdeae77853013e9fe78bce67bdfb9549d90aec33846d20b26",
+  "files": 77,
+  "method": "sha256 over sorted 'sha256(path) path' lines, excluding .git, node_modules and data",
+  "note": "the decks were measured at ef76c52 / tree a765ad0; this tree is not that one"
+ },
+ "ports": {
+  "3821": "vuln",
+  "3822": "naive",
+  "3823": "fixed"
+ },
+ "command_template": "curl -s --max-time 3 -G \"http://127.0.0.1:$p/api/products/search\" --data-urlencode \"q=$term\"",
+ "results": [
+  {
+   "payload": "lamp%",
+   "rows": {
+    "vuln": 1,
+    "naive": 1,
+    "fixed": 1
+   },
+   "statement": {
+    "vuln": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp%%'",
+    "naive": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp%%'",
+    "fixed": "no statement returned (parameterised)"
+   }
+  },
+  {
+   "payload": "lamp_",
+   "rows": {
+    "vuln": 0,
+    "naive": 0,
+    "fixed": 0
+   },
+   "statement": {
+    "vuln": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp_%'",
+    "naive": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp_%'",
+    "fixed": "no statement returned (parameterised)"
+   }
+  }
+ ],
+ "reading": "both payloads run cleanly on all three builds: no error, no broken statement. lamp% matches one row on every build including fixed, because a bound parameter still goes through LIKE and % stays a wildcard; lamp_ matches nothing. So both are legitimate probes worth running on the measured tree, and neither is a statement-breaker on this one.",
+ "limits": [
+  "provisional: wrong tree",
+  "rows counted by counting \"id\": occurrences, the probe's own method",
+  "the fixed build returns no statement, so its rows are the only evidence there"
+ ]
+}

@@ -1,0 +1,27 @@
+# s7 capture, 15 Dec 14:37, from a COPY of the lab tree on disk (/tmp/labrun), not the tree the
+# deck was measured on. Port map: 3811 vuln, 3812 naive, 3813 fixed.
+# Tree identity: that tree has no .git, so there is no commit. Tree hash instead -
+#   sha256 31a8b89acc908c2bdeae77853013e9fe78bce67bdfb9549d90aec33846d20b26
+#   method sha256 over the sorted "sha256(path) path" lines of 77 files, excluding .git,
+#   node_modules and data. Same method, same tree, same number; a different tree will not match.
+# THE TREE THE DECKS WERE MEASURED ON IS ef76c52 / tree a765ad0 (lane-inventory-14dec.md:66).
+# The copies held here are e5d0f3b and 9ab2f77. NEITHER IS ef76c52, so this capture is a run of a
+# different revision and must not be used to regenerate s7's cards.
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+commit   tree 
+lamp                           | rows=1  | rows=1  | rows=1 
+zzz                            | rows=0  | rows=0  | rows=0 
+quote or 1=1                   | rows=3  | rows=3  | rows=0 
+double quote                   | rows=0  | rows=0  | rows=0 
+lamp quote                     | rows=0 "error": "unrecognized token: \" | rows=0 "error": "unrecognized token: \" | rows=0 
+zzz quote                      | rows=0 "error": "unrecognized token: \" | rows=0 "error": "unrecognized token: \" | rows=0 
+zzz or                         | rows=0  | rows=0  | rows=0 
+zzz or --                      | rows=3  | rows=3  | rows=0 
+
+the statement built, for the quote payload:
+3811: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'
+
+3812: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'
+
+3813: 

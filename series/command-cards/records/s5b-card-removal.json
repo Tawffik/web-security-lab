@@ -1,0 +1,29 @@
+{
+ "deck": "s5b",
+ "frames_before": 78,
+ "frames_removed": 5,
+ "frames_after": 73,
+ "removed": [
+  {
+   "frame": "s5b-b7-1",
+   "reason": "draws -b 'sid=bob' localhost:4401/... where the run used -b /tmp/s5b$p -o /dev/null -w '%{http_code}' \"http://127.0.0.1:$p/...\"; a literal cookie for a jar file, and the -w that printed the status code is dropped. No capture exists on the measured tree (ef76c52), which is not held, so the card cannot be regenerated."
+  },
+  {
+   "frame": "s5b-b7-2",
+   "reason": "draws -b 'sid=bob' localhost:4401/... where the run used -b /tmp/s5b$p -o /dev/null -w '%{http_code}' \"http://127.0.0.1:$p/...\"; a literal cookie for a jar file, and the -w that printed the status code is dropped. No capture exists on the measured tree (ef76c52), which is not held, so the card cannot be regenerated."
+  },
+  {
+   "frame": "s5b-b7-3",
+   "reason": "draws -b 'sid=bob' localhost:4401/... where the run used -b /tmp/s5b$p -o /dev/null -w '%{http_code}' \"http://127.0.0.1:$p/...\"; a literal cookie for a jar file, and the -w that printed the status code is dropped. No capture exists on the measured tree (ef76c52), which is not held, so the card cannot be regenerated."
+  },
+  {
+   "frame": "s5b-b7-4",
+   "reason": "draws -b 'sid=bob' localhost:4401/... where the run used -b /tmp/s5b$p -o /dev/null -w '%{http_code}' \"http://127.0.0.1:$p/...\"; a literal cookie for a jar file, and the -w that printed the status code is dropped. No capture exists on the measured tree (ef76c52), which is not held, so the card cannot be regenerated."
+  },
+  {
+   "frame": "s5b-b7-5",
+   "reason": "draws -b 'sid=bob' localhost:4401/... where the run used -b /tmp/s5b$p -o /dev/null -w '%{http_code}' \"http://127.0.0.1:$p/...\"; a literal cookie for a jar file, and the -w that printed the status code is dropped. No capture exists on the measured tree (ef76c52), which is not held, so the card cannot be regenerated."
+  }
+ ],
+ "note": "The payload on disk is NOT edited and the master still contains these five cards. A deck is what its evidence supports only after a re-render; this records the removal that a rebuild must perform."
+}

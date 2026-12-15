@@ -1,0 +1,17 @@
+{
+ "schema": "command-gaps/1",
+ "entries": [
+  {
+   "deck": "s7",
+   "frame": "s7-b13-19",
+   "payload": "q=lamp%",
+   "gap": "probe-s7.sh never sends this payload, so there is no recorded run and no capture column; the card is removed unless a run of it is made on the tree the episode was measured on"
+  },
+  {
+   "deck": "s7",
+   "frame": "s7-b13-20",
+   "payload": "q=lamp_",
+   "gap": "same: probe-s7.sh never sends this payload; removed unless run"
+  }
+ ]
+}
