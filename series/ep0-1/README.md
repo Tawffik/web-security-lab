@@ -1,0 +1,59 @@
+# Episodes 0 and 1: the records
+
+The record of how ep0 and ep1 of the web security series are cut from this lab. Same rule as the
+rest of `series/`: the masters, the row trees and the gate's work directories stay on the
+production machine; what is here is what has to survive the machine.
+
+## State at 15 December 2026, 21:20
+
+- **ep0 v47: no failing check, no verdict.** Gated on live-gate/1.2.32 (sheet `gate-ep0v47-232e.json`,
+  md5 `10b5353d8ac266b7b828232e3b9d48fe`): 8 pass, 1 fail, 4 not_measured, 1 not_run. The one fail is
+  DRAWN TEXT, on a payload that has since been rebuilt. The master is
+  `web-security-ep0v47.mp4`, 15,865,286 B, md5 `9a7af06a675a209aad5c1529303deeba`, 202.700 s,
+  6,081 frames, 30 fps, and it is NOT in git.
+- **Every terminal row in ep0 is a recording, not a still.** Six rows are motion takes whose command
+  was run against the lab and whose output was captured as it arrived (ep0-r2, r3, r5, r5-b, r6-b, r7).
+  `VERSIONS-ep0.md` carries why: a still of a terminal's final state is not the same picture as the run,
+  and the gate caught it as a 16.733 s unchanged picture.
+- **ep1 v24: built, not gated, two narration defects open.** `/downloads/web-security-ep1v24.mp4`,
+  269.633 s, md5 `50034adc182d7097f05572bf8f82c5de`. The claims check found one CONTRADICTED sentence
+  (b13 says the encoded variants were untested; b8a shows the encoded variant tested and 400 on the
+  fixed build) and two UNPROVEN pictures (b2's line, b8a's three 400s). The replacement wording is
+  written and approved; the cuts need the voice lane.
+- **Sync: 14 of 14 rows within tolerance**, each anchored on its own clip by waveform match at
+  correlation 1.000, +0 ms. The witness file was missing one row entirely and has been re-transcribed
+  from the takes in the delivered master.
+
+## What each file is
+
+| file | what it is |
+|---|---|
+| `timeline-states-ep0v47.json` | the plan: 14 rows, 6,081 frames, every state's boundary in whole frames with the seconds derived, `fps` declared |
+| `ep0v47-narration.json` | the words each row's voice says |
+| `ep0v47-row-starts.json` | the gate's row-starts sidecar: row, clip, `lead_trim`, the measured onset inside the trimmed clip, the clip's sha256 |
+| `ep0v47-line-spans.json` | where each narration line sits in the master |
+| `ep0v47-clip-transcript.json` | each row's own audio transcribed, including the two rows re-transcribed tonight |
+| `ep0v47-frames-payload.json` | what each card state drew: 67 states (39 card, 27 live, 1 gap), 35 with a drawn record |
+| `command-records-1.json` | command-records/1: per command card, the command the run used and the string the renderer painted, with the OCR kept in its own field |
+| `ep0v47-still-card-map.json` | each deck still matched to the render that painted it (r>=0.95; 24 at exactly 1.0000) |
+| `VERSIONS-ep0.md` | what changed and why, including the voice-placement measurement |
+| `ep0-claims-check.md` | every ep0 narration claim against the frames that show it: 15 PROVEN, 6 UNPROVEN, 3 CONTRADICTED |
+| `ep1-claims-check.md` | the same for ep1: 7 PROVEN, 2 UNPROVEN, 1 CONTRADICTED |
+| `gate-ep0v47-232e.json` | the sheet from the last run that completed |
+
+## Open
+
+1. DRAWN TEXT fails on four card states with no drawn record, named in the payload: `ep0-r1-s01`,
+   `ep0-r1-s02` (opening stills shot from a version of the card the renderer no longer produces -
+   best match 0.07 across 711 renders), `ep0-r5-s01`, `ep0-r8-s04` (the plan declares no picture).
+2. live-gate/1.2.32 crashes on a schema-legal string `drawn` record (`checks.py`, `_slots_of_line`).
+   The changelog says the drawn-text line changed again in 1.2.33 and 1.2.34, so the run waits on a
+   gate built from main rather than on a payload reshaped to fit the reader.
+3. ep1's two narration cuts, and ep1's first gate.
+
+## A measurement worth keeping
+
+The voice arrives 0.34-0.59 s after each row's first frame, and it is the same in v46 and v47 to the
+millisecond on every row the two plans share. That offset is the bed's 0.200 s placement plus each
+clip's own lead silence (0.14-0.39 s). If it ever needs tightening, trim each clip's lead silence to
+a fixed value; changing the bed's offset shifts every row by a constant and preserves the spread.

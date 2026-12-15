@@ -1,0 +1,629 @@
+{
+ "key": "ep0v47",
+ "total": 202.7,
+ "total_seconds": 202.7,
+ "class": "introduction",
+ "live_floor": {
+  "value": 45,
+  "scope": "capture beats",
+  "card_beats": "r1, r2, r2-b, r4-b, r5, r6, r7, r8 - the framing rows; the capture beats are r3, r4, r4-c, r5-b, r6-b and the capture portions of r1, r2, r2-b, r4-b, r5, r6, r7",
+  "note": "the class is an introduction, judged by its card inventory (ep0-class-and-inventory.md); its capture beats are demonstration and are measured inside themselves under 11.12"
+ },
+ "note": "v47: frames are the declaration, seconds are derived; r8's hole is one gap state",
+ "rows": [
+  {
+   "id": "ep0-r1",
+   "start": 0.0,
+   "dur": 8.5,
+   "states": [
+    {
+     "kind": "table",
+     "start": 0.0,
+     "end": 1.067,
+     "frames": 32
+    },
+    {
+     "kind": "table",
+     "start": 1.067,
+     "end": 2.133,
+     "frames": 32
+    },
+    {
+     "kind": "table",
+     "start": 2.133,
+     "end": 3.1,
+     "frames": 29
+    },
+    {
+     "kind": "terminal",
+     "start": 3.1,
+     "end": 5.8,
+     "frames": 81
+    },
+    {
+     "kind": "terminal",
+     "start": 5.8,
+     "end": 8.5,
+     "frames": 81
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3,
+   "lines": [
+    {
+     "id": "ep0-r1"
+    }
+   ],
+   "frames": 255
+  },
+  {
+   "id": "ep0-r2",
+   "start": 8.5,
+   "dur": 19.533,
+   "states": [
+    {
+     "kind": "terminal",
+     "start": 8.5,
+     "end": 11.933,
+     "frames": 103
+    },
+    {
+     "kind": "terminal",
+     "start": 11.933,
+     "end": 13.1,
+     "frames": 35
+    },
+    {
+     "kind": "capture",
+     "start": 13.1,
+     "end": 15.833,
+     "frames": 82
+    },
+    {
+     "kind": "terminal",
+     "start": 15.833,
+     "end": 25.367,
+     "frames": 286
+    },
+    {
+     "kind": "capture",
+     "start": 25.367,
+     "end": 28.033,
+     "frames": 80
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3,
+   "lines": [
+    {
+     "id": "ep0-r2"
+    }
+   ],
+   "frames": 586
+  },
+  {
+   "id": "ep0-r2-b",
+   "start": 28.033,
+   "dur": 6.867,
+   "states": [
+    {
+     "kind": "capture",
+     "start": 28.033,
+     "end": 30.2,
+     "frames": 65
+    },
+    {
+     "kind": "capture",
+     "start": 30.2,
+     "end": 32.5,
+     "frames": 69
+    },
+    {
+     "kind": "capture",
+     "start": 32.5,
+     "end": 34.9,
+     "frames": 72
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3,
+   "lines": [
+    {
+     "id": "ep0-r2-b"
+    }
+   ],
+   "frames": 206
+  },
+  {
+   "id": "ep0-r3",
+   "start": 34.9,
+   "dur": 18.633,
+   "states": [
+    {
+     "kind": "terminal",
+     "start": 34.9,
+     "end": 45.833,
+     "frames": 328
+    },
+    {
+     "kind": "terminal",
+     "start": 45.833,
+     "end": 50.833,
+     "frames": 150
+    },
+    {
+     "kind": "terminal",
+     "start": 50.833,
+     "end": 53.533,
+     "frames": 81
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3,
+   "lines": [
+    {
+     "id": "ep0-r3"
+    }
+   ],
+   "frames": 559
+  },
+  {
+   "id": "ep0-r4",
+   "start": 53.533,
+   "dur": 17.934,
+   "states": [
+    {
+     "kind": "table",
+     "start": 53.533,
+     "end": 56.2,
+     "frames": 80
+    },
+    {
+     "kind": "table",
+     "start": 56.2,
+     "end": 58.867,
+     "frames": 80
+    },
+    {
+     "kind": "table",
+     "start": 58.867,
+     "end": 61.533,
+     "frames": 80
+    },
+    {
+     "kind": "terminal",
+     "start": 61.533,
+     "end": 71.467,
+     "frames": 298
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3,
+   "lines": [
+    {
+     "id": "ep0-r4"
+    }
+   ],
+   "frames": 538
+  },
+  {
+   "id": "ep0-r4-b",
+   "start": 71.467,
+   "dur": 20.5,
+   "states": [
+    {
+     "kind": "terminal",
+     "start": 71.467,
+     "end": 81.033,
+     "frames": 287
+    },
+    {
+     "kind": "table",
+     "start": 81.033,
+     "end": 83.767,
+     "frames": 82
+    },
+    {
+     "kind": "table",
+     "start": 83.767,
+     "end": 86.5,
+     "frames": 82
+    },
+    {
+     "kind": "table",
+     "start": 86.5,
+     "end": 89.233,
+     "frames": 82
+    },
+    {
+     "kind": "table",
+     "start": 89.233,
+     "end": 91.967,
+     "frames": 82
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3,
+   "lines": [
+    {
+     "id": "ep0-r4-b"
+    }
+   ],
+   "frames": 615
+  },
+  {
+   "id": "ep0-r4-c",
+   "start": 91.967,
+   "dur": 2.333,
+   "states": [
+    {
+     "kind": "table",
+     "start": 91.967,
+     "end": 94.3,
+     "frames": 70
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3,
+   "lines": [
+    {
+     "id": "ep0-r4-c"
+    }
+   ],
+   "frames": 70
+  },
+  {
+   "id": "ep0-r5",
+   "start": 94.3,
+   "dur": 19.333,
+   "states": [
+    {
+     "kind": "capture",
+     "start": 94.3,
+     "end": 96.9,
+     "frames": 78
+    },
+    {
+     "kind": "terminal",
+     "start": 96.9,
+     "end": 99.3,
+     "frames": 72
+    },
+    {
+     "kind": "terminal",
+     "start": 99.3,
+     "end": 101.7,
+     "frames": 72
+    },
+    {
+     "kind": "terminal",
+     "start": 101.7,
+     "end": 104.1,
+     "frames": 72
+    },
+    {
+     "kind": "terminal",
+     "start": 104.1,
+     "end": 106.5,
+     "frames": 72
+    },
+    {
+     "kind": "terminal",
+     "start": 106.5,
+     "end": 108.9,
+     "frames": 72
+    },
+    {
+     "kind": "terminal",
+     "start": 108.9,
+     "end": 111.3,
+     "frames": 72
+    },
+    {
+     "kind": "terminal",
+     "start": 111.3,
+     "end": 113.5,
+     "frames": 66
+    },
+    {
+     "kind": "terminal",
+     "start": 113.5,
+     "end": 113.633,
+     "frames": 4
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3,
+   "lines": [
+    {
+     "id": "ep0-r5"
+    }
+   ],
+   "frames": 580
+  },
+  {
+   "id": "ep0-r5-b",
+   "start": 113.633,
+   "dur": 16.334,
+   "states": [
+    {
+     "kind": "terminal",
+     "start": 113.633,
+     "end": 115.633,
+     "frames": 60
+    },
+    {
+     "kind": "terminal",
+     "start": 115.633,
+     "end": 117.633,
+     "frames": 60
+    },
+    {
+     "kind": "table",
+     "start": 117.633,
+     "end": 121.133,
+     "frames": 105
+    },
+    {
+     "kind": "table",
+     "start": 121.133,
+     "end": 124.633,
+     "frames": 105
+    },
+    {
+     "kind": "table",
+     "start": 124.633,
+     "end": 128.133,
+     "frames": 105
+    },
+    {
+     "kind": "table",
+     "start": 128.133,
+     "end": 129.967,
+     "frames": 55
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3,
+   "lines": [
+    {
+     "id": "ep0-r5-b"
+    }
+   ],
+   "frames": 490
+  },
+  {
+   "id": "ep0-r6",
+   "start": 129.967,
+   "dur": 19.033,
+   "states": [
+    {
+     "kind": "table",
+     "start": 129.967,
+     "end": 131.967,
+     "frames": 60
+    },
+    {
+     "kind": "table",
+     "start": 131.967,
+     "end": 133.967,
+     "frames": 60
+    },
+    {
+     "kind": "table",
+     "start": 133.967,
+     "end": 135.967,
+     "frames": 60
+    },
+    {
+     "kind": "table",
+     "start": 135.967,
+     "end": 138.167,
+     "frames": 66
+    },
+    {
+     "kind": "table",
+     "start": 138.167,
+     "end": 140.367,
+     "frames": 66
+    },
+    {
+     "kind": "table",
+     "start": 140.367,
+     "end": 142.567,
+     "frames": 66
+    },
+    {
+     "kind": "table",
+     "start": 142.567,
+     "end": 144.4,
+     "frames": 55
+    },
+    {
+     "kind": "table",
+     "start": 144.4,
+     "end": 146.233,
+     "frames": 55
+    },
+    {
+     "kind": "table",
+     "start": 146.233,
+     "end": 148.067,
+     "frames": 55
+    },
+    {
+     "kind": "terminal",
+     "start": 148.067,
+     "end": 149.0,
+     "frames": 28
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3,
+   "lines": [
+    {
+     "id": "ep0-r6"
+    }
+   ],
+   "frames": 571
+  },
+  {
+   "id": "ep0-r6-b",
+   "start": 149.0,
+   "dur": 8.267,
+   "states": [
+    {
+     "kind": "terminal",
+     "start": 149.0,
+     "end": 157.267,
+     "frames": 248
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3,
+   "lines": [
+    {
+     "id": "ep0-r6-b"
+    }
+   ],
+   "frames": 248
+  },
+  {
+   "id": "ep0-r7",
+   "start": 157.267,
+   "dur": 17.1,
+   "states": [
+    {
+     "kind": "terminal",
+     "start": 157.267,
+     "end": 161.333,
+     "frames": 122
+    },
+    {
+     "kind": "table",
+     "start": 161.333,
+     "end": 163.1,
+     "frames": 53
+    },
+    {
+     "kind": "table",
+     "start": 163.1,
+     "end": 166.367,
+     "frames": 98
+    },
+    {
+     "kind": "table",
+     "start": 166.367,
+     "end": 167.767,
+     "frames": 42
+    },
+    {
+     "kind": "table",
+     "start": 167.767,
+     "end": 169.567,
+     "frames": 54
+    },
+    {
+     "kind": "table",
+     "start": 169.567,
+     "end": 171.967,
+     "frames": 72
+    },
+    {
+     "kind": "table",
+     "start": 171.967,
+     "end": 174.367,
+     "frames": 72
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3,
+   "lines": [
+    {
+     "id": "ep0-r7"
+    }
+   ],
+   "frames": 513
+  },
+  {
+   "id": "ep0-r-limits",
+   "start": 174.367,
+   "dur": 11.666,
+   "states": [
+    {
+     "kind": "table",
+     "start": 174.367,
+     "end": 177.267,
+     "frames": 87
+    },
+    {
+     "kind": "table",
+     "start": 177.267,
+     "end": 180.167,
+     "frames": 87
+    },
+    {
+     "kind": "table",
+     "start": 180.167,
+     "end": 183.067,
+     "frames": 87
+    },
+    {
+     "kind": "table",
+     "start": 183.067,
+     "end": 186.033,
+     "frames": 89
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3,
+   "lines": [
+    {
+     "id": "ep0-r-limits"
+    }
+   ],
+   "frames": 350
+  },
+  {
+   "id": "ep0-r8",
+   "start": 186.033,
+   "dur": 16.667,
+   "states": [
+    {
+     "kind": "gap",
+     "start": 186.033,
+     "end": 194.033,
+     "frames": 240
+    },
+    {
+     "kind": "table",
+     "start": 194.033,
+     "end": 197.433,
+     "frames": 102
+    },
+    {
+     "kind": "table",
+     "start": 197.433,
+     "end": 200.833,
+     "frames": 102
+    },
+    {
+     "kind": "terminal",
+     "start": 200.833,
+     "end": 202.7,
+     "frames": 56
+    }
+   ],
+   "lead": 0.2,
+   "tail": 0.3,
+   "lines": [
+    {
+     "id": "ep0-r8"
+    }
+   ],
+   "frames": 500
+  }
+ ],
+ "total_frames": 6081,
+ "fps": 30
+}

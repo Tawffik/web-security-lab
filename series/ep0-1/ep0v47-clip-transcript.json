@@ -1,0 +1,109 @@
+{
+ "provenance": {
+  "what": "transcription of each row's own narration clip, not the row's script",
+  "tool": "faster-whisper",
+  "model": "small",
+  "settings": {
+   "language": "ar",
+   "task": "transcribe",
+   "beam_size": 5,
+   "vad_filter": false,
+   "condition_on_previous_text": false,
+   "device": "cpu",
+   "compute_type": "int8"
+  },
+  "gate_transcriber": "same settings the gate's own transcriber uses",
+  "produced_by": "ep0 lane, 2026-12-14 ~13:47 EET",
+  "control": "0 of 13 texts equal the line the row was rendered from; all 13 differ in the shapes ASR differs in",
+  "second_model_check": "ep0-r4-c only: medium (faster-whisper-medium int8) returns 'مش الموضوع 10 عدد', small returns 'مش الموضوع عشر عادات'; copy is 'مش الموضوع عشر عادات.'",
+  "rows_only_copy": "/downloads/ep0-clip-transcript.rows-only.json",
+  "updated": "2026-12-15 06:06 EET: ep0-r1 re-transcribed from the v45 take /downloads/ep0-r1-new-b-1fbac25c.flac (8.000 s) with the same tool, model and settings as the rest of this file. The 14 Dec entry transcribed the v44 clip /downloads/ep00-lines/ep0-r1.flac (15.28 s), which the v45 master no longer speaks; the gate failed ep0-r1 on the stale witness, correctly, and this file is the witness that belongs to the v45 master. Every other row is unchanged.",
+  "regenerated": "ep0-r-limits and ep0-r5-b re-transcribed 15 Dec 20:06 EET from the takes in the delivered master, same settings"
+ },
+ "rows": [
+  {
+   "id": "ep0-r1",
+   "text": "انتبتبعت ريكوست والصورفر بيقرى حاجة تانية ايلي بيخلي الفرق بين القراطين ده يتحول لثغرة",
+   "clip": "/downloads/ep0-r1-new-b-1fbac25c.flac",
+   "clip_seconds": 8.0
+  },
+  {
+   "id": "ep0-r2-b",
+   "text": "اللي هنعملوا إننا نكسر المحطة ونصلحها وبعدها نعيد نفس الريكوست على المنصلح قدامك",
+   "clip": "/downloads/ep00-lines/ep0-r2-b.flac",
+   "clip_seconds": 6.36
+  },
+  {
+   "id": "ep0-r2",
+   "text": "شوف عنده كان تطبيق صغير شغال اسم ونائل شب في 14 محطة وكل محطة لها نسختين نسخة مكسورة ونسخة متصلحة وبعضها لينسخة تلتة هي الباتش اللي أي مطور شطر بيكتب الأول نفس الريكوست ونفس الديتة والفرق كله في صطر واحد في الكود",
+   "clip": "/downloads/ep00-lines/ep0-r2.flac",
+   "clip_seconds": 19.04
+  },
+  {
+   "id": "ep0-r3",
+   "text": "شوف السؤال السلسلة كلها بتجاوب على سؤال واحد ايه اللي بيخلي ركوازت واحد يتحول لثغرة ومش المقصود ان الثغرة دي خاطيرة لا ايه الفرق بالضبط بين ركوازت بيشتغل صح وركوازت تاني شكلوا زيو بالحرف وبيودي على حاجة تاني خلص ايه الفرق",
+   "clip": "/downloads/ep00-lines/ep0-r3.flac",
+   "clip_seconds": 18.12
+  },
+  {
+   "id": "ep0-r4-b",
+   "text": "إبدأ بأسغر سؤال تقدر تختبره وحدد الرقم اللي يعتبر إيجابة ويرد تنفيذ ودور على مكوينين كل واحد فيهم صح وبيختلفه وما تدعيش حاجة مش قدر تشرحها وفترض واحد في كل فصل وكل فصل هيقفل بجملة الدرس والعداد دي هي اللي كل حلقة بتتحكم عليها",
+   "clip": "/downloads/ep00-lines/ep0-r4-b.flac",
+   "clip_seconds": 20.0
+  },
+  {
+   "id": "ep0-r4-c",
+   "text": "مش الموضوع عشر عادات",
+   "clip": "/downloads/ep00-lines/ep0-r4-c.flac",
+   "clip_seconds": 1.84
+  },
+  {
+   "id": "ep0-r4",
+   "text": "والمعيار هنا مش أحسن من الكرسات العلالنت دابي إس التغطية المعيار هو اللي بيعملوا باحس في ديفكون أو بلاكهات وهو شغال إقرى سلايضات وورق 8 محضرات من 2022 إلى 2025 من المصدر نفسه وطلع منهم 10 عدات",
+   "clip": "/downloads/ep00-lines/ep0-r4.flac",
+   "clip_seconds": 17.44
+  },
+  {
+   "id": "ep0-r5",
+   "text": "والفرق كله في حاجة واحدة الكنترول بيعدي الأول قبل أي هجوم بنشوف الركوست العادي شغل في نسختين بعد كده نفس الركوست بالهجوم على النسخة المكسورة وبعدها على المتصلحة والفرق بيبانط في صطرين عالشاشة انت بتشوفه بيتنفز مش بتقرف سلايد",
+   "clip": "/downloads/ep00-lines/ep0-r5.flac",
+   "clip_seconds": 18.84
+  },
+  {
+   "id": "ep0-r6-b",
+   "text": "السؤال المكتوب واختيار السمل والإراءة التانية للكود وخطوة الكنفرم والحدود في الآخر",
+   "clip": "/downloads/ep00-lines/ep0-r6-b.flac",
+   "clip_seconds": 7.76
+  },
+  {
+   "id": "ep0-r6",
+   "text": "وقول حاجة من الأول مش في الآخر السلسلة دي مش هتطلع لك بدياق جديدة زي اللي في المحضرات دي ومش هتعوض صينين على كود بيز واحد ومش هتعلم اكتفاود مع باندر من غير افسح حقيقي اللي السلسلة بتزراعه وحاجة واحدة تحط العدات اللي تخلي الشغل ده من تك",
+   "clip": "/downloads/ep00-lines/ep0-r6.flac",
+   "clip_seconds": 18.56
+  },
+  {
+   "id": "ep0-r7",
+   "text": "وكل حلقة بتقفل بربعة قمل مش بتلخيص الصطر اللي فيها الصغرة الكنترول اللي أسبت إن الريكوست العادي شغال اللي ما اختبرتوش و اللي هتعملوا بعد كده ولو لربعة دول مش موجودين الحلقة ما خلصتش أربعة",
+   "clip": "/downloads/ep00-lines/ep0-r7.flac",
+   "clip_seconds": 16.6
+  },
+  {
+   "id": "ep0-r8",
+   "text": "خود الحلقة جاية ونبدأ من أول نقطة في المصر البراوزر والURL نفسه ومن اللي بيقرر معنى فيها ثغر واحدة وصطر واحد في الكود مسؤول عنها وهتشوف حب تشتغل في البراوزر قبل ما تسمع شرحها قبل الشرح",
+   "clip": "/downloads/ep00-lines/ep0-r8.flac",
+   "clip_seconds": 16.16
+  },
+  {
+   "id": "ep0-r-limits",
+   "text": "و اللي ما تختبرش بناء واحد لكل محطة و شكل متخل واحد لكل تجاوز ما فيش تجربة برسر كامل على متصفح حقيق و كله على لوك الهوست",
+   "clip": "/downloads/speech-20261215-120710-cb7a9dc1.wav",
+   "clip_seconds": 11.16
+  },
+  {
+   "id": "ep0-r5-b",
+   "text": "ومش بتاخد كلامي على انه صح بتشوفوه اربع حمولات على البناء السازيق كلهم تلتمية وتنين واحدة بس اللكيشن بتاعها بيطلع بر الموقع في الرد بس المتصفح بيروح بيهم على evil.example في تلتة منهم",
+   "clip": "/downloads/speech-20261215-120706-43ad3fe8.wav",
+   "clip_seconds": 15.84
+  }
+ ]
+}

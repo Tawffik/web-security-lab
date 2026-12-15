@@ -1,0 +1,89 @@
+{
+ "how": "v47 assembly spans: each row's narration placed at row start + 0.2 s lead, end at the take's own length",
+ "lines": [
+  {
+   "id": "ep0-r1",
+   "row": "ep0-r1",
+   "start": 0.2,
+   "end": 8.2
+  },
+  {
+   "id": "ep0-r2",
+   "row": "ep0-r2",
+   "start": 8.7,
+   "end": 27.74
+  },
+  {
+   "id": "ep0-r2-b",
+   "row": "ep0-r2-b",
+   "start": 28.233,
+   "end": 34.593
+  },
+  {
+   "id": "ep0-r3",
+   "row": "ep0-r3",
+   "start": 35.1,
+   "end": 53.22
+  },
+  {
+   "id": "ep0-r4",
+   "row": "ep0-r4",
+   "start": 53.733,
+   "end": 71.173
+  },
+  {
+   "id": "ep0-r4-b",
+   "row": "ep0-r4-b",
+   "start": 71.667,
+   "end": 91.667
+  },
+  {
+   "id": "ep0-r4-c",
+   "row": "ep0-r4-c",
+   "start": 92.167,
+   "end": 94.007
+  },
+  {
+   "id": "ep0-r5",
+   "row": "ep0-r5",
+   "start": 94.5,
+   "end": 113.34
+  },
+  {
+   "id": "ep0-r5-b",
+   "row": "ep0-r5-b",
+   "start": 113.833,
+   "end": 129.673
+  },
+  {
+   "id": "ep0-r6",
+   "row": "ep0-r6",
+   "start": 130.167,
+   "end": 148.727
+  },
+  {
+   "id": "ep0-r6-b",
+   "row": "ep0-r6-b",
+   "start": 149.2,
+   "end": 156.96
+  },
+  {
+   "id": "ep0-r7",
+   "row": "ep0-r7",
+   "start": 157.467,
+   "end": 174.067
+  },
+  {
+   "id": "ep0-r-limits",
+   "row": "ep0-r-limits",
+   "start": 174.567,
+   "end": 185.727
+  },
+  {
+   "id": "ep0-r8",
+   "row": "ep0-r8",
+   "start": 186.233,
+   "end": 202.393
+  }
+ ]
+}

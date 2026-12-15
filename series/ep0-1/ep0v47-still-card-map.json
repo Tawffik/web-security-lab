@@ -1,0 +1,292 @@
+{
+ "method": "each deck still correlated (240x135 grayscale Pearson) against 511 renders of public/card.html at rv 0-6; r>=0.95 = the render that painted it; drawn comes from that render sidecar, never from OCR",
+ "stills": {
+  "ep0s-b0-open-1.png": {
+   "render": "reqanat-rv2",
+   "r": 0.5473,
+   "card_id": "reqanat",
+   "rv": 2,
+   "drawn": null
+  },
+  "ep0s-b0-open-2.png": {
+   "render": "reqanat-rv2",
+   "r": 0.5105,
+   "card_id": "reqanat",
+   "rv": 2,
+   "drawn": null
+  },
+  "ep0s-b0-open-3.png": {
+   "render": "ep1-origin-rv2",
+   "r": 0.3501,
+   "card_id": "ep1-origin",
+   "rv": 2,
+   "drawn": null
+  },
+  "ep0s-b2-rows4-1.png": {
+   "render": "reqdiff-rv1",
+   "r": 0.0436,
+   "card_id": "reqdiff",
+   "rv": 1,
+   "drawn": null
+  },
+  "ep0s-b2-s1-1r.png": {
+   "render": "habits3-rv3",
+   "r": 0.0375,
+   "card_id": "habits3",
+   "rv": 3,
+   "drawn": null
+  },
+  "ep0s-b2-sw-vuln.png": {
+   "render": "limits2c-rv3",
+   "r": 0.0605,
+   "card_id": "limits2c",
+   "rv": 3,
+   "drawn": null
+  },
+  "ep0s-b2-sw-naive.png": {
+   "render": "limits2c-rv3",
+   "r": 0.06,
+   "card_id": "limits2c",
+   "rv": 3,
+   "drawn": null
+  },
+  "ep0s-b2-sw-fixed.png": {
+   "render": "limits2c-rv3",
+   "r": 0.06,
+   "card_id": "limits2c",
+   "rv": 3,
+   "drawn": null
+  },
+  "ep0s-b4-talks-r3.png": {
+   "render": "talks-rv3",
+   "r": 1.0,
+   "card_id": "talks",
+   "rv": 3,
+   "drawn": "true | THE BAR · THE EIGHT TALKS · FROM THE SOURCE · DEF CON / BLACK HAT 2022-2025 | المصادر | تمان محاضرات | false | table | # | المحاضرة | المتحدث | المؤتمر | السنة | 01 | Browser-Powered Desync Attacks | James Kettle | Black Hat USA | 2022 | 02 | mTLS | Michael Stepankin | Black Hat / DC31 | 2023 | 03 | Smashing the state machine | James Kettle | DEF CON 31 | 2023 | 04 | Listen to the whispers | James Kettle | Black Hat USA | 2024 | 05 | Confusion Attacks | Orange Tsai | Black Hat USA | 2024 | 06 | OH-MY-DC | Aviad Hahami | DEF CON 32 | 2024 | 07 | Passkeys Pwned | Singh, Lin, Seetoh | DEF CON 33 | 2025 | 08 | Escaping the Privacy Sandbox | Eugene Lim | DEF CON 33 | 2025"
+  },
+  "ep0s-b4-talks-r6.png": {
+   "render": "talks-rv6",
+   "r": 1.0,
+   "card_id": "talks",
+   "rv": 6,
+   "drawn": "true | THE BAR · THE EIGHT TALKS · FROM THE SOURCE · DEF CON / BLACK HAT 2022-2025 | المصادر | تمان محاضرات | false | table | # | المحاضرة | المتحدث | المؤتمر | السنة | 01 | Browser-Powered Desync Attacks | James Kettle | Black Hat USA | 2022 | 02 | mTLS | Michael Stepankin | Black Hat / DC31 | 2023 | 03 | Smashing the state machine | James Kettle | DEF CON 31 | 2023 | 04 | Listen to the whispers | James Kettle | Black Hat USA | 2024 | 05 | Confusion Attacks | Orange Tsai | Black Hat USA | 2024 | 06 | OH-MY-DC | Aviad Hahami | DEF CON 32 | 2024 | 07 | Passkeys Pwned | Singh, Lin, Seetoh | DEF CON 33 | 2025 | 08 | Escaping the Privacy Sandbox | Eugene Lim | DEF CON 33 | 2025"
+  },
+  "ep0s-b4-talks-r0.png": {
+   "render": "talks-rv0",
+   "r": 1.0,
+   "card_id": "talks",
+   "rv": 0,
+   "drawn": "true | THE BAR · THE EIGHT TALKS · FROM THE SOURCE · DEF CON / BLACK HAT 2022-2025 | المصادر | تمان محاضرات | false | table | # | المحاضرة | المتحدث | المؤتمر | السنة | 01 | Browser-Powered Desync Attacks | James Kettle | Black Hat USA | 2022 | 02 | mTLS | Michael Stepankin | Black Hat / DC31 | 2023 | 03 | Smashing the state machine | James Kettle | DEF CON 31 | 2023 | 04 | Listen to the whispers | James Kettle | Black Hat USA | 2024 | 05 | Confusion Attacks | Orange Tsai | Black Hat USA | 2024 | 06 | OH-MY-DC | Aviad Hahami | DEF CON 32 | 2024 | 07 | Passkeys Pwned | Singh, Lin, Seetoh | DEF CON 33 | 2025 | 08 | Escaping the Privacy Sandbox | Eugene Lim | DEF CON 33 | 2025"
+  },
+  "ep0s-b5-habits1-2.png": {
+   "render": "habits1-rv2",
+   "r": 1.0,
+   "card_id": "habits1",
+   "rv": 2,
+   "drawn": "THE BAR · 10 HABITS FROM 8 TALKS · DEF CON / BLACK HAT 2022-2025 | المعيار | عشر عادات | مقروءة من سلايدات وورق المحاضرات، من المصدر نفسه. كل حلقة بتتحاكم على دول، مش على الموضوع. | false | table | # | العادة | المصدر | 01 | 03 | 01 | أصغر سؤال تقدر تختبره، ورقم واضح يعتبر إجابة | Kettle · Whispers | 02 | قول ليه الهدف يستاهل وقتك قبل ما تصطاد | Orange Tsai · Confusion | 03 | اقرا التنفيذ: مكوّنين، كل واحد صح، وبيختلفوا | Orange Tsai · Confusion | 04 | حوّل المشكلة لمعادلة، واهجم على متغير واحد | Kettle · Whispers | 05 | افصل detect / confirm / explore | Kettle · Desync"
+  },
+  "ep0s-b5-habits1-3.png": {
+   "render": "habits1-rv3",
+   "r": 1.0,
+   "card_id": "habits1",
+   "rv": 3,
+   "drawn": "THE BAR · 10 HABITS FROM 8 TALKS · DEF CON / BLACK HAT 2022-2025 | المعيار | عشر عادات | مقروءة من سلايدات وورق المحاضرات، من المصدر نفسه. كل حلقة بتتحاكم على دول، مش على الموضوع. | false | table | # | العادة | المصدر | 01 | 03 | 01 | أصغر سؤال تقدر تختبره، ورقم واضح يعتبر إجابة | Kettle · Whispers | 02 | قول ليه الهدف يستاهل وقتك قبل ما تصطاد | Orange Tsai · Confusion | 03 | اقرا التنفيذ: مكوّنين، كل واحد صح، وبيختلفوا | Orange Tsai · Confusion | 04 | حوّل المشكلة لمعادلة، واهجم على متغير واحد | Kettle · Whispers | 05 | افصل detect / confirm / explore | Kettle · Desync"
+  },
+  "ep0s-b5-habits2-2.png": {
+   "render": "habits2-rv2",
+   "r": 1.0,
+   "card_id": "habits2",
+   "rv": 2,
+   "drawn": "THE BAR · 10 HABITS FROM 8 TALKS · DEF CON / BLACK HAT 2022-2025 | المعيار | عشر عادات | مقروءة من سلايدات وورق المحاضرات، من المصدر نفسه. كل حلقة بتتحاكم على دول، مش على الموضوع. | false | table | # | العادة | المصدر | 06 | 07 | 06 | متقولش حاجة مش قادر تشرحها | Kettle · Race conditions | 07 | افتراض واحد في كل فصل، وكل فصل يقفل بدرس | Stepankin · mTLS | 08 | سمّي مرتكز الثقة، وبعدها هاجم شدتك انت | Passkeys Pwned | 09 | اقفل بالحدود، ومين يكمل | Privacy Sandbox | 10 | انشر اللي يخلي حد يتأكد منك | Whispers · Confusion"
+  },
+  "ep0s-b5-habits2-3.png": {
+   "render": "habits2-rv3",
+   "r": 1.0,
+   "card_id": "habits2",
+   "rv": 3,
+   "drawn": "THE BAR · 10 HABITS FROM 8 TALKS · DEF CON / BLACK HAT 2022-2025 | المعيار | عشر عادات | مقروءة من سلايدات وورق المحاضرات، من المصدر نفسه. كل حلقة بتتحاكم على دول، مش على الموضوع. | false | table | # | العادة | المصدر | 06 | 07 | 06 | متقولش حاجة مش قادر تشرحها | Kettle · Race conditions | 07 | افتراض واحد في كل فصل، وكل فصل يقفل بدرس | Stepankin · mTLS | 08 | سمّي مرتكز الثقة، وبعدها هاجم شدتك انت | Passkeys Pwned | 09 | اقفل بالحدود، ومين يكمل | Privacy Sandbox | 10 | انشر اللي يخلي حد يتأكد منك | Whispers · Confusion"
+  },
+  "ep0s-b4-habits-argued.png": {
+   "render": "habits3-rv5",
+   "r": 1.0,
+   "card_id": "habits3",
+   "rv": 5,
+   "drawn": "THE BAR · 10 HABITS FROM 8 TALKS · DEF CON / BLACK HAT 2022-2025 | المعيار | عشر عادات | مقروءة من سلايدات وورق المحاضرات، من المصدر نفسه. كل حلقة بتتحاكم على دول، مش على الموضوع. | false | table | # | العادة | المصدر | 03 | 01 | أصغر سؤال تقدر تختبره، ورقم واضح يعتبر إجابة | Kettle · Whispers | 02 | قول ليه الهدف يستاهل وقتك قبل ما تصطاد | Orange Tsai · Confusion | 03 | اقرا التنفيذ: مكوّنين، كل واحد صح، وبيختلفوا | Orange Tsai · Confusion | 04 | حوّل المشكلة لمعادلة، واهجم على متغير واحد | Kettle · Whispers | 05 | افصل detect / confirm / explore | Kettle · Desync"
+  },
+  "ep0s-b2-s1-1.png": {
+   "render": "fix-rv6",
+   "r": 0.319,
+   "card_id": "fix",
+   "rv": 6,
+   "drawn": null
+  },
+  "ep0s-b6-lim1-1.png": {
+   "render": "lim1-rv1",
+   "r": 1.0,
+   "card_id": "lim1",
+   "rv": 1,
+   "drawn": "WHAT THIS SERIES CANNOT DO · 1 | الحدود | <span class=\"ls\">مش هتطلعلك <span class=\"hl\">primitive</span> جديد</span> | <span class=\"ls\">زي single-packet attack.</span> <span class=\"ls\">الحلقة اللي بتوعد بده بتوعد بحاجة مش عندها.</span>"
+  },
+  "ep0s-b6-lim1-2.png": {
+   "render": "lim1-rv2",
+   "r": 1.0,
+   "card_id": "lim1",
+   "rv": 2,
+   "drawn": "WHAT THIS SERIES CANNOT DO · 1 | الحدود | <span class=\"ls\">مش هتطلعلك <span class=\"hl\">primitive</span> جديد</span> | <span class=\"ls\">زي single-packet attack.</span> <span class=\"ls\">الحلقة اللي بتوعد بده بتوعد بحاجة مش عندها.</span>"
+  },
+  "ep0s-b6-lim1-3.png": {
+   "render": "lim1-rv4",
+   "r": 1.0,
+   "card_id": "lim1",
+   "rv": null,
+   "drawn": "WHAT THIS SERIES CANNOT DO · 1 | الحدود | <span class=\"ls\">مش هتطلعلك <span class=\"hl\">primitive</span> جديد</span> | <span class=\"ls\">زي single-packet attack.</span> <span class=\"ls\">الحلقة اللي بتوعد بده بتوعد بحاجة مش عندها.</span>"
+  },
+  "ep0s-b6-lim2-1.png": {
+   "render": "lim2-rv1",
+   "r": 1.0,
+   "card_id": "lim2",
+   "rv": 1,
+   "drawn": "WHAT THIS SERIES CANNOT DO · 2 | الحدود | <span class=\"ls\">مش هتعوض سنين<br>على codebase واحد</span> | <span class=\"ls\">اللي بيطلع من الحلقة عادة، والخبرة بتيجي من الشغل نفسه.</span>"
+  },
+  "ep0s-b6-lim2-2.png": {
+   "render": "lim2-rv4",
+   "r": 1.0,
+   "card_id": "lim2",
+   "rv": null,
+   "drawn": "WHAT THIS SERIES CANNOT DO · 2 | الحدود | <span class=\"ls\">مش هتعوض سنين<br>على codebase واحد</span> | <span class=\"ls\">اللي بيطلع من الحلقة عادة، والخبرة بتيجي من الشغل نفسه.</span>"
+  },
+  "ep0s-b6-lim2b-1.png": {
+   "render": "lim2b-rv4",
+   "r": 1.0,
+   "card_id": "lim2b",
+   "rv": null,
+   "drawn": "WHAT THIS SERIES CANNOT DO · 3 | الحدود | <span class=\"ls\">مش هتعلمك تفاوض<br>مع <span class=\"hl\">vendor</span></span> | <span class=\"ls\">من غير إفصاح حقيقي.</span>"
+  },
+  "ep0s-b6-lim3-1.png": {
+   "render": "lim3-rv1",
+   "r": 1.0,
+   "card_id": "lim3",
+   "rv": 1,
+   "drawn": "WHAT IT PLANTS | اللي بتزرعه | <span class=\"ls\">عادات تخلي الشغل ده</span><br><span class=\"ls\"><span class=\"hl\">منتج</span> مش شهادة</span> | <span class=\"ls\">حاجة واحدة، ومن أول حلقة.</span>"
+  },
+  "ep0s-b6-lim3-2.png": {
+   "render": "lim3-rv2",
+   "r": 1.0,
+   "card_id": "lim3",
+   "rv": 2,
+   "drawn": "WHAT IT PLANTS | اللي بتزرعه | <span class=\"ls\">عادات تخلي الشغل ده</span><br><span class=\"ls\"><span class=\"hl\">منتج</span> مش شهادة</span> | <span class=\"ls\">حاجة واحدة، ومن أول حلقة.</span>"
+  },
+  "ep0s-b6-lim3-3.png": {
+   "render": "lim3-rv4",
+   "r": 1.0,
+   "card_id": "lim3",
+   "rv": null,
+   "drawn": "WHAT IT PLANTS | اللي بتزرعه | <span class=\"ls\">عادات تخلي الشغل ده</span><br><span class=\"ls\"><span class=\"hl\">منتج</span> مش شهادة</span> | <span class=\"ls\">حاجة واحدة، ومن أول حلقة.</span>"
+  },
+  "ep0s-b7-gate-1.png": {
+   "render": "gate-rv1",
+   "r": 1.0,
+   "card_id": "gate",
+   "rv": 1,
+   "drawn": "true | THE GATE · FOUR SENTENCES | بوابة الأربع جمل | الحلقة ما خلصتش غير بأربع جمل | nums | 1 | السطر | فين بالظبط في الكود، مكوّن واحد، مش فئة من الثغرات | 2 | الكنترول | الريكوست العادي اللي عدّى قبل الهجوم، في النسختين | 3 | اللي ما اختبرتوش | الحدود اللي وقفت عندها، بصوت عالي | 4 | اللي بعده | الخطوة الجاية، والسؤال اللي الحلقة الجاية بتجاوبه"
+  },
+  "ep0s-b7-gate-2.png": {
+   "render": "gate-rv2",
+   "r": 1.0,
+   "card_id": "gate",
+   "rv": 2,
+   "drawn": "true | THE GATE · FOUR SENTENCES | بوابة الأربع جمل | الحلقة ما خلصتش غير بأربع جمل | nums | 1 | السطر | فين بالظبط في الكود، مكوّن واحد، مش فئة من الثغرات | 2 | الكنترول | الريكوست العادي اللي عدّى قبل الهجوم، في النسختين | 3 | اللي ما اختبرتوش | الحدود اللي وقفت عندها، بصوت عالي | 4 | اللي بعده | الخطوة الجاية، والسؤال اللي الحلقة الجاية بتجاوبه"
+  },
+  "ep0s-b7-gate-3.png": {
+   "render": "gate-rv3",
+   "r": 1.0,
+   "card_id": "gate",
+   "rv": 3,
+   "drawn": "true | THE GATE · FOUR SENTENCES | بوابة الأربع جمل | الحلقة ما خلصتش غير بأربع جمل | nums | 1 | السطر | فين بالظبط في الكود، مكوّن واحد، مش فئة من الثغرات | 2 | الكنترول | الريكوست العادي اللي عدّى قبل الهجوم، في النسختين | 3 | اللي ما اختبرتوش | الحدود اللي وقفت عندها، بصوت عالي | 4 | اللي بعده | الخطوة الجاية، والسؤال اللي الحلقة الجاية بتجاوبه"
+  },
+  "ep0s-b7-gate-4.png": {
+   "render": "gate-rv4",
+   "r": 1.0,
+   "card_id": "gate",
+   "rv": null,
+   "drawn": "true | THE GATE · FOUR SENTENCES | بوابة الأربع جمل | الحلقة ما خلصتش غير بأربع جمل | nums | 1 | السطر | فين بالظبط في الكود، مكوّن واحد، مش فئة من الثغرات | 2 | الكنترول | الريكوست العادي اللي عدّى قبل الهجوم، في النسختين | 3 | اللي ما اختبرتوش | الحدود اللي وقفت عندها، بصوت عالي | 4 | اللي بعده | الخطوة الجاية، والسؤال اللي الحلقة الجاية بتجاوبه"
+  },
+  "ep0s-b7-gateend-1.png": {
+   "render": "gateend-rv1",
+   "r": 1.0,
+   "card_id": "gateend",
+   "rv": 1,
+   "drawn": "THE GATE · FOUR SENTENCES | بوابة الأربع جمل | <span class=\"ls\">الحلقة ما خلصتش</span> | <span class=\"ls\">لو الأربعة دول مش موجودين: السطر، والكنترول، واللي ما اختبرتوش، واللي بعده.</span><br><span class=\"ls\">أربع جمل، مش تلخيص.</span> | NILESHOP · SECURITY LAB"
+  },
+  "ep0s-b7-gateend-3.png": {
+   "render": "gateend-rv4",
+   "r": 1.0,
+   "card_id": "gateend",
+   "rv": null,
+   "drawn": "THE GATE · FOUR SENTENCES | بوابة الأربع جمل | <span class=\"ls\">الحلقة ما خلصتش</span> | <span class=\"ls\">لو الأربعة دول مش موجودين: السطر، والكنترول، واللي ما اختبرتوش، واللي بعده.</span><br><span class=\"ls\">أربع جمل، مش تلخيص.</span> | NILESHOP · SECURITY LAB"
+  },
+  "ep0s-lim-1.png": {
+   "render": "limits6-rv1",
+   "r": 1.0,
+   "card_id": "limits6",
+   "rv": 1,
+   "drawn": "true | THE LIMITS · WHAT THIS EPISODE DID NOT TEST | الحدود | اللي ما اتختبرش | false | table | # | 01 | بناء واحد لكل محطة، وشكل مدخل واحد لكل تجاوز | 02 | الـopen redirect في s1 على البناء الساذج بحمولة واحدة بس | 03 | مفيش تجربة على parser متصفح حقيقي | 04 | كله على localhost"
+  },
+  "ep0s-lim-2.png": {
+   "render": "limits2c-rv1",
+   "r": 1.0,
+   "card_id": "limits2c",
+   "rv": 1,
+   "drawn": "true | THE LIMITS · WHAT THIS EPISODE DID NOT TEST | الحدود | اللي ما اتختبرش | false | table | # | 01 | 01 | بناء واحد لكل محطة، وشكل مدخل واحد لكل تجاوز | 02 | الـopen redirect في s1 على البناء الساذج: أربع حمولات، كلهم عدّوا | 03 | مفيش تجربة على parser متصفح حقيقي | 04 | كله على localhost"
+  },
+  "ep0s-lim2-3.png": {
+   "render": "limits3b-rv4",
+   "r": 1.0,
+   "card_id": "limits3b",
+   "rv": null,
+   "drawn": "true | THE LIMITS · WHAT THIS EPISODE DID NOT TEST | الحدود | اللي ما اتختبرش | false | table | # | 01 | بناء واحد لكل محطة، وشكل مدخل واحد لكل تجاوز | 02 | الـopen redirect في s1: خمس حمولات، أربعة عدّوا، وتلاتة برة الموقع"
+  },
+  "limtab-1.png": {
+   "render": "limtab1-rv4",
+   "r": 1.0,
+   "card_id": "limtab1",
+   "rv": null,
+   "drawn": "true | THE LIMITS · WHAT THIS EPISODE DID NOT TEST | الحدود | اللي ما اتختبرش | false | table | # | الحمولة | Location (زي اللي بعتناه) | النتيجة | 01 | <span dir=\"ltr\">//evil.example</span> | <span dir=\"ltr\">//evil.example</span> | برة الموقع | 02 | <span dir=\"ltr\">/\\evil.example</span> | <span dir=\"ltr\">/\\evil.example</span> | برة الموقع | 03 | <span dir=\"ltr\">https:evil.example</span> | <span dir=\"ltr\">https:evil.example</span> | برة الموقع | 04 | <span dir=\"ltr\">javascript:alert(1)</span> | <span dir=\"ltr\">javascript:alert(1)</span> | مش متجرب"
+  },
+  "limtab-2.png": {
+   "render": "limtab2-rv4",
+   "r": 1.0,
+   "card_id": "limtab2",
+   "rv": null,
+   "drawn": "true | THE LIMITS · WHAT THIS EPISODE DID NOT TEST | الحدود | اللي ما اتختبرش | false | table | # | الحمولة | Location (زي اللي بعتناه) | النتيجة | 01 | 02 | 03 | 01 | <span dir=\"ltr\">//evil.example</span> | <span dir=\"ltr\">//evil.example</span> | برة الموقع | 02 | <span dir=\"ltr\">/\\evil.example</span> | <span dir=\"ltr\">/\\evil.example</span> | برة الموقع | 03 | <span dir=\"ltr\">https:evil.example</span> | <span dir=\"ltr\">https:evil.example</span> | برة الموقع | 04 | <span dir=\"ltr\">javascript:alert(1)</span> | <span dir=\"ltr\">javascript:alert(1)</span> | مش متجرب"
+  },
+  "limtab-3.png": {
+   "render": "limtab3-rv0",
+   "r": 1.0,
+   "card_id": "limtab3",
+   "rv": 0,
+   "drawn": "true | THE LIMITS · WHAT THIS EPISODE DID NOT TEST | الحدود | اللي ما اتختبرش | false | table | # | الحمولة | Location (زي اللي بعتناه) | النتيجة | 04 | 01 | <span dir=\"ltr\">//evil.example</span> | <span dir=\"ltr\">//evil.example</span> | برة الموقع | 02 | <span dir=\"ltr\">/\\evil.example</span> | <span dir=\"ltr\">/\\evil.example</span> | برة الموقع | 03 | <span dir=\"ltr\">https:evil.example</span> | <span dir=\"ltr\">https:evil.example</span> | برة الموقع | 04 | <span dir=\"ltr\">javascript:alert(1)</span> | <span dir=\"ltr\">javascript:alert(1)</span> | مش متجرب | 05 | <span dir=\"ltr\">https://evil.example</span> | — | مرفوض <bdi>400</bdi>"
+  },
+  "ep0s-lim2-5.png": {
+   "render": "limits5b-rv4",
+   "r": 1.0,
+   "card_id": "limits5b",
+   "rv": null,
+   "drawn": "true | THE LIMITS · WHAT THIS EPISODE DID NOT TEST | الحدود | اللي ما اتختبرش | false | table | # | 01 | بناء واحد لكل محطة، وشكل مدخل واحد لكل تجاوز | 02 | الـopen redirect في s1: خمس حمولات، أربعة عدّوا، وتلاتة برة الموقع | 03 | مفيش تجربة على parser متصفح حقيقي"
+  },
+  "ep0s-lim2-6.png": {
+   "render": "limits6b-rv4",
+   "r": 1.0,
+   "card_id": "limits6b",
+   "rv": null,
+   "drawn": "true | THE LIMITS · WHAT THIS EPISODE DID NOT TEST | الحدود | اللي ما اتختبرش | false | table | # | 04 | 01 | بناء واحد لكل محطة، وشكل مدخل واحد لكل تجاوز | 02 | الـopen redirect في s1: خمس حمولات، أربعة عدّوا، وتلاتة برة الموقع | 03 | مفيش تجربة على parser متصفح حقيقي | 04 | كله على localhost"
+  },
+  "ep0s-b7-gateend-2.png": {
+   "render": "gateend-rv2",
+   "r": 1.0,
+   "card_id": "gateend",
+   "rv": 2,
+   "drawn": "THE GATE · FOUR SENTENCES | بوابة الأربع جمل | <span class=\"ls\">الحلقة ما خلصتش</span> | <span class=\"ls\">لو الأربعة دول مش موجودين: السطر، والكنترول، واللي ما اختبرتوش، واللي بعده.</span><br><span class=\"ls\">أربع جمل، مش تلخيص.</span> | NILESHOP · SECURITY LAB"
+  }
+ }
+}

@@ -1,0 +1,861 @@
+{
+ "payload_version": 3,
+ "deck": "ep0-v47",
+ "fps": 30,
+ "lab_root": "/home/sandbox/work/labB/security-lab-b221158",
+ "lab_commit": "b221158b0d3c07dc2592cba4b2899d18137d8207",
+ "lab_tree": "d9a6d04b009e78799d4bc1b4ab4e3499372dd25d",
+ "states": [
+  {
+   "id": "ep0-r1-s01",
+   "surface": "card",
+   "kind": "table",
+   "start": 0.0,
+   "end": 1.067,
+   "row": "ep0-r1",
+   "frames": 32
+  },
+  {
+   "id": "ep0-r1-s02",
+   "surface": "card",
+   "kind": "table",
+   "start": 1.067,
+   "end": 2.133,
+   "row": "ep0-r1",
+   "frames": 32
+  },
+  {
+   "id": "ep0-r1-s03",
+   "surface": "card",
+   "kind": "table",
+   "start": 2.133,
+   "end": 3.1,
+   "row": "ep0-r1",
+   "frames": 29
+  },
+  {
+   "id": "ep0-r1-s04",
+   "surface": "live",
+   "kind": "terminal",
+   "start": 3.1,
+   "end": 5.8,
+   "row": "ep0-r1",
+   "frames": 81
+  },
+  {
+   "id": "ep0-r1-s05",
+   "surface": "live",
+   "kind": "terminal",
+   "start": 5.8,
+   "end": 8.5,
+   "row": "ep0-r1",
+   "frames": 81
+  },
+  {
+   "id": "ep0-r2-s01",
+   "surface": "live",
+   "kind": "terminal",
+   "start": 8.5,
+   "end": 11.933,
+   "row": "ep0-r2",
+   "frames": 103
+  },
+  {
+   "id": "ep0-r2-s02",
+   "surface": "live",
+   "kind": "terminal",
+   "start": 11.933,
+   "end": 13.1,
+   "row": "ep0-r2",
+   "frames": 35
+  },
+  {
+   "id": "ep0-r2-s03",
+   "surface": "live",
+   "kind": "capture",
+   "start": 13.1,
+   "end": 15.833,
+   "row": "ep0-r2",
+   "frames": 82
+  },
+  {
+   "id": "ep0-r2-s04",
+   "surface": "live",
+   "kind": "terminal",
+   "start": 15.833,
+   "end": 25.367,
+   "row": "ep0-r2",
+   "frames": 286
+  },
+  {
+   "id": "ep0-r2-s05",
+   "surface": "live",
+   "kind": "capture",
+   "start": 25.367,
+   "end": 28.033,
+   "row": "ep0-r2",
+   "frames": 80
+  },
+  {
+   "id": "ep0-r2-b-s01",
+   "surface": "live",
+   "kind": "capture",
+   "start": 28.033,
+   "end": 30.2,
+   "row": "ep0-r2-b",
+   "frames": 65
+  },
+  {
+   "id": "ep0-r2-b-s02",
+   "surface": "live",
+   "kind": "capture",
+   "start": 30.2,
+   "end": 32.5,
+   "row": "ep0-r2-b",
+   "frames": 69
+  },
+  {
+   "id": "ep0-r2-b-s03",
+   "surface": "live",
+   "kind": "capture",
+   "start": 32.5,
+   "end": 34.9,
+   "row": "ep0-r2-b",
+   "frames": 72
+  },
+  {
+   "id": "ep0-r3-s01",
+   "surface": "live",
+   "kind": "terminal",
+   "start": 34.9,
+   "end": 45.833,
+   "row": "ep0-r3",
+   "frames": 328
+  },
+  {
+   "id": "ep0-r3-s02",
+   "surface": "live",
+   "kind": "terminal",
+   "start": 45.833,
+   "end": 50.833,
+   "row": "ep0-r3",
+   "frames": 150
+  },
+  {
+   "id": "ep0-r3-s03",
+   "surface": "live",
+   "kind": "terminal",
+   "start": 50.833,
+   "end": 53.533,
+   "row": "ep0-r3",
+   "frames": 81
+  },
+  {
+   "id": "ep0-r4-s01",
+   "surface": "card",
+   "kind": "table",
+   "start": 53.533,
+   "end": 56.2,
+   "row": "ep0-r4",
+   "frames": 80
+  },
+  {
+   "id": "ep0-r4-s02",
+   "surface": "card",
+   "kind": "table",
+   "start": 56.2,
+   "end": 58.867,
+   "row": "ep0-r4",
+   "frames": 80
+  },
+  {
+   "id": "ep0-r4-s03",
+   "surface": "card",
+   "kind": "table",
+   "start": 58.867,
+   "end": 61.533,
+   "row": "ep0-r4",
+   "frames": 80
+  },
+  {
+   "id": "ep0-r4-s04",
+   "surface": "live",
+   "kind": "terminal",
+   "start": 61.533,
+   "end": 71.467,
+   "row": "ep0-r4",
+   "frames": 298
+  },
+  {
+   "id": "ep0-r4-b-s01",
+   "surface": "live",
+   "kind": "terminal",
+   "start": 71.467,
+   "end": 81.033,
+   "row": "ep0-r4-b",
+   "frames": 287
+  },
+  {
+   "id": "ep0-r4-b-s02",
+   "surface": "card",
+   "kind": "table",
+   "start": 81.033,
+   "end": 83.767,
+   "row": "ep0-r4-b",
+   "frames": 82
+  },
+  {
+   "id": "ep0-r4-b-s03",
+   "surface": "card",
+   "kind": "table",
+   "start": 83.767,
+   "end": 86.5,
+   "row": "ep0-r4-b",
+   "frames": 82
+  },
+  {
+   "id": "ep0-r4-b-s04",
+   "surface": "card",
+   "kind": "table",
+   "start": 86.5,
+   "end": 89.233,
+   "row": "ep0-r4-b",
+   "frames": 82
+  },
+  {
+   "id": "ep0-r4-b-s05",
+   "surface": "card",
+   "kind": "table",
+   "start": 89.233,
+   "end": 91.967,
+   "row": "ep0-r4-b",
+   "frames": 82
+  },
+  {
+   "id": "ep0-r4-c-s01",
+   "surface": "card",
+   "kind": "table",
+   "start": 91.967,
+   "end": 94.3,
+   "row": "ep0-r4-c",
+   "frames": 70
+  },
+  {
+   "id": "ep0-r5-s01",
+   "surface": "card",
+   "kind": "capture",
+   "start": 94.3,
+   "end": 96.9,
+   "row": "ep0-r5",
+   "frames": 78
+  },
+  {
+   "id": "ep0-r5-s02",
+   "surface": "live",
+   "kind": "terminal",
+   "start": 96.9,
+   "end": 99.3,
+   "row": "ep0-r5",
+   "frames": 72
+  },
+  {
+   "id": "ep0-r5-s03",
+   "surface": "live",
+   "kind": "terminal",
+   "start": 99.3,
+   "end": 101.7,
+   "row": "ep0-r5",
+   "frames": 72
+  },
+  {
+   "id": "ep0-r5-s04",
+   "surface": "live",
+   "kind": "terminal",
+   "start": 101.7,
+   "end": 104.1,
+   "row": "ep0-r5",
+   "frames": 72
+  },
+  {
+   "id": "ep0-r5-s05",
+   "surface": "live",
+   "kind": "terminal",
+   "start": 104.1,
+   "end": 106.5,
+   "row": "ep0-r5",
+   "frames": 72
+  },
+  {
+   "id": "ep0-r5-s06",
+   "surface": "live",
+   "kind": "terminal",
+   "start": 106.5,
+   "end": 108.9,
+   "row": "ep0-r5",
+   "frames": 72
+  },
+  {
+   "id": "ep0-r5-s07",
+   "surface": "live",
+   "kind": "terminal",
+   "start": 108.9,
+   "end": 111.3,
+   "row": "ep0-r5",
+   "frames": 72
+  },
+  {
+   "id": "ep0-r5-s08",
+   "surface": "live",
+   "kind": "terminal",
+   "start": 111.3,
+   "end": 113.5,
+   "row": "ep0-r5",
+   "frames": 66
+  },
+  {
+   "id": "ep0-r5-s09",
+   "surface": "live",
+   "kind": "terminal",
+   "start": 113.5,
+   "end": 113.633,
+   "row": "ep0-r5",
+   "frames": 4
+  },
+  {
+   "id": "ep0-r5-b-s01",
+   "surface": "card",
+   "kind": "terminal",
+   "start": 113.633,
+   "end": 115.633,
+   "row": "ep0-r5-b",
+   "frames": 60
+  },
+  {
+   "id": "ep0-r5-b-s02",
+   "surface": "card",
+   "kind": "terminal",
+   "start": 115.633,
+   "end": 117.633,
+   "row": "ep0-r5-b",
+   "frames": 60
+  },
+  {
+   "id": "ep0-r5-b-s03",
+   "surface": "card",
+   "kind": "table",
+   "start": 117.633,
+   "end": 121.133,
+   "row": "ep0-r5-b",
+   "frames": 105
+  },
+  {
+   "id": "ep0-r5-b-s04",
+   "surface": "card",
+   "kind": "table",
+   "start": 121.133,
+   "end": 124.633,
+   "row": "ep0-r5-b",
+   "frames": 105
+  },
+  {
+   "id": "ep0-r5-b-s05",
+   "surface": "card",
+   "kind": "table",
+   "start": 124.633,
+   "end": 128.133,
+   "row": "ep0-r5-b",
+   "frames": 105
+  },
+  {
+   "id": "ep0-r5-b-s06",
+   "surface": "card",
+   "kind": "table",
+   "start": 128.133,
+   "end": 129.967,
+   "row": "ep0-r5-b",
+   "frames": 55
+  },
+  {
+   "id": "ep0-r6-s01",
+   "surface": "card",
+   "kind": "table",
+   "start": 129.967,
+   "end": 131.967,
+   "row": "ep0-r6",
+   "frames": 60
+  },
+  {
+   "id": "ep0-r6-s02",
+   "surface": "card",
+   "kind": "table",
+   "start": 131.967,
+   "end": 133.967,
+   "row": "ep0-r6",
+   "frames": 60
+  },
+  {
+   "id": "ep0-r6-s03",
+   "surface": "card",
+   "kind": "table",
+   "start": 133.967,
+   "end": 135.967,
+   "row": "ep0-r6",
+   "frames": 60
+  },
+  {
+   "id": "ep0-r6-s04",
+   "surface": "card",
+   "kind": "table",
+   "start": 135.967,
+   "end": 138.167,
+   "row": "ep0-r6",
+   "frames": 66
+  },
+  {
+   "id": "ep0-r6-s05",
+   "surface": "card",
+   "kind": "table",
+   "start": 138.167,
+   "end": 140.367,
+   "row": "ep0-r6",
+   "frames": 66
+  },
+  {
+   "id": "ep0-r6-s06",
+   "surface": "card",
+   "kind": "table",
+   "start": 140.367,
+   "end": 142.567,
+   "row": "ep0-r6",
+   "frames": 66
+  },
+  {
+   "id": "ep0-r6-s07",
+   "surface": "card",
+   "kind": "table",
+   "start": 142.567,
+   "end": 144.4,
+   "row": "ep0-r6",
+   "frames": 55
+  },
+  {
+   "id": "ep0-r6-s08",
+   "surface": "card",
+   "kind": "table",
+   "start": 144.4,
+   "end": 146.233,
+   "row": "ep0-r6",
+   "frames": 55
+  },
+  {
+   "id": "ep0-r6-s09",
+   "surface": "card",
+   "kind": "table",
+   "start": 146.233,
+   "end": 148.067,
+   "row": "ep0-r6",
+   "frames": 55
+  },
+  {
+   "id": "ep0-r6-s10",
+   "surface": "live",
+   "kind": "terminal",
+   "start": 148.067,
+   "end": 149.0,
+   "row": "ep0-r6",
+   "frames": 28
+  },
+  {
+   "id": "ep0-r6-b-s01",
+   "surface": "live",
+   "kind": "terminal",
+   "start": 149.0,
+   "end": 157.267,
+   "row": "ep0-r6-b",
+   "frames": 248
+  },
+  {
+   "id": "ep0-r7-s01",
+   "surface": "live",
+   "kind": "terminal",
+   "start": 157.267,
+   "end": 161.333,
+   "row": "ep0-r7",
+   "frames": 122
+  },
+  {
+   "id": "ep0-r7-s02",
+   "surface": "card",
+   "kind": "table",
+   "start": 161.333,
+   "end": 163.1,
+   "row": "ep0-r7",
+   "frames": 53
+  },
+  {
+   "id": "ep0-r7-s03",
+   "surface": "card",
+   "kind": "table",
+   "start": 163.1,
+   "end": 166.367,
+   "row": "ep0-r7",
+   "frames": 98
+  },
+  {
+   "id": "ep0-r7-s04",
+   "surface": "card",
+   "kind": "table",
+   "start": 166.367,
+   "end": 167.767,
+   "row": "ep0-r7",
+   "frames": 42
+  },
+  {
+   "id": "ep0-r7-s05",
+   "surface": "card",
+   "kind": "table",
+   "start": 167.767,
+   "end": 169.567,
+   "row": "ep0-r7",
+   "frames": 54
+  },
+  {
+   "id": "ep0-r7-s06",
+   "surface": "card",
+   "kind": "table",
+   "start": 169.567,
+   "end": 171.967,
+   "row": "ep0-r7",
+   "frames": 72
+  },
+  {
+   "id": "ep0-r7-s07",
+   "surface": "card",
+   "kind": "table",
+   "start": 171.967,
+   "end": 174.367,
+   "row": "ep0-r7",
+   "frames": 72
+  },
+  {
+   "id": "ep0-r-limits-s01",
+   "surface": "card",
+   "kind": "table",
+   "start": 174.367,
+   "end": 177.267,
+   "row": "ep0-r-limits",
+   "frames": 87
+  },
+  {
+   "id": "ep0-r-limits-s02",
+   "surface": "card",
+   "kind": "table",
+   "start": 177.267,
+   "end": 180.167,
+   "row": "ep0-r-limits",
+   "frames": 87
+  },
+  {
+   "id": "ep0-r-limits-s03",
+   "surface": "card",
+   "kind": "table",
+   "start": 180.167,
+   "end": 183.067,
+   "row": "ep0-r-limits",
+   "frames": 87
+  },
+  {
+   "id": "ep0-r-limits-s04",
+   "surface": "card",
+   "kind": "table",
+   "start": 183.067,
+   "end": 186.033,
+   "row": "ep0-r-limits",
+   "frames": 89
+  },
+  {
+   "id": "ep0-r8-s01",
+   "surface": "gap",
+   "kind": "gap",
+   "start": 186.033,
+   "end": 194.033,
+   "row": "ep0-r8",
+   "frames": 240
+  },
+  {
+   "id": "ep0-r8-s02",
+   "surface": "card",
+   "kind": "table",
+   "start": 194.033,
+   "end": 197.433,
+   "row": "ep0-r8",
+   "frames": 102
+  },
+  {
+   "id": "ep0-r8-s03",
+   "surface": "live",
+   "kind": "table",
+   "start": 197.433,
+   "end": 200.833,
+   "row": "ep0-r8",
+   "frames": 102
+  },
+  {
+   "id": "ep0-r8-s04",
+   "surface": "card",
+   "kind": "terminal",
+   "start": 200.833,
+   "end": 202.7,
+   "row": "ep0-r8",
+   "frames": 56
+  }
+ ],
+ "by_id": {
+  "ep0-r4-s01": {
+   "id": "ep0-r4-s01",
+   "t": 53.533,
+   "kind": "table",
+   "drawn": "true | THE BAR · THE EIGHT TALKS · FROM THE SOURCE · DEF CON / BLACK HAT 2022-2025 | المصادر | تمان محاضرات | false | table | # | المحاضرة | المتحدث | المؤتمر | السنة | 01 | Browser-Powered Desync Attacks | James Kettle | Black Hat USA | 2022 | 02 | mTLS | Michael Stepankin | Black Hat / DC31 | 2023 | 03 | Smashing the state machine | James Kettle | DEF CON 31 | 2023 | 04 | Listen to the whispers | James Kettle | Black Hat USA | 2024 | 05 | Confusion Attacks | Orange Tsai | Black Hat USA | 2024 | 06 | OH-MY-DC | Aviad Hahami | DEF CON 32 | 2024 | 07 | Passkeys Pwned | Singh, Lin, Seetoh | DEF CON 33 | 2025 | 08 | Escaping the Privacy Sandbox | Eugene Lim | DEF CON 33 | 2025",
+   "file": "/downloads/ep0s-b4-talks-r3.png"
+  },
+  "ep0-r4-s02": {
+   "id": "ep0-r4-s02",
+   "t": 56.2,
+   "kind": "table",
+   "drawn": "true | THE BAR · THE EIGHT TALKS · FROM THE SOURCE · DEF CON / BLACK HAT 2022-2025 | المصادر | تمان محاضرات | false | table | # | المحاضرة | المتحدث | المؤتمر | السنة | 01 | Browser-Powered Desync Attacks | James Kettle | Black Hat USA | 2022 | 02 | mTLS | Michael Stepankin | Black Hat / DC31 | 2023 | 03 | Smashing the state machine | James Kettle | DEF CON 31 | 2023 | 04 | Listen to the whispers | James Kettle | Black Hat USA | 2024 | 05 | Confusion Attacks | Orange Tsai | Black Hat USA | 2024 | 06 | OH-MY-DC | Aviad Hahami | DEF CON 32 | 2024 | 07 | Passkeys Pwned | Singh, Lin, Seetoh | DEF CON 33 | 2025 | 08 | Escaping the Privacy Sandbox | Eugene Lim | DEF CON 33 | 2025",
+   "file": "/downloads/ep0s-b4-talks-r6.png"
+  },
+  "ep0-r4-s03": {
+   "id": "ep0-r4-s03",
+   "t": 58.867,
+   "kind": "table",
+   "drawn": "true | THE BAR · THE EIGHT TALKS · FROM THE SOURCE · DEF CON / BLACK HAT 2022-2025 | المصادر | تمان محاضرات | false | table | # | المحاضرة | المتحدث | المؤتمر | السنة | 01 | Browser-Powered Desync Attacks | James Kettle | Black Hat USA | 2022 | 02 | mTLS | Michael Stepankin | Black Hat / DC31 | 2023 | 03 | Smashing the state machine | James Kettle | DEF CON 31 | 2023 | 04 | Listen to the whispers | James Kettle | Black Hat USA | 2024 | 05 | Confusion Attacks | Orange Tsai | Black Hat USA | 2024 | 06 | OH-MY-DC | Aviad Hahami | DEF CON 32 | 2024 | 07 | Passkeys Pwned | Singh, Lin, Seetoh | DEF CON 33 | 2025 | 08 | Escaping the Privacy Sandbox | Eugene Lim | DEF CON 33 | 2025",
+   "file": "/downloads/ep0s-b4-talks-r0.png"
+  },
+  "ep0-r4-b-s02": {
+   "id": "ep0-r4-b-s02",
+   "t": 81.033,
+   "kind": "table",
+   "drawn": "THE BAR · 10 HABITS FROM 8 TALKS · DEF CON / BLACK HAT 2022-2025 | المعيار | عشر عادات | مقروءة من سلايدات وورق المحاضرات، من المصدر نفسه. كل حلقة بتتحاكم على دول، مش على الموضوع. | false | table | # | العادة | المصدر | 01 | 03 | 01 | أصغر سؤال تقدر تختبره، ورقم واضح يعتبر إجابة | Kettle · Whispers | 02 | قول ليه الهدف يستاهل وقتك قبل ما تصطاد | Orange Tsai · Confusion | 03 | اقرا التنفيذ: مكوّنين، كل واحد صح، وبيختلفوا | Orange Tsai · Confusion | 04 | حوّل المشكلة لمعادلة، واهجم على متغير واحد | Kettle · Whispers | 05 | افصل detect / confirm / explore | Kettle · Desync",
+   "file": "/downloads/ep0s-b5-habits1-2.png"
+  },
+  "ep0-r4-b-s03": {
+   "id": "ep0-r4-b-s03",
+   "t": 83.767,
+   "kind": "table",
+   "drawn": "THE BAR · 10 HABITS FROM 8 TALKS · DEF CON / BLACK HAT 2022-2025 | المعيار | عشر عادات | مقروءة من سلايدات وورق المحاضرات، من المصدر نفسه. كل حلقة بتتحاكم على دول، مش على الموضوع. | false | table | # | العادة | المصدر | 01 | 03 | 01 | أصغر سؤال تقدر تختبره، ورقم واضح يعتبر إجابة | Kettle · Whispers | 02 | قول ليه الهدف يستاهل وقتك قبل ما تصطاد | Orange Tsai · Confusion | 03 | اقرا التنفيذ: مكوّنين، كل واحد صح، وبيختلفوا | Orange Tsai · Confusion | 04 | حوّل المشكلة لمعادلة، واهجم على متغير واحد | Kettle · Whispers | 05 | افصل detect / confirm / explore | Kettle · Desync",
+   "file": "/downloads/ep0s-b5-habits1-3.png"
+  },
+  "ep0-r4-b-s04": {
+   "id": "ep0-r4-b-s04",
+   "t": 86.5,
+   "kind": "table",
+   "drawn": "THE BAR · 10 HABITS FROM 8 TALKS · DEF CON / BLACK HAT 2022-2025 | المعيار | عشر عادات | مقروءة من سلايدات وورق المحاضرات، من المصدر نفسه. كل حلقة بتتحاكم على دول، مش على الموضوع. | false | table | # | العادة | المصدر | 06 | 07 | 06 | متقولش حاجة مش قادر تشرحها | Kettle · Race conditions | 07 | افتراض واحد في كل فصل، وكل فصل يقفل بدرس | Stepankin · mTLS | 08 | سمّي مرتكز الثقة، وبعدها هاجم شدتك انت | Passkeys Pwned | 09 | اقفل بالحدود، ومين يكمل | Privacy Sandbox | 10 | انشر اللي يخلي حد يتأكد منك | Whispers · Confusion",
+   "file": "/downloads/ep0s-b5-habits2-2.png"
+  },
+  "ep0-r4-b-s05": {
+   "id": "ep0-r4-b-s05",
+   "t": 89.233,
+   "kind": "table",
+   "drawn": "THE BAR · 10 HABITS FROM 8 TALKS · DEF CON / BLACK HAT 2022-2025 | المعيار | عشر عادات | مقروءة من سلايدات وورق المحاضرات، من المصدر نفسه. كل حلقة بتتحاكم على دول، مش على الموضوع. | false | table | # | العادة | المصدر | 06 | 07 | 06 | متقولش حاجة مش قادر تشرحها | Kettle · Race conditions | 07 | افتراض واحد في كل فصل، وكل فصل يقفل بدرس | Stepankin · mTLS | 08 | سمّي مرتكز الثقة، وبعدها هاجم شدتك انت | Passkeys Pwned | 09 | اقفل بالحدود، ومين يكمل | Privacy Sandbox | 10 | انشر اللي يخلي حد يتأكد منك | Whispers · Confusion",
+   "file": "/downloads/ep0s-b5-habits2-3.png"
+  },
+  "ep0-r4-c-s01": {
+   "id": "ep0-r4-c-s01",
+   "t": 91.967,
+   "kind": "table",
+   "drawn": "THE BAR · 10 HABITS FROM 8 TALKS · DEF CON / BLACK HAT 2022-2025 | المعيار | عشر عادات | مقروءة من سلايدات وورق المحاضرات، من المصدر نفسه. كل حلقة بتتحاكم على دول، مش على الموضوع. | false | table | # | العادة | المصدر | 03 | 01 | أصغر سؤال تقدر تختبره، ورقم واضح يعتبر إجابة | Kettle · Whispers | 02 | قول ليه الهدف يستاهل وقتك قبل ما تصطاد | Orange Tsai · Confusion | 03 | اقرا التنفيذ: مكوّنين، كل واحد صح، وبيختلفوا | Orange Tsai · Confusion | 04 | حوّل المشكلة لمعادلة، واهجم على متغير واحد | Kettle · Whispers | 05 | افصل detect / confirm / explore | Kettle · Desync",
+   "file": "/downloads/ep0s-b4-habits-argued.png"
+  },
+  "ep0-r5-b-s01": {
+   "id": "ep0-r5-b-s01",
+   "t": 113.633,
+   "kind": "terminal",
+   "drawn": "lab:~/security-lab$ curl -s -D - -o /dev/null -H 'x-lab-build: vuln' 'localhost:3000/go?next=//evil.example'",
+   "file": null
+  },
+  "ep0-r5-b-s02": {
+   "id": "ep0-r5-b-s02",
+   "t": 115.633,
+   "kind": "terminal",
+   "drawn": "lab:~/security-lab$ curl -s -D - -o /dev/null -H 'x-lab-build: vuln' 'localhost:3000/go?next=//evil.example'",
+   "file": null
+  },
+  "ep0-r6-s01": {
+   "id": "ep0-r6-s01",
+   "t": 129.967,
+   "kind": "table",
+   "drawn": "WHAT THIS SERIES CANNOT DO · 1 | الحدود | <span class=\"ls\">مش هتطلعلك <span class=\"hl\">primitive</span> جديد</span> | <span class=\"ls\">زي single-packet attack.</span> <span class=\"ls\">الحلقة اللي بتوعد بده بتوعد بحاجة مش عندها.</span>",
+   "file": "/downloads/ep0s-b6-lim1-1.png"
+  },
+  "ep0-r6-s02": {
+   "id": "ep0-r6-s02",
+   "t": 131.967,
+   "kind": "table",
+   "drawn": "WHAT THIS SERIES CANNOT DO · 1 | الحدود | <span class=\"ls\">مش هتطلعلك <span class=\"hl\">primitive</span> جديد</span> | <span class=\"ls\">زي single-packet attack.</span> <span class=\"ls\">الحلقة اللي بتوعد بده بتوعد بحاجة مش عندها.</span>",
+   "file": "/downloads/ep0s-b6-lim1-2.png"
+  },
+  "ep0-r6-s03": {
+   "id": "ep0-r6-s03",
+   "t": 133.967,
+   "kind": "table",
+   "drawn": "WHAT THIS SERIES CANNOT DO · 1 | الحدود | <span class=\"ls\">مش هتطلعلك <span class=\"hl\">primitive</span> جديد</span> | <span class=\"ls\">زي single-packet attack.</span> <span class=\"ls\">الحلقة اللي بتوعد بده بتوعد بحاجة مش عندها.</span>",
+   "file": "/downloads/ep0s-b6-lim1-3.png"
+  },
+  "ep0-r6-s04": {
+   "id": "ep0-r6-s04",
+   "t": 135.967,
+   "kind": "table",
+   "drawn": "WHAT THIS SERIES CANNOT DO · 2 | الحدود | <span class=\"ls\">مش هتعوض سنين<br>على codebase واحد</span> | <span class=\"ls\">اللي بيطلع من الحلقة عادة، والخبرة بتيجي من الشغل نفسه.</span>",
+   "file": "/downloads/ep0s-b6-lim2-1.png"
+  },
+  "ep0-r6-s05": {
+   "id": "ep0-r6-s05",
+   "t": 138.167,
+   "kind": "table",
+   "drawn": "WHAT THIS SERIES CANNOT DO · 2 | الحدود | <span class=\"ls\">مش هتعوض سنين<br>على codebase واحد</span> | <span class=\"ls\">اللي بيطلع من الحلقة عادة، والخبرة بتيجي من الشغل نفسه.</span>",
+   "file": "/downloads/ep0s-b6-lim2-2.png"
+  },
+  "ep0-r6-s06": {
+   "id": "ep0-r6-s06",
+   "t": 140.367,
+   "kind": "table",
+   "drawn": "WHAT THIS SERIES CANNOT DO · 3 | الحدود | <span class=\"ls\">مش هتعلمك تفاوض<br>مع <span class=\"hl\">vendor</span></span> | <span class=\"ls\">من غير إفصاح حقيقي.</span>",
+   "file": "/downloads/ep0s-b6-lim2b-1.png"
+  },
+  "ep0-r6-s07": {
+   "id": "ep0-r6-s07",
+   "t": 142.567,
+   "kind": "table",
+   "drawn": "WHAT IT PLANTS | اللي بتزرعه | <span class=\"ls\">عادات تخلي الشغل ده</span><br><span class=\"ls\"><span class=\"hl\">منتج</span> مش شهادة</span> | <span class=\"ls\">حاجة واحدة، ومن أول حلقة.</span>",
+   "file": "/downloads/ep0s-b6-lim3-1.png"
+  },
+  "ep0-r6-s08": {
+   "id": "ep0-r6-s08",
+   "t": 144.4,
+   "kind": "table",
+   "drawn": "WHAT IT PLANTS | اللي بتزرعه | <span class=\"ls\">عادات تخلي الشغل ده</span><br><span class=\"ls\"><span class=\"hl\">منتج</span> مش شهادة</span> | <span class=\"ls\">حاجة واحدة، ومن أول حلقة.</span>",
+   "file": "/downloads/ep0s-b6-lim3-2.png"
+  },
+  "ep0-r6-s09": {
+   "id": "ep0-r6-s09",
+   "t": 146.233,
+   "kind": "table",
+   "drawn": "WHAT IT PLANTS | اللي بتزرعه | <span class=\"ls\">عادات تخلي الشغل ده</span><br><span class=\"ls\"><span class=\"hl\">منتج</span> مش شهادة</span> | <span class=\"ls\">حاجة واحدة، ومن أول حلقة.</span>",
+   "file": "/downloads/ep0s-b6-lim3-3.png"
+  },
+  "ep0-r7-s02": {
+   "id": "ep0-r7-s02",
+   "t": 161.333,
+   "kind": "table",
+   "drawn": "true | THE GATE · FOUR SENTENCES | بوابة الأربع جمل | الحلقة ما خلصتش غير بأربع جمل | nums | 1 | السطر | فين بالظبط في الكود، مكوّن واحد، مش فئة من الثغرات | 2 | الكنترول | الريكوست العادي اللي عدّى قبل الهجوم، في النسختين | 3 | اللي ما اختبرتوش | الحدود اللي وقفت عندها، بصوت عالي | 4 | اللي بعده | الخطوة الجاية، والسؤال اللي الحلقة الجاية بتجاوبه",
+   "file": "/downloads/ep0s-b7-gate-1.png"
+  },
+  "ep0-r7-s03": {
+   "id": "ep0-r7-s03",
+   "t": 163.1,
+   "kind": "table",
+   "drawn": "true | THE GATE · FOUR SENTENCES | بوابة الأربع جمل | الحلقة ما خلصتش غير بأربع جمل | nums | 1 | السطر | فين بالظبط في الكود، مكوّن واحد، مش فئة من الثغرات | 2 | الكنترول | الريكوست العادي اللي عدّى قبل الهجوم، في النسختين | 3 | اللي ما اختبرتوش | الحدود اللي وقفت عندها، بصوت عالي | 4 | اللي بعده | الخطوة الجاية، والسؤال اللي الحلقة الجاية بتجاوبه",
+   "file": "/downloads/ep0s-b7-gate-2.png"
+  },
+  "ep0-r7-s04": {
+   "id": "ep0-r7-s04",
+   "t": 166.367,
+   "kind": "table",
+   "drawn": "true | THE GATE · FOUR SENTENCES | بوابة الأربع جمل | الحلقة ما خلصتش غير بأربع جمل | nums | 1 | السطر | فين بالظبط في الكود، مكوّن واحد، مش فئة من الثغرات | 2 | الكنترول | الريكوست العادي اللي عدّى قبل الهجوم، في النسختين | 3 | اللي ما اختبرتوش | الحدود اللي وقفت عندها، بصوت عالي | 4 | اللي بعده | الخطوة الجاية، والسؤال اللي الحلقة الجاية بتجاوبه",
+   "file": "/downloads/ep0s-b7-gate-3.png"
+  },
+  "ep0-r7-s05": {
+   "id": "ep0-r7-s05",
+   "t": 167.767,
+   "kind": "table",
+   "drawn": "true | THE GATE · FOUR SENTENCES | بوابة الأربع جمل | الحلقة ما خلصتش غير بأربع جمل | nums | 1 | السطر | فين بالظبط في الكود، مكوّن واحد، مش فئة من الثغرات | 2 | الكنترول | الريكوست العادي اللي عدّى قبل الهجوم، في النسختين | 3 | اللي ما اختبرتوش | الحدود اللي وقفت عندها، بصوت عالي | 4 | اللي بعده | الخطوة الجاية، والسؤال اللي الحلقة الجاية بتجاوبه",
+   "file": "/downloads/ep0s-b7-gate-4.png"
+  },
+  "ep0-r7-s06": {
+   "id": "ep0-r7-s06",
+   "t": 169.567,
+   "kind": "table",
+   "drawn": "THE GATE · FOUR SENTENCES | بوابة الأربع جمل | <span class=\"ls\">الحلقة ما خلصتش</span> | <span class=\"ls\">لو الأربعة دول مش موجودين: السطر، والكنترول، واللي ما اختبرتوش، واللي بعده.</span><br><span class=\"ls\">أربع جمل، مش تلخيص.</span> | NILESHOP · SECURITY LAB",
+   "file": "/downloads/ep0s-b7-gateend-1.png"
+  },
+  "ep0-r7-s07": {
+   "id": "ep0-r7-s07",
+   "t": 171.967,
+   "kind": "table",
+   "drawn": "THE GATE · FOUR SENTENCES | بوابة الأربع جمل | <span class=\"ls\">الحلقة ما خلصتش</span> | <span class=\"ls\">لو الأربعة دول مش موجودين: السطر، والكنترول، واللي ما اختبرتوش، واللي بعده.</span><br><span class=\"ls\">أربع جمل، مش تلخيص.</span> | NILESHOP · SECURITY LAB",
+   "file": "/downloads/ep0s-b7-gateend-3.png"
+  },
+  "ep0-r-limits-s01": {
+   "id": "ep0-r-limits-s01",
+   "t": 174.367,
+   "kind": "table",
+   "drawn": "true | THE LIMITS · WHAT THIS EPISODE DID NOT TEST | الحدود | اللي ما اتختبرش | false | table | # | 01 | بناء واحد لكل محطة، وشكل مدخل واحد لكل تجاوز | 02 | مفيش تجربة parser كاملة على متصفح حقيقي | 03 | كله على localhost",
+   "file": "/downloads/ep0s-limits1d.png"
+  },
+  "ep0-r-limits-s02": {
+   "id": "ep0-r-limits-s02",
+   "t": 177.267,
+   "kind": "table",
+   "drawn": "true | THE LIMITS · WHAT THIS EPISODE DID NOT TEST | الحدود | اللي ما اتختبرش | false | table | # | 01 | 01 | بناء واحد لكل محطة، وشكل مدخل واحد لكل تجاوز | 02 | مفيش تجربة parser كاملة على متصفح حقيقي | 03 | كله على localhost",
+   "file": "/downloads/ep0s-limits2d.png"
+  },
+  "ep0-r-limits-s03": {
+   "id": "ep0-r-limits-s03",
+   "t": 180.167,
+   "kind": "table",
+   "drawn": "true | THE LIMITS · WHAT THIS EPISODE DID NOT TEST | الحدود | اللي ما اتختبرش | false | table | # | 02 | 01 | بناء واحد لكل محطة، وشكل مدخل واحد لكل تجاوز | 02 | مفيش تجربة parser كاملة على متصفح حقيقي | 03 | كله على localhost",
+   "file": "/downloads/ep0s-limits3d.png"
+  },
+  "ep0-r-limits-s04": {
+   "id": "ep0-r-limits-s04",
+   "t": 183.067,
+   "kind": "table",
+   "drawn": "true | THE LIMITS · WHAT THIS EPISODE DID NOT TEST | الحدود | اللي ما اتختبرش | false | table | # | 03 | 01 | بناء واحد لكل محطة، وشكل مدخل واحد لكل تجاوز | 02 | مفيش تجربة parser كاملة على متصفح حقيقي | 03 | كله على localhost",
+   "file": "/downloads/ep0s-limits4d.png"
+  },
+  "ep0-r8-s02": {
+   "id": "ep0-r8-s02",
+   "t": 194.033,
+   "kind": "table",
+   "drawn": "THE GATE · FOUR SENTENCES | بوابة الأربع جمل | <span class=\"ls\">الحلقة ما خلصتش</span> | <span class=\"ls\">لو الأربعة دول مش موجودين: السطر، والكنترول، واللي ما اختبرتوش، واللي بعده.</span><br><span class=\"ls\">أربع جمل، مش تلخيص.</span> | NILESHOP · SECURITY LAB",
+   "file": "/downloads/ep0s-b7-gateend-3.png"
+  },
+  "ep0-r5-b-s03": {
+   "id": "ep0-r5-b-s03",
+   "t": 117.633,
+   "kind": "table",
+   "drawn": "lab:~/security-lab$ curl -s -D - -o /dev/null -H 'x-lab-build: vuln' 'localhost:3000/go?next=//evil.example'",
+   "source": "the take's own command record (command-records/1, row ep0-r5-b); the states sit inside the motion take, so the picture is the terminal running that command"
+  },
+  "ep0-r5-b-s04": {
+   "id": "ep0-r5-b-s04",
+   "t": 121.133,
+   "kind": "table",
+   "drawn": "lab:~/security-lab$ curl -s -D - -o /dev/null -H 'x-lab-build: vuln' 'localhost:3000/go?next=//evil.example'",
+   "source": "the take's own command record (command-records/1, row ep0-r5-b); the states sit inside the motion take, so the picture is the terminal running that command"
+  },
+  "ep0-r5-b-s05": {
+   "id": "ep0-r5-b-s05",
+   "t": 124.633,
+   "kind": "table",
+   "drawn": "lab:~/security-lab$ curl -s -D - -o /dev/null -H 'x-lab-build: vuln' 'localhost:3000/go?next=//evil.example'",
+   "source": "the take's own command record (command-records/1, row ep0-r5-b); the states sit inside the motion take, so the picture is the terminal running that command"
+  },
+  "ep0-r5-b-s06": {
+   "id": "ep0-r5-b-s06",
+   "t": 128.133,
+   "kind": "table",
+   "drawn": "lab:~/security-lab$ curl -s -D - -o /dev/null -H 'x-lab-build: vuln' 'localhost:3000/go?next=//evil.example'",
+   "source": "the take's own command record (command-records/1, row ep0-r5-b); the states sit inside the motion take, so the picture is the terminal running that command"
+  },
+  "ep0-r1-s03": {
+   "id": "ep0-r1-s03",
+   "t": 2.133,
+   "kind": "table",
+   "drawn": "EP 0 | الحلقة صفر | ريكوست واحد،<br>مرتين | نفس الريكوست، ونفس التطبيق، ونفس السطر في الكود.<br>الحاجة الوحيدة اللي بتتغير هي النسخة اللي شغالة.<br><br>والعادة اللي الحلقة دي بتوريك إياها،<br>وكل حلقة بعدها هتتحاكم بيها: <span style=\"color:#ffd166\">سمّي اللي ما اختبرتوش</span>. | NILESHOP · SECURITY LAB",
+   "file": "/downloads/ep0s-b0-open-3.png",
+   "source": "card-orig.html?n=open&r=2, matched to this still at r=1.0000"
+  }
+ }
+}
