@@ -12,10 +12,14 @@ scripts that do the cutting.
   `ep8-b2-l2`, each frame-exact against its delivered twin with the delivered audio copied
   (486 / 691 / 558 frames; 16.200 / 23.033 / 18.600 s). `ep8-b6-attack-l1` is not re-cut: it is
   the first 18.84 s of the card row `ep8-b6-attack`, so it is a rebuild, not a re-cut.
-- **ep8 cards: not re-rendered.** The 20 card rows are still the old pictures - a frame at 7.6 s
-  of the fix-tree row is md5-identical to the delivered one (`e444e04c6b6afc8380a4d0ce93e5a3ae`)
-  and the longest vertical ink run in it is 58 px, so the series furniture (rail, lower_rule) is
-  absent. The card page carries the markup; nothing was re-rendered from it.
+- **ep8 cards: they carry the series furniture, and an earlier note in this file said otherwise.**
+  Measured with the gate's own `probe.shape_signals` (live-gate 1.2.32) on five fix-tree card rows
+  at 60 per cent of each row: `rail=True lower_rule=True amber_lower=0.000` on all five, and the
+  delivered frames measure the same. The rules sit at y=86 (8.0 per cent) and y=842 (78.0 per cent),
+  full width, which is the page's `.rail` and `.lower-rule`. The earlier "no rail, no lower_rule"
+  came from measuring a vertical ink run and calling it the furniture; the rail is horizontal. So
+  the card re-render is not needed for the furniture. `amber_lower` is 0.0 everywhere, which is the
+  separate open question about the gate's third shape signal, not a defect in the cards.
 - **Frames payload: rebuilt, `payload_version` 4.** 211 frames, each carrying the renderer's drawn
   record (`{tokens:[{t, where, ...}]}`) instead of the drawn text. The old shape crashed the
   gate's placeholders check.

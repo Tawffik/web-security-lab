@@ -5523,3 +5523,28 @@ line in the payload is attributable and none of it is unattributed.
 NOT DONE, in the ruled order: the card re-render on the series page (rail and lower_rule, no
 amber), ep8-b6-attack-l1 rebuilt and cut, one assembly, one gate. The gate was NOT re-run tonight
 because a sheet for a master whose cards are still the old pictures would have to be superseded.
+
+## 21:22 CORRECTION, and it removes the card re-render from the critical path
+
+I told main at 16:06 that the ep8 cards carry no rail and no lower_rule. That was wrong. I measured
+a VERTICAL ink run (longest 58 px) and concluded the furniture was absent; the series rail is a
+HORIZONTAL hairline. Measured now with the gate's own function, probe.shape_signals from the pinned
+1.2.32, on five fix-tree card rows at 60 per cent of each row:
+
+  ep8-card-target          rail=True lower_rule=True amber_lower=0.000
+  ep8-card-question        rail=True lower_rule=True amber_lower=0.000
+  ep8-card-two-readers     rail=True lower_rule=True amber_lower=0.000
+  ep8-card-not-tested      rail=True lower_rule=True amber_lower=0.000
+  ep8-card-control-station rail=True lower_rule=True amber_lower=0.000
+
+and the delivered frame measures identically. The rules are at y=86 (8.0 per cent) and y=842
+(78.0 per cent), full width, which is exactly the page's .rail (top:8.0%) and .lower-rule
+(top:78.0%). The page's own comment calls it "a hairline rail", horizontal, and the gate's
+definition agrees: rail is a rule in the 2-16 per cent band of the frame height.
+
+So the 10:37 reading of rail=False lower_rule=False was true of the frames sampled then and is not
+true of the rows in the fix tree today. The card re-render is NOT needed for the furniture, and the
+order collapses to: ep8-b6-attack-l1 rebuilt, one assembly, one gate.
+
+The amber signal is still 0.0 on every card, which is the separate open question and not a defect
+in the cards.
