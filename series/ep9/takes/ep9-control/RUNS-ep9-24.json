@@ -200,5 +200,166 @@
     "consequence_for_these_rows": "11.5 to 13 ch/s is the band for the long ep9 narration lines. A 20 to 40 character clause runs at 13.4 to 14.9 ch/s, and measuring a short clause with the long-line band overstates it by about 1.5 s per state, which is how a row that fits gets called tight and a row that does not fit gets called fine."
   },
   "row_length_requirement": "at least 15.6 s, so the search JSON is on screen while it is named (approved by main, 16 Dec 00:51)",
-  "status": "copy approved as written, not yet voiced"
+  "status": "copy approved as written, not yet voiced",
+  "voiced": {
+    "wav": "/downloads/speech-20261215-225235-a4acd944.wav",
+    "duration_s": 12.52,
+    "median_f0_hz": 124.4,
+    "cosine_note": "mean long-term-spectrum cosine 0.9716 against the ep1 known-good set, inside the 0.9416-0.9766 band",
+    "transcription": "every run transcribed on its own, all in Arabic; the eight runs read والكنترول / مسار مش موجود / 404 في النسختين / والنسخة الاحتياطية اتشالت / والهيدر مش موجود / وrobots مش بيخفي حاجة / والبحث / بيرجع صفر",
+    "runs": [
+      {
+        "i": 1,
+        "start": 0.264,
+        "len": 0.729,
+        "text": "والكنترول"
+      },
+      {
+        "i": 2,
+        "start": 1.411,
+        "len": 1.025,
+        "text": "مسار مش موجود"
+      },
+      {
+        "i": 3,
+        "start": 2.744,
+        "len": 1.488,
+        "text": "404 في النسختين"
+      },
+      {
+        "i": 4,
+        "start": 5.142,
+        "len": 1.333,
+        "text": "والنسخة الاحتياطية اتشالت"
+      },
+      {
+        "i": 5,
+        "start": 6.864,
+        "len": 0.984,
+        "text": "والهيدر مش موجود"
+      },
+      {
+        "i": 6,
+        "start": 8.541,
+        "len": 1.46,
+        "text": "وrobots مش بيخفي حاجة"
+      },
+      {
+        "i": 7,
+        "start": 10.464,
+        "len": 0.511,
+        "text": "والبحث"
+      },
+      {
+        "i": 8,
+        "start": 11.317,
+        "len": 0.811,
+        "text": "بيرجع صفر"
+      }
+    ]
+  },
+  "fit_per_state": [
+    {
+      "state": 1,
+      "runs": "1-2",
+      "span_with_internal_gap_s": 2.172,
+      "window_s": 1.78,
+      "over_s": 0.392,
+      "butted_s": 1.754,
+      "spare_if_butted_s": 0.026,
+      "verdict": "over as rendered by 0.392 s; butted it fits by 26 ms, which is under one frame"
+    },
+    {
+      "state": 2,
+      "runs": "3",
+      "span_s": 1.488,
+      "window_s": 1.686,
+      "spare_s": 0.198,
+      "verdict": "fits"
+    },
+    {
+      "state": 3,
+      "runs": "4",
+      "span_s": 1.333,
+      "window_s": 1.651,
+      "spare_s": 0.318,
+      "verdict": "fits"
+    },
+    {
+      "state": 4,
+      "runs": "5",
+      "span_s": 0.984,
+      "window_s": 1.324,
+      "spare_s": 0.34,
+      "verdict": "fits"
+    },
+    {
+      "state": 5,
+      "runs": "6-8",
+      "span_with_internal_gaps_s": 3.587,
+      "window_s": 3.6,
+      "spare_s": 0.013,
+      "butted_s": 2.782,
+      "spare_if_butted_s": 0.818,
+      "verdict": "fits by 13 ms with its internal pauses, by 0.818 s butted"
+    }
+  ],
+  "measured_finding": "row 24 fits everywhere except state 1, and there only because of the 0.419 s pause inside it: 2.172 s spanned against 1.780 s of window. Butted it is 1.754 s and fits by 26 ms, which is a quarter of a frame of margin and worth naming rather than celebrating. The digits are why these clauses run longer than their character counts suggest: 404 is spoken as words, so \"404 في النسختين\" is 1.488 s for 15 characters and \"بيرجع 404\" is 1.352 s for 9.",
+  "manifest_entries": {
+    "note": "ready to merge, same two unknowns as row 18: part/idx, and whether span means the file duration (12.520 s) or the speech from the first run start to the last run end (11.864 s).",
+    "voice_manifest": {
+      "id": "ep9-b10-l4b",
+      "wav": "/downloads/speech-20261215-225235-a4acd944.wav",
+      "chars": 121,
+      "dur": 12.52
+    },
+    "runs_manifest": {
+      "ep9-b10-l4b": {
+        "span": 12.52,
+        "span_speech": 11.864,
+        "runs": [
+          {
+            "i": 1,
+            "start": 0.264,
+            "len": 0.729
+          },
+          {
+            "i": 2,
+            "start": 1.411,
+            "len": 1.025
+          },
+          {
+            "i": 3,
+            "start": 2.744,
+            "len": 1.488
+          },
+          {
+            "i": 4,
+            "start": 5.142,
+            "len": 1.333
+          },
+          {
+            "i": 5,
+            "start": 6.864,
+            "len": 0.984
+          },
+          {
+            "i": 6,
+            "start": 8.541,
+            "len": 1.46
+          },
+          {
+            "i": 7,
+            "start": 10.464,
+            "len": 0.511
+          },
+          {
+            "i": 8,
+            "start": 11.317,
+            "len": 0.811
+          }
+        ]
+      }
+    }
+  }
 }

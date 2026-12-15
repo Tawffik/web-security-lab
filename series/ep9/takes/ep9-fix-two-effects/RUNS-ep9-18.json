@@ -147,5 +147,105 @@
     ],
     "status": "approved, not yet voiced. Three states. State 1 needs 14.0 ch/s and the voice does 13.4 to 14.9 on a clause this length, so it lands within about a tenth of a second of the window edge either way.",
     "proposed_line_id": "ep9-b8-l2b"
+  },
+  "voiced": {
+    "wav": "/downloads/speech-20261215-225229-d7df17dc.wav",
+    "duration_s": 6.52,
+    "median_f0_hz": 118.8,
+    "cosine_note": "mean long-term-spectrum cosine 0.9638 against the ep1 known-good set, inside the 0.9416-0.9766 band those files occupy among themselves under one fixed method",
+    "transcription": "every run transcribed on its own, twelve jobs across both rows, all in Arabic; the four row-18 runs read الفيكس / نفس الريكوست / بيرجع 404 / والهيدر مش موجود",
+    "runs": [
+      {
+        "i": 1,
+        "start": 0.221,
+        "len": 0.522,
+        "text": "الفيكس"
+      },
+      {
+        "i": 2,
+        "start": 1.516,
+        "len": 0.775,
+        "text": "نفس الريكوست"
+      },
+      {
+        "i": 3,
+        "start": 3.032,
+        "len": 1.352,
+        "text": "بيرجع 404"
+      },
+      {
+        "i": 4,
+        "start": 4.982,
+        "len": 1.135,
+        "text": "والهيدر مش موجود"
+      }
+    ],
+    "render_note": "the render split the approved merged clause into two runs with a 0.773 s pause between them. The words are right; the pause is what does not fit."
+  },
+  "fit_per_state": [
+    {
+      "state": 1,
+      "runs": "1-2",
+      "span_with_internal_gap_s": 2.07,
+      "window_s": 1.433,
+      "over_s": 0.637,
+      "butted_s": 1.297,
+      "spare_if_butted_s": 0.136,
+      "verdict": "over as rendered, fits if the internal pause is dropped"
+    },
+    {
+      "state": 2,
+      "runs": "3",
+      "span_s": 1.352,
+      "window_s": 2.494,
+      "spare_s": 1.142,
+      "verdict": "fits"
+    },
+    {
+      "state": 3,
+      "runs": "4",
+      "span_s": 1.135,
+      "window_s": 1.323,
+      "spare_s": 0.188,
+      "verdict": "fits, but the words end 0.188 s before the 0 prints, so the claim arrives just ahead of its evidence"
+    }
+  ],
+  "measured_finding": "the only thing wrong with row 18 is the 0.773 s pause the render placed inside state 1. Butted, its two runs are 1.297 s against a 1.433 s window with 0.136 s to spare; spanned, they are 2.070 s and the 404 lands 0.637 s before the clause that names it finishes. Whether the builder can butt two runs inside one state, or whether the two runs become two states placed at 0.800 and about 1.35 s, is the lane call.",
+  "manifest_entries": {
+    "note": "ready to merge. Two things I will not guess: part/idx in the voice manifest, and whether the runs manifest span means the file duration or the speech from the first run start to the last run end (5.896 s here against a 6.520 s file). The wav path is the one I was sent and has to be copied to wherever the lane keeps voice audio, with the path updated.",
+    "voice_manifest": {
+      "id": "ep9-b8-l2b",
+      "wav": "/downloads/speech-20261215-225229-d7df17dc.wav",
+      "chars": 45,
+      "dur": 6.52
+    },
+    "runs_manifest": {
+      "ep9-b8-l2b": {
+        "span": 6.52,
+        "span_speech": 5.896,
+        "runs": [
+          {
+            "i": 1,
+            "start": 0.221,
+            "len": 0.522
+          },
+          {
+            "i": 2,
+            "start": 1.516,
+            "len": 0.775
+          },
+          {
+            "i": 3,
+            "start": 3.032,
+            "len": 1.352
+          },
+          {
+            "i": 4,
+            "start": 4.982,
+            "len": 1.135
+          }
+        ]
+      }
+    }
   }
 }
