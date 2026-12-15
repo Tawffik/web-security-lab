@@ -5548,3 +5548,34 @@ order collapses to: ep8-b6-attack-l1 rebuilt, one assembly, one gate.
 
 The amber signal is still 0.0 on every card, which is the separate open question and not a defect
 in the cards.
+
+## 21:23 the ep8 fix master is assembled from all 24 rows, and the gate is running on 1.2.37
+
+ep8-b6-attack-l1 REBUILT. It is the first 18.84 s of the card row ep8-b6-attack, so
+src/ep8_row13.py was re-run with KC_ROWS=out/rows-fix and KC_FRAMES=/tmp/frames13 (never into the
+delivered tree): ep8-b6-attack.mp4 699 frames / 23.300 s / audio 23.293 s, then cut to 566 frames,
+picture 18.866667 s, audio 18.858 s. Verified against the delivered twin: burst structure identical,
+7 of 7 bursts matched at offset 0, so the timeline is the same row and not merely the same length.
+shape_signals on a frame at 11.0 s: delivered rail=False lower_rule=False, re-cut rail=True
+lower_rule=True - the delivered row was painted before the page carried the series furniture, and the
+rebuild carries it. Audio is 18 ms longer than the delivered row's (one AAC frame); the picture is
+frame-exact.
+
+ASSEMBLY REFUSED ONCE, correctly, and the refusal found a bad record. assemble_ep8.py refused
+ep8-the-path at 16.200 s against the 16.277 s the last assembly recorded. 16.277 was never a
+measurement: the delivered row's video stream is 16.200 s and the re-cut is 16.200 s, 486 frames
+both. out/ep8.timeline.declared.json carried 16.277 as a copy of an older declaration, so the
+declared dur for that row is now 16.200 with a dur_note recording both measurements and the old
+value (backup out/ep8.timeline.declared.json.bak-dur16277). This is the assembler doing exactly what
+it was ruled to do, and it caught a stale number rather than a truncated encode.
+
+FIX MASTER: out/ep8-assembled-fix.mp4, md5 1bc3c7de35d10644929f67f2c63c5f03, 617.152 s
+(video 617.151 / 18,511 frames, audio 617.152 / 28,931 frames), 25,331,371 B - the delivered
+master's exact length. Rows whose audio runs longer than their picture, left whole: ep8-the-path
++0.066 s, ep8-card-reader-one +0.019 s, ep8-card-variant +0.007 s, sum 0.092 s.
+
+GATE: live-gate 1.2.37, built from Tawffik/live-gate main (HEAD 4761592, one commit past 1.2.36)
+with build_candidate.py: /downloads/live-gate-1.2.37-candidate.pyz, sha256
+651f8b164f11fe696b5739d27d0e5e5ab2a39e12a5d9768c7312edcd96a53844, 249,517 B, payload_sha256
+068c89c56ca726f511f064478f3b1ec178fa006686dadc1e2f469555f39a3865. Not the stale 1.2.32. Running
+detached via run_gate_fix37.sh into out/.gate-ep8-fix37, sheet out/ep8-fix37.sheet.json.
