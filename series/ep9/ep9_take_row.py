@@ -36,17 +36,23 @@ RENDERS = os.environ.get('KC_RENDERS', '/downloads/recut/out/renders9')
 ROWS = os.environ.get('KC_ROWS', '/downloads/recut/out/rows')
 FPS = 30
 
-# row -> (take, the mark in that take the row opens on)
+# row -> (take, one mark PER STATE, in state order)
+#
+# The picture sits at each state's own mark. It used to run as ONE window from the row's opening
+# mark for the length of the row's audio, which is the same defect as the frozen card in a
+# different costume: the row padded to its audio instead of the audio being cut to its picture. A
+# row whose last states name the header result and the search output would have played them over
+# footage that never reached those commands. A row with fewer marks than states now refuses.
 TAKE = {
-    3: ('ep9-hunt-surface', 'hunt-robots'),
-    5: ('ep9-assumption', 'ep9-b2-l1'),
-    6: ('ep9-assumption', 'ep9-b2-l2'),
-    7: ('ep9-assumption', 'ep9-b2-l3'),
-    18: ('ep9-fix-two-effects', 'fix-file'),
-    23: ('ep9-artifact-test', 'art-repo'),
-    24: ('ep9-control', 'ctl-missing-vuln'),   # the control take, recorded 16 Dec; the row's
-                                            # copy is rewritten to what these six commands
-                                            # return (takes/ep9-control/CONTROL-EVIDENCE.md)
+    3: ('ep9-hunt-surface', ['hunt-robots', 'hunt-robots', 'hunt-backup', 'hunt-backup',
+                             'hunt-version', 'hunt-error', 'hunt-error', 'hunt-error']),
+    5: ('ep9-assumption', ['ep9-b2-l1']),
+    6: ('ep9-assumption', ['ep9-b2-l2']),
+    7: ('ep9-assumption', ['ep9-b2-l3']),
+    18: ('ep9-fix-two-effects', ['fix-file', 'fix-file', 'fix-file', 'fix-header']),
+    23: ('ep9-artifact-test', ['art-repo', 'art-run']),
+    24: ('ep9-control', ['ctl-missing-vuln', 'ctl-missing-fixed', 'ctl-backup', 'ctl-header',
+                         'ctl-robots']),
 }
 
 
@@ -76,7 +82,7 @@ def main():
         raise SystemExit('REFUSED %s (%s): no take is mapped to this row. The plan says it is a '
                          'take row but nothing here says which take or which mark, and a guess is '
                          'how a row ends up showing the wrong screen.' % (rid, row['name']))
-    take, mark = TAKE[idx]
+    take, state_marks = TAKE[idx]
     render = os.path.join(RENDERS, take + '.mp4')
     if not os.path.exists(render):
         raise SystemExit('REFUSED %s: the take %r is not rendered. Make it first:\n'
@@ -84,23 +90,15 @@ def main():
                          % (rid, take, take, render))
     seg = render + '.segments.json'
     if not os.path.exists(seg):
-        raise SystemExit('REFUSED %s: %s has no segments record, so the mark %r has no time and '
-                         'the window would be a guess.' % (rid, render, mark))
+        raise SystemExit('REFUSED %s: %s has no segments record, so its marks have no time and '
+                         'the picture would be a guess.' % (rid, render))
     marks = {m['label']: m['ms'] / 1000.0 for m in json.load(open(seg))['marks']}
-    if mark not in marks:
-        raise SystemExit('REFUSED %s: the mark %r is not in %s; it carries %s'
-                         % (rid, mark, seg, ', '.join(sorted(marks))))
+    for mk in state_marks:
+        if mk not in marks:
+            raise SystemExit('REFUSED %s: the mark %r is not in %s; it carries %s'
+                             % (rid, mk, seg, ', '.join(sorted(marks))))
     dur = float(row['dur'])
-    start = marks[mark]
-    if '--start' in sys.argv:
-        start = float(sys.argv[sys.argv.index('--start') + 1])
     total = probe(render)
-    if start + dur > total + 0.001:
-        raise SystemExit('REFUSED %s: the row is %.3f s and the footage has %.3f s from the mark '
-                         '%r at %.3f s (%.3f s of it). A row longer than its footage can only be '
-                         'had by holding one picture, which is the defect. Record a longer take or '
-                         're-time the row; do not stretch this.'
-                         % (rid, dur, total, mark, start, total - start))
 
     states, line_of_state = [], []
     for lid in row['lines']:
@@ -112,20 +110,43 @@ def main():
         raise SystemExit('REFUSED %s: the states cut %.3f s of audio against a plan duration of '
                          '%.3f s. One of the two is stale and the row would not be the length the '
                          'assembly expects.' % (rid, aud, dur))
-    out = os.path.join(ROWS, rid + '.mp4')
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', '%.3f' % start, '-t', '%.3f' % dur,
-                    '-i', render, '-i', wav, '-map', '0:v', '-map', '1:a',
+    if len(state_marks) != len(states):
+        raise SystemExit('REFUSED %s: %d state(s) and %d mark(s). Every state needs its own mark, '
+                         'or the picture runs as one window and the later states describe what the '
+                         'footage has not reached yet.' % (rid, len(states), len(state_marks)))
+    os.makedirs('/tmp/ep9-take-segs', exist_ok=True)
+    segs, placed = [], []
+    for i, (st, mk) in enumerate(zip(states, state_marks)):
+        span = float(st[5])
+        t0 = marks[mk]
+        if t0 + span > total + 0.001:
+            raise SystemExit('REFUSED %s: state %d needs %.3f s from the mark %r at %.3f s and the '
+                             'footage ends at %.3f s. A row longer than its footage can only be had '
+                             'by holding one picture, which is the defect.'
+                             % (rid, i + 1, span, mk, t0, total))
+        sg = '/tmp/ep9-take-segs/%s-%02d.mp4' % (rid, i)
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', '%.3f' % t0, '-t', '%.3f' % span,
+                        '-i', render, '-c:v', 'libx264', '-crf', '18', '-preset', 'veryfast',
+                        '-pix_fmt', 'yuv420p', '-r', str(FPS), sg], check=True)
+        segs.append(sg)
+        placed.append({'state': i + 1, 'mark': mk, 'at': round(t0, 3), 'len': round(span, 3)})
+    lst = '/tmp/ep9-take-segs/list.txt'
+    open(lst, 'w').write(''.join("file '%s'\n" % q for q in segs))
+    silent = '/tmp/ep9-take-segs/silent.mp4'
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst,
                     '-c:v', 'libx264', '-crf', '18', '-preset', 'veryfast', '-pix_fmt', 'yuv420p',
-                    '-r', str(FPS), '-c:a', 'aac', '-ar', '48000', '-b:a', '192k',
+                    '-r', str(FPS), silent], check=True)
+    out = os.path.join(ROWS, rid + '.mp4')
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', silent, '-i', wav, '-map', '0:v',
+                    '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-ar', '48000', '-b:a', '192k',
                     '-t', '%.3f' % dur, out], check=True)
-    json.dump({'row': rid, 'name': row['name'], 'surface': 'take', 'take': take, 'mark': mark,
-               'window_start': round(start, 3), 'window_s': round(dur, 3),
-               'footage_s': round(total, 3),
+    json.dump({'row': rid, 'name': row['name'], 'surface': 'take', 'take': take,
+               'per_state': placed, 'footage_s': round(total, 3),
                'states': [{'text': s[0], 'start': s[3], 'end': s[4], 'dur': s[5]} for s in states],
                'audio_s': round(aud, 3)},
               open(out[:-4] + '.states.json', 'w'), ensure_ascii=False, indent=1)
-    print('built %s  take %s mark %s at %.3f s  window %.3f s of %.3f s  audio %.3f s'
-          % (out, take, mark, start, dur, total, aud))
+    print('built %s  take %s  %d state(s) on their own marks of %.3f s footage  audio %.3f s'
+          % (out, take, len(placed), total, aud))
     return 0
 
 

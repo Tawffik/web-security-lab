@@ -3,9 +3,56 @@
  "name": "take the surface",
  "surface": "take",
  "take": "ep9-hunt-surface",
- "mark": "hunt-robots",
- "window_start": 0.8,
- "window_s": 13.652,
+ "per_state": [
+  {
+   "state": 1,
+   "mark": "hunt-robots",
+   "at": 0.8,
+   "len": 2.49
+  },
+  {
+   "state": 2,
+   "mark": "hunt-robots",
+   "at": 0.8,
+   "len": 3.4
+  },
+  {
+   "state": 3,
+   "mark": "hunt-backup",
+   "at": 4.903,
+   "len": 1.293
+  },
+  {
+   "state": 4,
+   "mark": "hunt-backup",
+   "at": 4.903,
+   "len": 1.54
+  },
+  {
+   "state": 5,
+   "mark": "hunt-version",
+   "at": 9.191,
+   "len": 1.425
+  },
+  {
+   "state": 6,
+   "mark": "hunt-error",
+   "at": 13.589,
+   "len": 1.522
+  },
+  {
+   "state": 7,
+   "mark": "hunt-error",
+   "at": 13.589,
+   "len": 0.638
+  },
+  {
+   "state": 8,
+   "mark": "hunt-error",
+   "at": 13.589,
+   "len": 1.344
+  }
+ ],
  "footage_s": 25.033,
  "states": [
   {
