@@ -90,10 +90,34 @@ def audio_for(states, line_of_state):
     return wav, total
 
 
+PLAN = os.environ.get('KC_PLAN', '/downloads/recut/out/ep9-plan-assembled.json')
+
+
+def surface_of(idx):
+    """The surface the plan declares for this row. Missing is a refusal, not a default."""
+    plan = json.load(open(PLAN, encoding='utf-8'))
+    rid = 'ep9-%02d' % idx
+    hit = [r for r in plan['rows'] if r['row'] == rid]
+    if not hit:
+        raise SystemExit('REFUSED %s: the plan %s names no such row. This builder paints cards; '
+                         'a row it cannot find is not a row it may guess at.' % (rid, PLAN))
+    return hit[0].get('surface')
+
+
 def main():
     idx = int(sys.argv[1])
     row = [r for r in copy.ROWS if r[0] == idx][0]
     _, name, lines = row
+    # This builder paints a card. It painted ep9-03, a take row, as a card on 15 Dec because it
+    # never read the plan's surface: a painted picture where a capture belongs, which assembles
+    # and gates cleanly and is exactly the defect this re-cut exists to remove. So it refuses,
+    # by name, rather than skipping: a skipped row is a gap nobody sees until the master is short.
+    surface = surface_of(idx)
+    if surface != 'card':
+        raise SystemExit('REFUSED %s (%s): the plan declares surface=%r and this builder only '
+                         'paints cards. A %s row is a window of footage, not a drawing; cut it '
+                         'from the take with the footage path, not with this script.'
+                         % ('ep9-%02d' % idx, name, surface, surface))
     states, line_of_state = [], []
     for lid in lines:
         for st in copy.states_for(lid):

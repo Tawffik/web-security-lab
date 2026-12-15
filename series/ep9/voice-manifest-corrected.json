@@ -1,0 +1,1064 @@
+[
+ {
+  "ep": "ep7",
+  "part": 1,
+  "idx": 1,
+  "id": "ep7-p1",
+  "wav": "/downloads/ep7-p1-e84251f3.wav",
+  "chars": 27,
+  "dur": 3.48
+ },
+ {
+  "ep": "ep7",
+  "part": 1,
+  "idx": 2,
+  "id": "ep7-b0-l1",
+  "wav": "/downloads/ep7-b0-l1-70c2f3bb.wav",
+  "chars": 134,
+  "dur": 12.48
+ },
+ {
+  "ep": "ep7",
+  "part": 1,
+  "idx": 3,
+  "id": "ep7-b0-l2",
+  "wav": "/downloads/ep7-b0-l2-fc82c71f.wav",
+  "chars": 139,
+  "dur": 13.88
+ },
+ {
+  "ep": "ep7",
+  "part": 1,
+  "idx": 4,
+  "id": "ep7-b0-l3",
+  "wav": "/downloads/ep7-b0-l3-2d1f5ffe.wav",
+  "chars": 187,
+  "dur": 19.12
+ },
+ {
+  "ep": "ep7",
+  "part": 1,
+  "idx": 5,
+  "id": "ep7-b1-l1",
+  "wav": "/downloads/ep7-b1-l1-a001e8fe.wav",
+  "chars": 162,
+  "dur": 16.8
+ },
+ {
+  "ep": "ep7",
+  "part": 1,
+  "idx": 6,
+  "id": "ep7-b1-l2",
+  "wav": "/downloads/ep7-b1-l2-5f52eba7.wav",
+  "chars": 213,
+  "dur": 17.12
+ },
+ {
+  "ep": "ep7",
+  "part": 1,
+  "idx": 7,
+  "id": "ep7-b1-l3",
+  "wav": "/downloads/ep7-b1-l3-7758d6db.wav",
+  "chars": 215,
+  "dur": 19.12
+ },
+ {
+  "ep": "ep7",
+  "part": 1,
+  "idx": 8,
+  "id": "ep7-b3-l1",
+  "wav": "/downloads/ep7-b3-l1-789baacc.wav",
+  "chars": 212,
+  "dur": 18.08
+ },
+ {
+  "ep": "ep7",
+  "part": 1,
+  "idx": 9,
+  "id": "ep7-b3-l2",
+  "wav": "/downloads/ep7-b3-l2-851b2213.wav",
+  "chars": 240,
+  "dur": 19.72
+ },
+ {
+  "ep": "ep7",
+  "part": 1,
+  "idx": 10,
+  "id": "ep7-p2",
+  "wav": "/downloads/ep7-p2-c558a714.wav",
+  "chars": 34,
+  "dur": 4.12
+ },
+ {
+  "ep": "ep7",
+  "part": 1,
+  "idx": 11,
+  "id": "ep7-b2-l1",
+  "wav": "/downloads/ep7-b2-l1-dd6b963b.wav",
+  "chars": 109,
+  "dur": 9.32
+ },
+ {
+  "ep": "ep7",
+  "part": 1,
+  "idx": 12,
+  "id": "ep7-b2-l2",
+  "wav": "/downloads/ep7-b2-l2-06f0889d.wav",
+  "chars": 221,
+  "dur": 21.24
+ },
+ {
+  "ep": "ep7",
+  "part": 1,
+  "idx": 13,
+  "id": "ep7-b2-l3",
+  "wav": "/downloads/ep7-b2-l3-3da3970b.wav",
+  "chars": 209,
+  "dur": 17.6
+ },
+ {
+  "ep": "ep7",
+  "part": 1,
+  "idx": 14,
+  "id": "ep7-p3",
+  "wav": "/downloads/ep7-p3-9d4a1dbc.wav",
+  "chars": 37,
+  "dur": 4.2
+ },
+ {
+  "ep": "ep7",
+  "part": 1,
+  "idx": 15,
+  "id": "ep7-b4-l1",
+  "wav": "/downloads/ep7-b4-l1-08dd26de.wav",
+  "chars": 140,
+  "dur": 16.28
+ },
+ {
+  "ep": "ep7",
+  "part": 1,
+  "idx": 16,
+  "id": "ep7-b4-l2",
+  "wav": "/downloads/ep7-b4-l2-c8ef84e8.wav",
+  "chars": 224,
+  "dur": 20.6
+ },
+ {
+  "ep": "ep7",
+  "part": 1,
+  "idx": 17,
+  "id": "ep7-b4-l3",
+  "wav": "/downloads/ep7-b4-l3-c3269017.wav",
+  "chars": 171,
+  "dur": 21.16
+ },
+ {
+  "ep": "ep7",
+  "part": 1,
+  "idx": 18,
+  "id": "ep7-b4-l4",
+  "wav": "/downloads/ep7-b4-l4-33a8df83.wav",
+  "chars": 138,
+  "dur": 13.0
+ },
+ {
+  "ep": "ep7",
+  "part": 1,
+  "idx": 19,
+  "id": "ep7-p4",
+  "wav": "/downloads/ep7-p4-9a17c237.wav",
+  "chars": 51,
+  "dur": 5.36
+ },
+ {
+  "ep": "ep7",
+  "part": 2,
+  "idx": 1,
+  "id": "ep7-b5-l1",
+  "wav": "/downloads/ep7-b5-l1-c44d5bae.wav",
+  "chars": 187,
+  "dur": 18.12
+ },
+ {
+  "ep": "ep7",
+  "part": 2,
+  "idx": 2,
+  "id": "ep7-b5-l2",
+  "wav": "/downloads/ep7-b5-l2-0725e7b3.wav",
+  "chars": 179,
+  "dur": 16.28
+ },
+ {
+  "ep": "ep7",
+  "part": 2,
+  "idx": 3,
+  "id": "ep7-b6-l1",
+  "wav": "/downloads/ep7-b6-l1-40e013da.wav",
+  "chars": 205,
+  "dur": 23.88
+ },
+ {
+  "ep": "ep7",
+  "part": 2,
+  "idx": 4,
+  "id": "ep7-b6-l2",
+  "wav": "/downloads/ep7-b6-l2-e1e60c15.wav",
+  "chars": 171,
+  "dur": 18.68
+ },
+ {
+  "ep": "ep7",
+  "part": 2,
+  "idx": 5,
+  "id": "ep7-b6-l3",
+  "wav": "/downloads/ep7-b6-l3-825d5973.wav",
+  "chars": 193,
+  "dur": 17.8
+ },
+ {
+  "ep": "ep7",
+  "part": 2,
+  "idx": 6,
+  "id": "ep7-b6-l4",
+  "wav": "/downloads/ep7-b6-l4-beb292ee.wav",
+  "chars": 128,
+  "dur": 12.76
+ },
+ {
+  "ep": "ep7",
+  "part": 2,
+  "idx": 7,
+  "id": "ep7-b7-l1",
+  "wav": "/downloads/ep7-b7-l1-0b3d78fe.wav",
+  "chars": 168,
+  "dur": 13.96
+ },
+ {
+  "ep": "ep7",
+  "part": 2,
+  "idx": 8,
+  "id": "ep7-b7-l2",
+  "wav": "/downloads/ep7-b7-l2-65acd5e4.wav",
+  "chars": 188,
+  "dur": 17.48
+ },
+ {
+  "ep": "ep7",
+  "part": 2,
+  "idx": 9,
+  "id": "ep7-b7-l3",
+  "wav": "/downloads/ep7-b7-l3-02f07c44.wav",
+  "chars": 252,
+  "dur": 22.96
+ },
+ {
+  "ep": "ep7",
+  "part": 2,
+  "idx": 10,
+  "id": "ep7-p5",
+  "wav": "/downloads/ep7-p5-bda0bd6b.wav",
+  "chars": 63,
+  "dur": 6.32
+ },
+ {
+  "ep": "ep7",
+  "part": 2,
+  "idx": 11,
+  "id": "ep7-b8-l1",
+  "wav": "/downloads/ep7-b8-l1-bf6ad8eb.wav",
+  "chars": 254,
+  "dur": 23.52
+ },
+ {
+  "ep": "ep7",
+  "part": 2,
+  "idx": 12,
+  "id": "ep7-b8-l2",
+  "wav": "/downloads/ep7-b8-l2-ccdde897.wav",
+  "chars": 153,
+  "dur": 16.72
+ },
+ {
+  "ep": "ep7",
+  "part": 2,
+  "idx": 13,
+  "id": "ep7-b8-l3",
+  "wav": "/downloads/ep7-b8-l3-72689746.wav",
+  "chars": 211,
+  "dur": 18.0
+ },
+ {
+  "ep": "ep7",
+  "part": 2,
+  "idx": 14,
+  "id": "ep7-b8-l4",
+  "wav": "/downloads/ep7-b8-l4-1a89a8c7.wav",
+  "chars": 292,
+  "dur": 27.12
+ },
+ {
+  "ep": "ep7",
+  "part": 2,
+  "idx": 15,
+  "id": "ep7-p6",
+  "wav": "/downloads/ep7-p6-02e0d82f.wav",
+  "chars": 42,
+  "dur": 4.16
+ },
+ {
+  "ep": "ep7",
+  "part": 2,
+  "idx": 16,
+  "id": "ep7-b9-l1",
+  "wav": "/downloads/ep7-b9-l1-690f23b5.wav",
+  "chars": 100,
+  "dur": 10.88
+ },
+ {
+  "ep": "ep7",
+  "part": 2,
+  "idx": 17,
+  "id": "ep7-b9-l2",
+  "wav": "/downloads/ep7-b9-l2-9d2b447a.wav",
+  "chars": 226,
+  "dur": 22.36
+ },
+ {
+  "ep": "ep7",
+  "part": 2,
+  "idx": 18,
+  "id": "ep7-b9-l3",
+  "wav": "/downloads/ep7-b9-l3-707e3832.wav",
+  "chars": 216,
+  "dur": 21.8
+ },
+ {
+  "ep": "ep7",
+  "part": 2,
+  "idx": 19,
+  "id": "ep7-b10-l1",
+  "wav": "/downloads/ep7-b10-l1-b44815e4.wav",
+  "chars": 208,
+  "dur": 17.84
+ },
+ {
+  "ep": "ep7",
+  "part": 2,
+  "idx": 20,
+  "id": "ep7-b10-l2",
+  "wav": "/downloads/ep7-b10-l2-bfff158f.wav",
+  "chars": 68,
+  "dur": 6.08
+ },
+ {
+  "ep": "ep7",
+  "part": 2,
+  "idx": 21,
+  "id": "ep7-b10-l3",
+  "wav": "/downloads/ep7-b10-l3-aaecf2a1.wav",
+  "chars": 122,
+  "dur": 15.12
+ },
+ {
+  "ep": "ep7",
+  "part": 2,
+  "idx": 22,
+  "id": "ep7-b10-l4",
+  "wav": "/downloads/ep7-b10-l4-9ffe4b75.wav",
+  "chars": 175,
+  "dur": 17.56
+ },
+ {
+  "ep": "ep7",
+  "part": 2,
+  "idx": 23,
+  "id": "ep7-b10-l5",
+  "wav": "/downloads/ep7-b10-l5-88ac5395.wav",
+  "chars": 86,
+  "dur": 8.6
+ },
+ {
+  "ep": "ep8",
+  "part": 1,
+  "idx": 1,
+  "id": "ep8-b0-l1",
+  "wav": "/downloads/speech-20261213-053317.wav",
+  "chars": 134,
+  "dur": 13.0
+ },
+ {
+  "ep": "ep8",
+  "part": 1,
+  "idx": 2,
+  "id": "ep8-b0-l2",
+  "wav": "/downloads/speech-20261213-053321.wav",
+  "chars": 130,
+  "dur": 13.28
+ },
+ {
+  "ep": "ep8",
+  "part": 1,
+  "idx": 3,
+  "id": "ep8-b0-l3",
+  "wav": "/downloads/speech-20261213-053328.wav",
+  "chars": 210,
+  "dur": 21.56
+ },
+ {
+  "ep": "ep8",
+  "part": 1,
+  "idx": 4,
+  "id": "ep8-b1-l1",
+  "wav": "/downloads/speech-20261213-053332.wav",
+  "chars": 155,
+  "dur": 16.44
+ },
+ {
+  "ep": "ep8",
+  "part": 1,
+  "idx": 5,
+  "id": "ep8-b1-l2",
+  "wav": "/downloads/speech-20261213-053337.wav",
+  "chars": 138,
+  "dur": 14.76
+ },
+ {
+  "ep": "ep8",
+  "part": 1,
+  "idx": 6,
+  "id": "ep8-b1-l3",
+  "wav": "/downloads/speech-20261213-053342.wav",
+  "chars": 124,
+  "dur": 13.24
+ },
+ {
+  "ep": "ep8",
+  "part": 1,
+  "idx": 7,
+  "id": "ep8-b2-l1",
+  "wav": "/downloads/speech-20261213-053348.wav",
+  "chars": 229,
+  "dur": 23.2
+ },
+ {
+  "ep": "ep8",
+  "part": 1,
+  "idx": 8,
+  "id": "ep8-b2-l2",
+  "wav": "/downloads/speech-20261213-053353.wav",
+  "chars": 224,
+  "dur": 18.8
+ },
+ {
+  "ep": "ep8",
+  "part": 1,
+  "idx": 9,
+  "id": "ep8-b3-l1",
+  "wav": "/downloads/speech-20261213-053359.wav",
+  "chars": 192,
+  "dur": 16.16
+ },
+ {
+  "ep": "ep8",
+  "part": 1,
+  "idx": 10,
+  "id": "ep8-b3-l2",
+  "wav": "/downloads/speech-20261213-053404.wav",
+  "chars": 183,
+  "dur": 17.72
+ },
+ {
+  "ep": "ep8",
+  "part": 1,
+  "idx": 11,
+  "id": "ep8-b3-l3",
+  "wav": "/downloads/speech-20261213-053409.wav",
+  "chars": 200,
+  "dur": 18.52
+ },
+ {
+  "ep": "ep8",
+  "part": 1,
+  "idx": 12,
+  "id": "ep8-b4-l1",
+  "wav": "/downloads/speech-20261213-053414.wav",
+  "chars": 169,
+  "dur": 17.24
+ },
+ {
+  "ep": "ep8",
+  "part": 1,
+  "idx": 13,
+  "id": "ep8-b4-l2",
+  "wav": "/downloads/speech-20261213-053423.wav",
+  "chars": 87,
+  "dur": 9.64
+ },
+ {
+  "ep": "ep8",
+  "part": 1,
+  "idx": 14,
+  "id": "ep8-b4-l3",
+  "wav": "/downloads/speech-20261213-053429.wav",
+  "chars": 184,
+  "dur": 16.36
+ },
+ {
+  "ep": "ep8",
+  "part": 1,
+  "idx": 15,
+  "id": "ep8-b4-l4",
+  "wav": "/downloads/speech-20261213-053434.wav",
+  "chars": 180,
+  "dur": 16.76
+ },
+ {
+  "ep": "ep8",
+  "part": 2,
+  "idx": 1,
+  "id": "ep8-b5-l1",
+  "wav": "/downloads/speech-20261213-053440.wav",
+  "chars": 197,
+  "dur": 18.88
+ },
+ {
+  "ep": "ep8",
+  "part": 2,
+  "idx": 2,
+  "id": "ep8-b5-l2",
+  "wav": "/downloads/speech-20261213-053444.wav",
+  "chars": 104,
+  "dur": 10.24
+ },
+ {
+  "ep": "ep8",
+  "part": 2,
+  "idx": 3,
+  "id": "ep8-b6-l1",
+  "wav": "/downloads/speech-20261213-053449.wav",
+  "chars": 202,
+  "dur": 18.84
+ },
+ {
+  "ep": "ep8",
+  "part": 2,
+  "idx": 4,
+  "id": "ep8-b6-l2",
+  "wav": "/downloads/speech-20261213-053454.wav",
+  "chars": 168,
+  "dur": 14.52
+ },
+ {
+  "ep": "ep8",
+  "part": 2,
+  "idx": 5,
+  "id": "ep8-b6-l3",
+  "wav": "/downloads/speech-20261213-053500.wav",
+  "chars": 249,
+  "dur": 24.12
+ },
+ {
+  "ep": "ep8",
+  "part": 2,
+  "idx": 6,
+  "id": "ep8-b6-l4",
+  "wav": "/downloads/speech-20261213-053504.wav",
+  "chars": 142,
+  "dur": 12.36
+ },
+ {
+  "ep": "ep8",
+  "part": 2,
+  "idx": 7,
+  "id": "ep8-b6-l5",
+  "wav": "/downloads/speech-20261213-053508.wav",
+  "chars": 108,
+  "dur": 12.72
+ },
+ {
+  "ep": "ep8",
+  "part": 2,
+  "idx": 8,
+  "id": "ep8-b7-l1",
+  "wav": "/downloads/speech-20261213-053513.wav",
+  "chars": 162,
+  "dur": 15.12
+ },
+ {
+  "ep": "ep8",
+  "part": 2,
+  "idx": 9,
+  "id": "ep8-b7-l2",
+  "wav": "/downloads/speech-20261213-053518.wav",
+  "chars": 158,
+  "dur": 16.6
+ },
+ {
+  "ep": "ep8",
+  "part": 2,
+  "idx": 10,
+  "id": "ep8-b7-l3",
+  "wav": "/downloads/speech-20261213-053530.wav",
+  "chars": 241,
+  "dur": 25.04
+ },
+ {
+  "ep": "ep8",
+  "part": 2,
+  "idx": 11,
+  "id": "ep8-b8-l1",
+  "wav": "/downloads/speech-20261213-053537.wav",
+  "chars": 250,
+  "dur": 24.44
+ },
+ {
+  "ep": "ep8",
+  "part": 2,
+  "idx": 12,
+  "id": "ep8-b8-l2",
+  "wav": "/downloads/speech-20261213-053544.wav",
+  "chars": 236,
+  "dur": 20.52
+ },
+ {
+  "ep": "ep8",
+  "part": 2,
+  "idx": 13,
+  "id": "ep8-b8-l3",
+  "wav": "/downloads/speech-20261213-053549.wav",
+  "chars": 128,
+  "dur": 16.08
+ },
+ {
+  "ep": "ep8",
+  "part": 2,
+  "idx": 14,
+  "id": "ep8-b8-l4",
+  "wav": "/downloads/speech-20261213-053553.wav",
+  "chars": 164,
+  "dur": 13.96
+ },
+ {
+  "ep": "ep8",
+  "part": 2,
+  "idx": 15,
+  "id": "ep8-b8-l5",
+  "wav": "/downloads/speech-20261213-053557.wav",
+  "chars": 115,
+  "dur": 10.84
+ },
+ {
+  "ep": "ep8",
+  "part": 2,
+  "idx": 16,
+  "id": "ep8-b9-l1",
+  "wav": "/downloads/speech-20261213-053601.wav",
+  "chars": 141,
+  "dur": 13.84
+ },
+ {
+  "ep": "ep8",
+  "part": 2,
+  "idx": 17,
+  "id": "ep8-b9-l2",
+  "wav": "/downloads/speech-20261213-053607.wav",
+  "chars": 206,
+  "dur": 21.64
+ },
+ {
+  "ep": "ep8",
+  "part": 2,
+  "idx": 18,
+  "id": "ep8-b9-l3",
+  "wav": "/downloads/speech-20261213-053611.wav",
+  "chars": 117,
+  "dur": 11.76
+ },
+ {
+  "ep": "ep8",
+  "part": 2,
+  "idx": 19,
+  "id": "ep8-b10-l1",
+  "wav": "/downloads/speech-20261213-053619.wav",
+  "chars": 287,
+  "dur": 28.56
+ },
+ {
+  "ep": "ep8",
+  "part": 2,
+  "idx": 20,
+  "id": "ep8-b10-l2",
+  "wav": "/downloads/speech-20261213-053622.wav",
+  "chars": 68,
+  "dur": 7.04
+ },
+ {
+  "ep": "ep8",
+  "part": 2,
+  "idx": 21,
+  "id": "ep8-b10-l3",
+  "wav": "/downloads/speech-20261213-053626.wav",
+  "chars": 131,
+  "dur": 12.68
+ },
+ {
+  "ep": "ep8",
+  "part": 2,
+  "idx": 22,
+  "id": "ep8-b10-l4",
+  "wav": "/downloads/speech-20261213-053630.wav",
+  "chars": 157,
+  "dur": 13.04
+ },
+ {
+  "ep": "ep8",
+  "part": 2,
+  "idx": 23,
+  "id": "ep8-b10-l5",
+  "wav": "/downloads/speech-20261213-053634.wav",
+  "chars": 113,
+  "dur": 10.76
+ },
+ {
+  "ep": "ep9",
+  "part": 1,
+  "idx": 1,
+  "id": "ep9-b0-l1",
+  "wav": "/downloads/speech-20261213-053645.wav",
+  "chars": 162,
+  "dur": 15.08
+ },
+ {
+  "ep": "ep9",
+  "part": 1,
+  "idx": 2,
+  "id": "ep9-b0-l2",
+  "wav": "/downloads/speech-20261213-053649.wav",
+  "chars": 133,
+  "dur": 12.4
+ },
+ {
+  "ep": "ep9",
+  "part": 1,
+  "idx": 3,
+  "id": "ep9-b0-l3",
+  "wav": "/downloads/speech-20261213-053654.wav",
+  "chars": 189,
+  "dur": 17.8
+ },
+ {
+  "ep": "ep9",
+  "part": 1,
+  "idx": 4,
+  "id": "ep9-b1-l1",
+  "wav": "/downloads/speech-20261213-053659.wav",
+  "chars": 182,
+  "dur": 19.64
+ },
+ {
+  "ep": "ep9",
+  "part": 1,
+  "idx": 5,
+  "id": "ep9-b1-l2",
+  "wav": "/downloads/speech-20261213-053704.wav",
+  "chars": 160,
+  "dur": 14.48
+ },
+ {
+  "ep": "ep9",
+  "part": 1,
+  "idx": 6,
+  "id": "ep9-b2-l1",
+  "wav": "/downloads/speech-20261213-053711.wav",
+  "chars": 269,
+  "dur": 27.44
+ },
+ {
+  "ep": "ep9",
+  "part": 1,
+  "idx": 7,
+  "id": "ep9-b2-l2",
+  "wav": "/downloads/speech-20261213-053717.wav",
+  "chars": 189,
+  "dur": 18.32
+ },
+ {
+  "ep": "ep9",
+  "part": 1,
+  "idx": 8,
+  "id": "ep9-b2-l3",
+  "wav": "/downloads/speech-20261213-053721.wav",
+  "chars": 141,
+  "dur": 12.04
+ },
+ {
+  "ep": "ep9",
+  "part": 1,
+  "idx": 9,
+  "id": "ep9-b3-l1",
+  "wav": "/downloads/speech-20261213-053726.wav",
+  "chars": 181,
+  "dur": 17.28
+ },
+ {
+  "ep": "ep9",
+  "part": 1,
+  "idx": 10,
+  "id": "ep9-b3-l2",
+  "wav": "/downloads/speech-20261213-053732.wav",
+  "chars": 212,
+  "dur": 20.52
+ },
+ {
+  "ep": "ep9",
+  "part": 1,
+  "idx": 11,
+  "id": "ep9-b3-l3",
+  "wav": "/downloads/speech-20261213-053737.wav",
+  "chars": 185,
+  "dur": 16.4
+ },
+ {
+  "ep": "ep9",
+  "part": 1,
+  "idx": 12,
+  "id": "ep9-b4-l1",
+  "wav": "/downloads/speech-20261213-053741.wav",
+  "chars": 120,
+  "dur": 12.84
+ },
+ {
+  "ep": "ep9",
+  "part": 1,
+  "idx": 13,
+  "id": "ep9-b4-l2",
+  "wav": "/downloads/speech-20261213-053745.wav",
+  "chars": 113,
+  "dur": 10.2
+ },
+ {
+  "ep": "ep9",
+  "part": 1,
+  "idx": 14,
+  "id": "ep9-b4-l3",
+  "wav": "/downloads/speech-20261213-053749.wav",
+  "chars": 122,
+  "dur": 11.56
+ },
+ {
+  "ep": "ep9",
+  "part": 2,
+  "idx": 1,
+  "id": "ep9-b5-l1",
+  "wav": "/downloads/speech-20261213-053758.wav",
+  "chars": 156,
+  "dur": 16.16
+ },
+ {
+  "ep": "ep9",
+  "part": 2,
+  "idx": 2,
+  "id": "ep9-b5-l2",
+  "wav": "/downloads/speech-20261213-053802.wav",
+  "chars": 140,
+  "dur": 13.12
+ },
+ {
+  "ep": "ep9",
+  "part": 2,
+  "idx": 3,
+  "id": "ep9-b6-l1",
+  "wav": "/downloads/speech-20261213-053807.wav",
+  "chars": 167,
+  "dur": 16.32
+ },
+ {
+  "ep": "ep9",
+  "part": 2,
+  "idx": 4,
+  "id": "ep9-b6-l2",
+  "wav": "/downloads/speech-20261213-053812.wav",
+  "chars": 175,
+  "dur": 17.24
+ },
+ {
+  "ep": "ep9",
+  "part": 2,
+  "idx": 5,
+  "id": "ep9-b6-l3",
+  "wav": "/downloads/speech-20261213-053817.wav",
+  "chars": 141,
+  "dur": 12.96
+ },
+ {
+  "ep": "ep9",
+  "part": 2,
+  "idx": 6,
+  "id": "ep9-b7-l1",
+  "wav": "/downloads/speech-20261213-053821.wav",
+  "chars": 154,
+  "dur": 13.76
+ },
+ {
+  "ep": "ep9",
+  "part": 2,
+  "idx": 7,
+  "id": "ep9-b7-l2",
+  "wav": "/downloads/speech-20261213-053825.wav",
+  "chars": 139,
+  "dur": 14.12
+ },
+ {
+  "ep": "ep9",
+  "part": 2,
+  "idx": 8,
+  "id": "ep9-b7-l3",
+  "wav": "/downloads/speech-20261213-053833.wav",
+  "chars": 250,
+  "dur": 26.64
+ },
+ {
+  "ep": "ep9",
+  "part": 2,
+  "idx": 9,
+  "id": "ep9-b8-l1",
+  "wav": "/downloads/speech-20261213-053839.wav",
+  "chars": 209,
+  "dur": 19.84
+ },
+ {
+  "ep": "ep9",
+  "part": 2,
+  "idx": 10,
+  "id": "ep9-b8-l2",
+  "wav": "/downloads/speech-20261213-053844.wav",
+  "chars": 179,
+  "dur": 17.6
+ },
+ {
+  "ep": "ep9",
+  "part": 2,
+  "idx": 11,
+  "id": "ep9-b8-l3",
+  "wav": "/downloads/speech-20261213-053849.wav",
+  "chars": 200,
+  "dur": 20.04
+ },
+ {
+  "ep": "ep9",
+  "part": 2,
+  "idx": 12,
+  "id": "ep9-b8-l4",
+  "wav": "/downloads/speech-20261213-053853.wav",
+  "chars": 87,
+  "dur": 8.88
+ },
+ {
+  "ep": "ep9",
+  "part": 2,
+  "idx": 13,
+  "id": "ep9-b9-l1",
+  "wav": "/downloads/speech-20261213-053901.wav",
+  "chars": 233,
+  "dur": 25.96
+ },
+ {
+  "ep": "ep9",
+  "part": 2,
+  "idx": 14,
+  "id": "ep9-b9-l2",
+  "wav": "/downloads/speech-20261213-053907.wav",
+  "chars": 209,
+  "dur": 23.72
+ },
+ {
+  "ep": "ep9",
+  "part": 2,
+  "idx": 15,
+  "id": "ep9-b9-l3",
+  "wav": "/downloads/speech-20261213-053915.wav",
+  "chars": 280,
+  "dur": 29.04
+ },
+ {
+  "ep": "ep9",
+  "part": 2,
+  "idx": 16,
+  "id": "ep9-b9-l4",
+  "wav": "/downloads/speech-20261213-053921.wav",
+  "chars": 213,
+  "dur": 21.16
+ },
+ {
+  "ep": "ep9",
+  "part": 2,
+  "idx": 17,
+  "id": "ep9-b9-l5",
+  "wav": "/downloads/speech-20261213-053929.wav",
+  "chars": 255,
+  "dur": 29.92
+ },
+ {
+  "ep": "ep9",
+  "part": 3,
+  "idx": 1,
+  "id": "ep9-b10-l1",
+  "wav": "/downloads/speech-20261213-053937.wav",
+  "chars": 231,
+  "dur": 24.32
+ },
+ {
+  "ep": "ep9",
+  "part": 3,
+  "idx": 2,
+  "id": "ep9-b10-l2",
+  "wav": "/downloads/speech-20261213-053945.wav",
+  "chars": 252,
+  "dur": 28.04
+ },
+ {
+  "ep": "ep9",
+  "part": 3,
+  "idx": 3,
+  "id": "ep9-b10-l3",
+  "wav": "/downloads/speech-20261213-053951.wav",
+  "chars": 214,
+  "dur": 18.72
+ },
+ {
+  "ep": "ep9",
+  "part": 3,
+  "idx": 4,
+  "id": "ep9-b10-l4",
+  "wav": "/downloads/speech-20261213-053954.wav",
+  "chars": 69,
+  "dur": 8.72
+ },
+ {
+  "ep": "ep9",
+  "part": 3,
+  "idx": 5,
+  "id": "ep9-b10-l5",
+  "wav": "/downloads/speech-20261213-053959.wav",
+  "chars": 110,
+  "dur": 13.68
+ },
+ {
+  "ep": "ep9",
+  "part": 3,
+  "idx": 6,
+  "id": "ep9-b10-l6",
+  "wav": "/downloads/speech-20261213-054005.wav",
+  "chars": 200,
+  "dur": 20.56
+ },
+ {
+  "ep": "ep9",
+  "part": 3,
+  "idx": 7,
+  "id": "ep9-b10-l7",
+  "wav": "/downloads/speech-20261213-054009.wav",
+  "chars": 111,
+  "dur": 11.88
+ }
+]
