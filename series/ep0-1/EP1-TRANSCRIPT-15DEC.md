@@ -92,10 +92,25 @@ transcript is evidence that a row says a word once or twice, and never evidence 
 spelled. Anyone checking a re-voiced beat against this table should compare words, not letters, or
 they will correct a spelling and call it a finding.
 
-**The pace is per-utterance, not per-voice.** The same voice and the same instruction string returned
-10.79 ch/s on a 252-character line, 12.12 on 126 characters, 13.36 on 62. A shorter sentence comes back
-faster, so a take's length can be predicted from its character count only against a sentence of similar
-length, and never from the episode's average.
+### Rule: the pace is per-utterance, not per-voice
+
+Same voice (Charon), same instruction string, four sentences of different length, measured on the files:
+
+| characters | duration | rate | file |
+|---|---|---|---|
+| 252 | about 23.4 s (derived, file not on this box) | 10.79 ch/s | the ep0 limits render, 15 Dec 11:43 |
+| 126 | 10.400 s | 12.12 ch/s | `speech-20261215-194717` |
+| 66 | 4.440 s | 14.86 ch/s | `speech-20261215-214409` |
+| 62 | 4.640 s | 13.36 ch/s | `speech-20261215-213831` |
+
+A shorter sentence comes back faster, from about 10.8 ch/s at 250 characters to 13 to 15 ch/s under 70.
+So a take's length can be budgeted from its character count for a sentence of similar length, and never
+from the episode's average, which is 11 to 12 ch/s and would under-budget every short sentence.
+
+**The ordering is not reliable at the short end.** 66 characters came back faster than 62, so between
+two short sentences the length does not predict which is quicker, and the spread there is about 1.5 ch/s,
+or a fifth of a second on a four-second sentence. Budget a short sentence to about ±10 per cent and do
+not quote a rate to two decimal places as if it were a property of the voice.
 
 ## b10's garbled token, read rather than guessed
 
