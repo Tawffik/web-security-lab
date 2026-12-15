@@ -97,7 +97,27 @@ they will correct a spelling and call it a finding.
 faster, so a take's length can be predicted from its character count only against a sentence of similar
 length, and never from the episode's average.
 
-## One observation that is not a finding yet
+## b10's garbled token, read rather than guessed
+
+b10's not-tested clause transcribes as "الحدود باقي مصرات الريض ايركت متفحصتش". The question was whether
+`مصرات` is ports or routes. Read against the two places the same voice uses the words unambiguously:
+
+- `ep1r-b2-p2`: "الأوريجين هو البروتوكول، والدومين، وال بورت" - port is said as `بورت`, a loanword.
+- `ep1r-b5-p1`: "بيقارن نص بيبدأ بسلاش يبقى مسار عندنا" - a path is said as `مسار`.
+
+Transcribed again on its own, b10's clause reads "والحدود باقي مسارات الـ redirect ماتفحصتش والتاريخ مكتوب
+فوق التقرير". So it is **routes**, not ports: the same voice says `بورت` for port and `مسارات` for routes,
+and the whisper transcript dropped the س as it does everywhere else in this table.
+
+## The rule this produced
+
+Read the set before you fix any row. b13's contradicted sentence was visible in one row and was fixed
+first; the effect was to make b9-p2 wrong in a new way, because the two rows had agreed with each other
+and both were wrong. A statement about what was not tested is a summary of the whole episode, so it
+appears wherever the episode summarises itself - here in three rows, b9-p2, b10 and b13 - and a fix to
+one of them is a change to the set. A copy pass run after a fix is a proofread, not a copy pass.
+
+## b9-p2, settled
 
 `ep1r-b9-p2` says "what you did not test: the encoded form, and the same as the first but encoded".
 The claims check attributes that contradicted claim to b13, and b8a says the encoded variant was tested
@@ -109,4 +129,9 @@ settles which is true: the fixed build returns 400 on %2F%2F. So the contradicte
 b9-p2 and b13, the re-record fixed one of them, and the class of defect is that a claim survives a
 row-level fix because nobody read the episode as a set. b8a's own 400s are still not on screen, which
 stays the separate UNPROVEN-as-a-picture item.
+
+The replacement for b9-p2 is `takes/ep1-b9p2-replacement.txt`:
+`واللي ما اختبرناهوش: أشكال التشفير التانية، زي الـdouble encoding.` - 66 characters, the same claim as
+b13's new sentence and worded differently, so the episode does not say one sentence twice sixty-eight
+seconds apart. b8a is untouched: it is right, and its missing pictures are a separate item.
 
