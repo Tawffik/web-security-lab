@@ -5780,3 +5780,19 @@ v7 sha256 is in out/ep8.frames.json.sha256. What v7 carries that the gated v5 di
 - The travelling head stays: it is what makes the picture move continuously for the viewer and for
   the check. The reason is now stated correctly - a one-line change is below the gate's measurement
   scale, not that the card was frozen.
+
+## 00:47 - ep7 v2: all four held spans, recovered from the sheet
+
+The gate's LONGEST FRAME metrics carry every span over the bar, not only the worst. Recovered from
+out/ep7-v2.sheet.json (checks.longest.metrics.frames_over_target), mapped to rows with
+out/ep7.timeline.json:
+
+  177.13-187.00   9.87 s   ep7-b4-reader-two      (diagnosed: 14 states, one line each, below the
+                                                  gate's 0.30 per cent at 192x108; re-cut at 46ff4f6)
+  212.47-219.03   6.57 s   spans ep7-b4-xss's tail into z1-control-vuln's head
+  385.50-391.33   5.83 s   ep7-z4-attack-fixed
+  157.77-163.00   5.23 s   ep7-b4-reader-one
+
+Only the first is diagnosed. The other three are named and NOT diagnosed - I have not looked at
+their frames, and the fact that they are all labelled "live" by the gate's classifier is the
+classifier's label, not evidence about the picture.
