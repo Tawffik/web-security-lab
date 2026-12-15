@@ -1,0 +1,598 @@
+{
+ "shots": [
+  {
+   "start": 0.0,
+   "beat": "ep8-card-target",
+   "shot": 1
+  },
+  {
+   "start": 12.8,
+   "beat": "ep8-card-question",
+   "shot": 2
+  },
+  {
+   "start": 26.0,
+   "beat": "ep8-card-one-review",
+   "shot": 3
+  },
+  {
+   "start": 47.367,
+   "beat": "ep8-the-path",
+   "shot": 4
+  },
+  {
+   "start": 63.644,
+   "beat": "ep8-card-three-places",
+   "shot": 5
+  },
+  {
+   "start": 91.077,
+   "beat": "ep8-b2-l1",
+   "shot": 6
+  },
+  {
+   "start": 114.11,
+   "beat": "ep8-b2-l2",
+   "shot": 7
+  },
+  {
+   "start": 132.71,
+   "beat": "ep8-card-smell",
+   "shot": 8
+  },
+  {
+   "start": 148.677,
+   "beat": "ep8-card-cheap-fixes",
+   "shot": 9
+  },
+  {
+   "start": 184.81,
+   "beat": "ep8-card-reader-one",
+   "shot": 10
+  },
+  {
+   "start": 201.876,
+   "beat": "ep8-card-two-readers",
+   "shot": 11
+  },
+  {
+   "start": 244.243,
+   "beat": "ep8-card-steps-four-five",
+   "shot": 12
+  },
+  {
+   "start": 273.21,
+   "beat": "ep8-b6-attack-l1",
+   "shot": 13
+  },
+  {
+   "start": 292.077,
+   "beat": "ep8-b6-confirm",
+   "shot": 14
+  },
+  {
+   "start": 306.61,
+   "beat": "ep8-card-control-station",
+   "shot": 15
+  },
+  {
+   "start": 330.477,
+   "beat": "ep8-card-effect",
+   "shot": 16
+  },
+  {
+   "start": 355.877,
+   "beat": "ep8-card-what-changed",
+   "shot": 17
+  },
+  {
+   "start": 387.744,
+   "beat": "ep8-card-date-gaps",
+   "shot": 18
+  },
+  {
+   "start": 412.344,
+   "beat": "ep8-card-naive",
+   "shot": 19
+  },
+  {
+   "start": 436.711,
+   "beat": "ep8-card-fix-holds",
+   "shot": 20
+  },
+  {
+   "start": 471.711,
+   "beat": "ep8-card-variant",
+   "shot": 21
+  },
+  {
+   "start": 496.585,
+   "beat": "ep8-card-other-feature",
+   "shot": 22
+  },
+  {
+   "start": 544.418,
+   "beat": "ep8-card-smells-line-control",
+   "shot": 23
+  },
+  {
+   "start": 593.185,
+   "beat": "ep8-card-not-tested",
+   "shot": 24
+  }
+ ],
+ "rows": [
+  {
+   "name": "ep8-card-target",
+   "beat": "ep8-card-target",
+   "start": 0.0,
+   "dur": 12.8,
+   "src": "/downloads/recut/out/rows/ep8-card-target.mp4",
+   "surface": "card",
+   "port": 3000,
+   "declared_states": null,
+   "frames": [],
+   "states_rendered": 4,
+   "states_measured": 4,
+   "cut_note": "measured cuts equal rendered states (4)",
+   "states": [
+    {
+     "id": "ep8-card-target-assumption",
+     "kind": "assumption",
+     "code": {
+      "path": "src/features/s8.js",
+      "line": 70,
+      "build": "vuln"
+     },
+     "note": "the belief the episode demonstrates false: a stored review body is text, safe to place in the page as markup. Line 70 is the vulnerable render, `<li><strong>${r.author}</strong>: ${r.body}</li>`; the fixed build escapes the same value at lines 66-67."
+    },
+    {
+     "id": "ep8-card-target-locality",
+     "kind": "assumption",
+     "code": {
+      "path": "src/features/s8.js",
+      "line": 39,
+      "build": "vuln"
+     },
+     "note": "the belief the row's own copy states: 'an app I built / localhost, no internet / and no one else's data'. Line 39-42 reads every review for a product with no tenant filter, so the code holds that all of them are this shop's."
+    }
+   ],
+   "states_flag": "TWO BELIEFS, BOTH HELD BY THE VULN BUILD. The row's copy is about locality and no one else's data (line 39); the episode then demonstrates the body-as-markup belief (line 70). Both are real assumptions the vuln code makes, and they are not the same assumption; the row is flagged rather than having one of them chosen for it.",
+   "lines": [
+    "ep8-b0-l1"
+   ],
+   "lines_source": "each builder src/ep8_row*.py names the narration lines it paints; the four capture rows are named by their take marks. ep8-b6-l2 belongs to ep8-b6-confirm because the overlap in ep8-b6-attack was cut at assembly (STATE 04:27)."
+  },
+  {
+   "name": "ep8-card-question",
+   "beat": "ep8-card-question",
+   "start": 12.8,
+   "dur": 13.2,
+   "src": "/downloads/recut/out/rows/ep8-card-question.mp4",
+   "surface": "card",
+   "port": 3000,
+   "declared_states": null,
+   "frames": [],
+   "states_rendered": 4,
+   "states_measured": 4,
+   "cut_note": "measured cuts equal rendered states (4)",
+   "lines": [
+    "ep8-b0-l2"
+   ],
+   "lines_source": "each builder src/ep8_row*.py names the narration lines it paints; the four capture rows are named by their take marks. ep8-b6-l2 belongs to ep8-b6-confirm because the overlap in ep8-b6-attack was cut at assembly (STATE 04:27)."
+  },
+  {
+   "name": "ep8-card-one-review",
+   "beat": "ep8-card-one-review",
+   "start": 26.0,
+   "dur": 21.367,
+   "src": "/downloads/recut/out/rows/ep8-card-one-review.mp4",
+   "surface": "card",
+   "port": 3000,
+   "declared_states": null,
+   "frames": [],
+   "states_rendered": 7,
+   "states_measured": 6,
+   "cut_note": "scene detection at 0.005 finds 6 pictures, the renderer draws 7 states: two consecutive states share one picture, so the boundary between them is not a cut. Times for this row are the module arithmetic over 21.367 s, not the measured cuts.",
+   "lines": [
+    "ep8-b0-l3"
+   ],
+   "lines_source": "each builder src/ep8_row*.py names the narration lines it paints; the four capture rows are named by their take marks. ep8-b6-l2 belongs to ep8-b6-confirm because the overlap in ep8-b6-attack was cut at assembly (STATE 04:27)."
+  },
+  {
+   "name": "ep8-the-path",
+   "beat": "ep8-the-path",
+   "start": 47.367,
+   "dur": 16.2,
+   "src": "/downloads/recut/out/rows/ep8-the-path.mp4",
+   "surface": "terminal",
+   "port": 3000,
+   "declared_states": null,
+   "frames": [],
+   "states_measured": null,
+   "states_rendered": null,
+   "cut_note": "no zoom renderer: no drawn record and no state count for this row",
+   "dur_note": "measured from the picture, not copied from a declaration: delivered video stream 16.200 s, re-cut video stream 16.200 s, 486 frames both. The previous value 16.277 s was never a measurement of either file.",
+   "lines": [
+    "ep8-b1-l1"
+   ],
+   "lines_source": "each builder src/ep8_row*.py names the narration lines it paints; the four capture rows are named by their take marks. ep8-b6-l2 belongs to ep8-b6-confirm because the overlap in ep8-b6-attack was cut at assembly (STATE 04:27)."
+  },
+  {
+   "name": "ep8-card-three-places",
+   "beat": "ep8-card-three-places",
+   "start": 63.644,
+   "dur": 27.433,
+   "src": "/downloads/recut/out/rows/ep8-card-three-places.mp4",
+   "surface": "card",
+   "port": 3000,
+   "declared_states": null,
+   "frames": [],
+   "states_rendered": 9,
+   "states_measured": 9,
+   "cut_note": "measured cuts equal rendered states (9)",
+   "lines": [
+    "ep8-b1-l2",
+    "ep8-b1-l3"
+   ],
+   "lines_source": "each builder src/ep8_row*.py names the narration lines it paints; the four capture rows are named by their take marks. ep8-b6-l2 belongs to ep8-b6-confirm because the overlap in ep8-b6-attack was cut at assembly (STATE 04:27)."
+  },
+  {
+   "name": "ep8-b2-l1",
+   "beat": "ep8-b2-l1",
+   "start": 91.077,
+   "dur": 23.033,
+   "src": "/downloads/recut/out/rows/ep8-b2-l1.mp4",
+   "surface": "terminal",
+   "port": 3000,
+   "declared_states": null,
+   "frames": [],
+   "states_measured": null,
+   "states_rendered": null,
+   "cut_note": "no zoom renderer: no drawn record and no state count for this row",
+   "lines": [
+    "ep8-b2-l1"
+   ],
+   "lines_source": "each builder src/ep8_row*.py names the narration lines it paints; the four capture rows are named by their take marks. ep8-b6-l2 belongs to ep8-b6-confirm because the overlap in ep8-b6-attack was cut at assembly (STATE 04:27)."
+  },
+  {
+   "name": "ep8-b2-l2",
+   "beat": "ep8-b2-l2",
+   "start": 114.11,
+   "dur": 18.6,
+   "src": "/downloads/recut/out/rows/ep8-b2-l2.mp4",
+   "surface": "terminal",
+   "port": 3000,
+   "declared_states": null,
+   "frames": [],
+   "states_measured": null,
+   "states_rendered": null,
+   "cut_note": "no zoom renderer: no drawn record and no state count for this row",
+   "lines": [
+    "ep8-b2-l2"
+   ],
+   "lines_source": "each builder src/ep8_row*.py names the narration lines it paints; the four capture rows are named by their take marks. ep8-b6-l2 belongs to ep8-b6-confirm because the overlap in ep8-b6-attack was cut at assembly (STATE 04:27)."
+  },
+  {
+   "name": "ep8-card-smell",
+   "beat": "ep8-card-smell",
+   "start": 132.71,
+   "dur": 15.967,
+   "src": "/downloads/recut/out/rows/ep8-card-smell.mp4",
+   "surface": "card",
+   "port": 3000,
+   "declared_states": null,
+   "frames": [],
+   "states_rendered": 6,
+   "states_measured": 6,
+   "cut_note": "measured cuts equal rendered states (6)",
+   "lines": [
+    "ep8-b3-l1"
+   ],
+   "lines_source": "each builder src/ep8_row*.py names the narration lines it paints; the four capture rows are named by their take marks. ep8-b6-l2 belongs to ep8-b6-confirm because the overlap in ep8-b6-attack was cut at assembly (STATE 04:27)."
+  },
+  {
+   "name": "ep8-card-cheap-fixes",
+   "beat": "ep8-card-cheap-fixes",
+   "start": 148.677,
+   "dur": 36.133,
+   "src": "/downloads/recut/out/rows/ep8-card-cheap-fixes.mp4",
+   "surface": "card",
+   "port": 3000,
+   "declared_states": null,
+   "frames": [],
+   "states_rendered": 13,
+   "states_measured": 13,
+   "cut_note": "measured cuts equal rendered states (13)",
+   "lines": [
+    "ep8-b3-l2",
+    "ep8-b3-l3"
+   ],
+   "lines_source": "each builder src/ep8_row*.py names the narration lines it paints; the four capture rows are named by their take marks. ep8-b6-l2 belongs to ep8-b6-confirm because the overlap in ep8-b6-attack was cut at assembly (STATE 04:27)."
+  },
+  {
+   "name": "ep8-card-reader-one",
+   "beat": "ep8-card-reader-one",
+   "start": 184.81,
+   "dur": 17.066,
+   "src": "/downloads/recut/out/rows/ep8-card-reader-one.mp4",
+   "surface": "card",
+   "port": 3000,
+   "declared_states": null,
+   "frames": [],
+   "states_rendered": 6,
+   "states_measured": 6,
+   "cut_note": "measured cuts equal rendered states (6)",
+   "lines": [
+    "ep8-b4-l1"
+   ],
+   "lines_source": "each builder src/ep8_row*.py names the narration lines it paints; the four capture rows are named by their take marks. ep8-b6-l2 belongs to ep8-b6-confirm because the overlap in ep8-b6-attack was cut at assembly (STATE 04:27)."
+  },
+  {
+   "name": "ep8-card-two-readers",
+   "beat": "ep8-card-two-readers",
+   "start": 201.876,
+   "dur": 42.367,
+   "src": "/downloads/recut/out/rows/ep8-card-two-readers.mp4",
+   "surface": "card",
+   "port": 3000,
+   "declared_states": null,
+   "frames": [],
+   "states_rendered": 13,
+   "states_measured": 13,
+   "cut_note": "measured cuts equal rendered states (13)",
+   "lines": [
+    "ep8-b4-l2",
+    "ep8-b4-l3",
+    "ep8-b4-l4"
+   ],
+   "lines_source": "each builder src/ep8_row*.py names the narration lines it paints; the four capture rows are named by their take marks. ep8-b6-l2 belongs to ep8-b6-confirm because the overlap in ep8-b6-attack was cut at assembly (STATE 04:27)."
+  },
+  {
+   "name": "ep8-card-steps-four-five",
+   "beat": "ep8-card-steps-four-five",
+   "start": 244.243,
+   "dur": 28.967,
+   "src": "/downloads/recut/out/rows/ep8-card-steps-four-five.mp4",
+   "surface": "card",
+   "port": 3000,
+   "declared_states": null,
+   "frames": [],
+   "states_rendered": 9,
+   "states_measured": 9,
+   "cut_note": "measured cuts equal rendered states (9)",
+   "lines": [
+    "ep8-b5-l1",
+    "ep8-b5-l2"
+   ],
+   "lines_source": "each builder src/ep8_row*.py names the narration lines it paints; the four capture rows are named by their take marks. ep8-b6-l2 belongs to ep8-b6-confirm because the overlap in ep8-b6-attack was cut at assembly (STATE 04:27)."
+  },
+  {
+   "name": "ep8-b6-attack-l1",
+   "beat": "ep8-b6-attack-l1",
+   "start": 273.21,
+   "dur": 18.867,
+   "src": "/downloads/recut/out/rows/ep8-b6-attack-l1.mp4",
+   "surface": "terminal",
+   "port": 3000,
+   "declared_states": null,
+   "frames": [],
+   "states_measured": null,
+   "states_rendered": null,
+   "cut_note": "no zoom renderer: no drawn record and no state count for this row",
+   "lines": [
+    "ep8-b6-l1"
+   ],
+   "lines_source": "each builder src/ep8_row*.py names the narration lines it paints; the four capture rows are named by their take marks. ep8-b6-l2 belongs to ep8-b6-confirm because the overlap in ep8-b6-attack was cut at assembly (STATE 04:27)."
+  },
+  {
+   "name": "ep8-b6-confirm",
+   "beat": "ep8-b6-confirm",
+   "start": 292.077,
+   "dur": 14.533,
+   "src": "/downloads/recut/out/rows/ep8-b6-confirm.mp4",
+   "surface": "card",
+   "port": 3000,
+   "declared_states": null,
+   "frames": [],
+   "states_rendered": 7,
+   "states_measured": 7,
+   "cut_note": "measured cuts equal rendered states (7)",
+   "lines": [
+    "ep8-b6-l2"
+   ],
+   "lines_source": "each builder src/ep8_row*.py names the narration lines it paints; the four capture rows are named by their take marks. ep8-b6-l2 belongs to ep8-b6-confirm because the overlap in ep8-b6-attack was cut at assembly (STATE 04:27)."
+  },
+  {
+   "name": "ep8-card-control-station",
+   "beat": "ep8-card-control-station",
+   "start": 306.61,
+   "dur": 23.867,
+   "src": "/downloads/recut/out/rows/ep8-card-control-station.mp4",
+   "surface": "card",
+   "port": 3000,
+   "declared_states": null,
+   "frames": [],
+   "states_rendered": 10,
+   "states_measured": 10,
+   "cut_note": "measured cuts equal rendered states (10)",
+   "lines": [
+    "ep8-b6-l3"
+   ],
+   "lines_source": "each builder src/ep8_row*.py names the narration lines it paints; the four capture rows are named by their take marks. ep8-b6-l2 belongs to ep8-b6-confirm because the overlap in ep8-b6-attack was cut at assembly (STATE 04:27)."
+  },
+  {
+   "name": "ep8-card-effect",
+   "beat": "ep8-card-effect",
+   "start": 330.477,
+   "dur": 25.4,
+   "src": "/downloads/recut/out/rows/ep8-card-effect.mp4",
+   "surface": "card",
+   "port": 3000,
+   "declared_states": null,
+   "frames": [],
+   "states_rendered": 10,
+   "states_measured": 10,
+   "cut_note": "measured cuts equal rendered states (10)",
+   "lines": [
+    "ep8-b6-l4",
+    "ep8-b6-l5"
+   ],
+   "lines_source": "each builder src/ep8_row*.py names the narration lines it paints; the four capture rows are named by their take marks. ep8-b6-l2 belongs to ep8-b6-confirm because the overlap in ep8-b6-attack was cut at assembly (STATE 04:27)."
+  },
+  {
+   "name": "ep8-card-what-changed",
+   "beat": "ep8-card-what-changed",
+   "start": 355.877,
+   "dur": 31.867,
+   "src": "/downloads/recut/out/rows/ep8-card-what-changed.mp4",
+   "surface": "card",
+   "port": 3000,
+   "declared_states": null,
+   "frames": [],
+   "states_rendered": 13,
+   "states_measured": 13,
+   "cut_note": "measured cuts equal rendered states (13)",
+   "lines": [
+    "ep8-b7-l1",
+    "ep8-b7-l2"
+   ],
+   "lines_source": "each builder src/ep8_row*.py names the narration lines it paints; the four capture rows are named by their take marks. ep8-b6-l2 belongs to ep8-b6-confirm because the overlap in ep8-b6-attack was cut at assembly (STATE 04:27)."
+  },
+  {
+   "name": "ep8-card-date-gaps",
+   "beat": "ep8-card-date-gaps",
+   "start": 387.744,
+   "dur": 24.6,
+   "src": "/downloads/recut/out/rows/ep8-card-date-gaps.mp4",
+   "surface": "card",
+   "port": 3000,
+   "declared_states": null,
+   "frames": [],
+   "states_rendered": 11,
+   "states_measured": 11,
+   "cut_note": "measured cuts equal rendered states (11)",
+   "lines": [
+    "ep8-b7-l3"
+   ],
+   "lines_source": "each builder src/ep8_row*.py names the narration lines it paints; the four capture rows are named by their take marks. ep8-b6-l2 belongs to ep8-b6-confirm because the overlap in ep8-b6-attack was cut at assembly (STATE 04:27)."
+  },
+  {
+   "name": "ep8-card-naive",
+   "beat": "ep8-card-naive",
+   "start": 412.344,
+   "dur": 24.367,
+   "src": "/downloads/recut/out/rows/ep8-card-naive.mp4",
+   "surface": "card",
+   "port": 3000,
+   "declared_states": null,
+   "frames": [],
+   "states_rendered": 9,
+   "states_measured": 9,
+   "cut_note": "measured cuts equal rendered states (9)",
+   "lines": [
+    "ep8-b8-l1"
+   ],
+   "lines_source": "each builder src/ep8_row*.py names the narration lines it paints; the four capture rows are named by their take marks. ep8-b6-l2 belongs to ep8-b6-confirm because the overlap in ep8-b6-attack was cut at assembly (STATE 04:27)."
+  },
+  {
+   "name": "ep8-card-fix-holds",
+   "beat": "ep8-card-fix-holds",
+   "start": 436.711,
+   "dur": 35.0,
+   "src": "/downloads/recut/out/rows/ep8-card-fix-holds.mp4",
+   "surface": "card",
+   "port": 3000,
+   "declared_states": null,
+   "frames": [],
+   "states_rendered": 17,
+   "states_measured": 17,
+   "cut_note": "measured cuts equal rendered states (17)",
+   "lines": [
+    "ep8-b8-l2",
+    "ep8-b8-l3"
+   ],
+   "lines_source": "each builder src/ep8_row*.py names the narration lines it paints; the four capture rows are named by their take marks. ep8-b6-l2 belongs to ep8-b6-confirm because the overlap in ep8-b6-attack was cut at assembly (STATE 04:27)."
+  },
+  {
+   "name": "ep8-card-variant",
+   "beat": "ep8-card-variant",
+   "start": 471.711,
+   "dur": 24.874,
+   "src": "/downloads/recut/out/rows/ep8-card-variant.mp4",
+   "surface": "card",
+   "port": 3000,
+   "declared_states": null,
+   "frames": [],
+   "states_rendered": 11,
+   "states_measured": 11,
+   "cut_note": "measured cuts equal rendered states (11)",
+   "lines": [
+    "ep8-b8-l4",
+    "ep8-b8-l5"
+   ],
+   "lines_source": "each builder src/ep8_row*.py names the narration lines it paints; the four capture rows are named by their take marks. ep8-b6-l2 belongs to ep8-b6-confirm because the overlap in ep8-b6-attack was cut at assembly (STATE 04:27)."
+  },
+  {
+   "name": "ep8-card-other-feature",
+   "beat": "ep8-card-other-feature",
+   "start": 496.585,
+   "dur": 47.833,
+   "src": "/downloads/recut/out/rows/ep8-card-other-feature.mp4",
+   "surface": "card",
+   "port": 3000,
+   "declared_states": null,
+   "frames": [],
+   "states_rendered": 20,
+   "states_measured": 20,
+   "cut_note": "measured cuts equal rendered states (20)",
+   "lines": [
+    "ep8-b9-l1",
+    "ep8-b9-l2",
+    "ep8-b9-l3"
+   ],
+   "lines_source": "each builder src/ep8_row*.py names the narration lines it paints; the four capture rows are named by their take marks. ep8-b6-l2 belongs to ep8-b6-confirm because the overlap in ep8-b6-attack was cut at assembly (STATE 04:27)."
+  },
+  {
+   "name": "ep8-card-smells-line-control",
+   "beat": "ep8-card-smells-line-control",
+   "start": 544.418,
+   "dur": 48.767,
+   "src": "/downloads/recut/out/rows/ep8-card-smells-line-control.mp4",
+   "surface": "card",
+   "port": 3000,
+   "declared_states": null,
+   "frames": [],
+   "states_rendered": 22,
+   "states_measured": 22,
+   "cut_note": "measured cuts equal rendered states (22)",
+   "lines": [
+    "ep8-b10-l1",
+    "ep8-b10-l2",
+    "ep8-b10-l3"
+   ],
+   "lines_source": "each builder src/ep8_row*.py names the narration lines it paints; the four capture rows are named by their take marks. ep8-b6-l2 belongs to ep8-b6-confirm because the overlap in ep8-b6-attack was cut at assembly (STATE 04:27)."
+  },
+  {
+   "name": "ep8-card-not-tested",
+   "beat": "ep8-card-not-tested",
+   "start": 593.185,
+   "dur": 23.967,
+   "src": "/downloads/recut/out/rows/ep8-card-not-tested.mp4",
+   "surface": "card",
+   "port": 3000,
+   "declared_states": null,
+   "frames": [],
+   "states_rendered": 10,
+   "states_measured": 10,
+   "cut_note": "measured cuts equal rendered states (10)",
+   "lines": [
+    "ep8-b10-l4",
+    "ep8-b10-l5"
+   ],
+   "lines_source": "each builder src/ep8_row*.py names the narration lines it paints; the four capture rows are named by their take marks. ep8-b6-l2 belongs to ep8-b6-confirm because the overlap in ep8-b6-attack was cut at assembly (STATE 04:27)."
+  }
+ ],
+ "source": "/downloads/recut/out/ep8-assembled.mp4",
+ "note": "ep8 declared for the gate: surface from the renderer that built each row (20 rows have a zoom card renderer, the other 4 have none and are terminal), port 3000 for every row (one port per episode), declared_states null where no row spec exists. No other field invented. ep8-card-target carries a states array with kind and code for the assumption row; the other 23 rows declare no states yet, so their absence is an absence, not a pass."
+}

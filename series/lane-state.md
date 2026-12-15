@@ -5600,3 +5600,63 @@ real defect in my file: lead_trim None -> "not a number"; speech None -> "not a 
 first draft carried every row with nulls. The 12 rows without a starts record are SKIPPED and named
 in rows_without_speech_record rather than carried with a null, because a null is a row claiming to
 have been measured. Final: sync.load_row_starts returns 16 rows, clip_path resolves on disk.
+
+## 22:07 THE SHEET: FAIL, three failing checks, and all three are my inputs
+
+live-gate/1.2.37 (build 068c89c56ca726f511f064478f3b1ec178fa006686dadc1e2f469555f39a3865),
+master out/ep8-assembled-fix.mp4 md5 1bc3c7de35d10644929f67f2c63c5f03, gate's master sha256
+6d897323ecb3e7fea8f855dc7925296c6139abd61e9ab198315c81239d1b1797. Sheet out/ep8-fix37.sheet.json,
+exit 1 at 22:07:02 after 2153.3 s.
+
+VERDICT as printed: "VERDICT        FAIL  - 4 check(s) UNMEASURED (DECLARATION CONTINUITY, FRAMES /
+SECONDS, LINE NUMBERS, TERMINAL COMMAND): an unmeasured check refuses PASS"
+
+GATE_SUMMARY: 19 checks, 7 pass, 3 fail, 0 not_run, 4 unmeasured, 4 not_measured, 0 not_applicable,
+4 diagnostic, 1 review; failing = ['drawn text', 'placeholders', 'sync']; frames_record 211,
+frames_declared 24, unexercised 647.
+
+WHAT PASSED THAT MATTERS: EDGE did not fail. The re-cut terminal rows cleared the check the whole
+exercise was for. Card furniture rail and lower_rule true, amber_lower 0.0 (the known open question).
+
+THE THREE FAILURES, all mine:
+1. sync, "no lines to align": every narration line "has no row in the timeline, so it was never
+   scheduled". out/ep8.timeline.declared.json has no `lines` mapping per row (ep7's timeline has
+   one), and the log adds on 16 rows "src is a str, not a list of shots: ignored". The check had no
+   subject.
+2. placeholders, 2 hits: "frame ep8-card-one-review-0 field "drawn_text" rendered empty" at 26.0 s,
+   and -1 at 29.033 s. `drawn_text` is a field I added in payload v4 to preserve the old string; it
+   is empty on those two frames, so the check flagged an empty authored field.
+3. drawn text, 16 of 211 frames: ordered-contiguous-run breaks, e.g. ep8-card-three-places-8 - the
+   plan declares 'والـparser بيمشي على قواعد الـHTML · قواعد HTML · القرار عند parser' and the drawn
+   record does not contain it as an ordered run. Checked by hand on that frame: the record does
+   carry the words (the band and the card both print them, so والـparser appears twice) and the plan
+   line carries "·" separators the token stream does not reproduce in that order. 183 of 211 payload
+   frames carry a middot in their plan line. UNVERIFIED whether this is a misdraw or a
+   plan-extraction artefact - one frame has to be looked at, and I have not looked at it.
+
+## 22:09 the drawn-text failure, decided by ONE FRAME rather than by the count
+
+Main's test: open ep8-card-three-places-8 at its own time and read the card. Done - the frame is
+out/ep8-assembled-fix.mp4 at t=87.844 (row out/rows-fix/ep8-card-three-places.mp4).
+
+WHAT THE CARD SHOWS: the band reads "THREE PLACES - THE SAME STRING, THREE PLACES IN THE HTML"; the
+headline reads "القرار عند الـparser"; below the rule there is a second block with the same words
+laid out, and one word at the bottom left is clipped by its own box ("عندل"). There are NO middots
+in the Arabic and only the final clause is on the card.
+
+THE PLAN for that state declares the whole joined line. So the plan field is a JOINED SUMMARY of the
+row's copy, not the copy as revealed at that state. That is a plan-extraction defect and it is mine,
+not the gate's - and it is why 16 of 211 frames fail the contiguous-run test while 195 pass.
+
+The fix is not to take the plan from the drawn record (that would compare the subject with itself).
+The per-state copy of record lives in each row's builder (src/ep8_row*.py CLAIMS/COPY lists); the
+card-copy baseline's per-state lines are the joined summary, so the payload's plan must be rebuilt
+per state from the builder's own per-state copy, joined by row id and state id.
+
+FIXED NOW, both mine and cheap:
+- payload v5, sha256 61054de69bf126e1d7a6832adebfe4fc16fd0280e89e1796ff722bde08780628: the
+  `drawn_text` field is gone. It was v4's provenance copy of the old string, empty on two frames,
+  and the placeholders check flagged it as an empty authored field - correctly. Verified through
+  gate.frames_meta: 211 by_id, 0 frames without a drawn record, no drawn_text anywhere.
+
+NOT FIXED, named: the timeline `lines` mapping (sync had no subject), and the per-state plan field.
