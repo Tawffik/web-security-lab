@@ -59,9 +59,13 @@ and derivable from their rows; a take that exists once does not.
 
 ## Open
 
-1. DRAWN TEXT fails on four card states with no drawn record, named in the payload: `ep0-r1-s01`,
-   `ep0-r1-s02` (opening stills shot from a version of the card the renderer no longer produces -
-   best match 0.07 across 711 renders), `ep0-r5-s01`, `ep0-r8-s04` (the plan declares no picture).
+1. DRAWN TEXT fails on three card states with no drawn record, named in the payload: `ep0-r1-s01` and
+   `ep0-r1-s02` (opening stills shot from a version of the card the renderer no longer produces - best
+   match 0.07 across 711 renders) and `ep0-r5-s01` (a still that predates the card's current text,
+   best 0.319). A fourth, `ep0-r8-s04`, was a bug in the payload builder and not in the plan: ep0-r8's
+   four states are a leading gap plus three pictures, and the builder had mapped the three source
+   entries from the gap onwards, so the last state was given no picture. Fixed by mapping the sources
+   after the gap; the plan is unchanged and r8 declares what the row shows.
 2. live-gate/1.2.32 crashes on a schema-legal string `drawn` record (`checks.py`, `_slots_of_line`).
    The changelog says the drawn-text line changed again in 1.2.33 and 1.2.34, so the run waits on a
    gate built from main rather than on a payload reshaped to fit the reader.

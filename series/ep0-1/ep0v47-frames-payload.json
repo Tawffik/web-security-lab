@@ -2,6 +2,8 @@
  "payload_version": 3,
  "deck": "ep0-v47",
  "fps": 30,
+ "plan_source": "baseline extracted from this deck: the plan /downloads/timeline-states-ep0v47.json, drawn text taken from the render sidecars of public/card.html and public/card-orig.html and from the row command records",
+ "plan_source_kind": "baseline",
  "lab_root": "/home/sandbox/work/labB/security-lab-b221158",
  "lab_commit": "b221158b0d3c07dc2592cba4b2899d18137d8207",
  "lab_tree": "d9a6d04b009e78799d4bc1b4ab4e3499372dd25d",
@@ -593,7 +595,7 @@
   },
   {
    "id": "ep0-r8-s03",
-   "surface": "live",
+   "surface": "card",
    "kind": "table",
    "start": 197.433,
    "end": 200.833,
@@ -602,7 +604,7 @@
   },
   {
    "id": "ep0-r8-s04",
-   "surface": "card",
+   "surface": "live",
    "kind": "terminal",
    "start": 200.833,
    "end": 202.7,
@@ -819,35 +821,14 @@
    "t": 194.033,
    "kind": "table",
    "drawn": "THE GATE · FOUR SENTENCES | بوابة الأربع جمل | <span class=\"ls\">الحلقة ما خلصتش</span> | <span class=\"ls\">لو الأربعة دول مش موجودين: السطر، والكنترول، واللي ما اختبرتوش، واللي بعده.</span><br><span class=\"ls\">أربع جمل، مش تلخيص.</span> | NILESHOP · SECURITY LAB",
+   "file": "/downloads/ep0s-b7-gateend-2.png"
+  },
+  "ep0-r8-s03": {
+   "id": "ep0-r8-s03",
+   "t": 197.433,
+   "kind": "table",
+   "drawn": "THE GATE · FOUR SENTENCES | بوابة الأربع جمل | <span class=\"ls\">الحلقة ما خلصتش</span> | <span class=\"ls\">لو الأربعة دول مش موجودين: السطر، والكنترول، واللي ما اختبرتوش، واللي بعده.</span><br><span class=\"ls\">أربع جمل، مش تلخيص.</span> | NILESHOP · SECURITY LAB",
    "file": "/downloads/ep0s-b7-gateend-3.png"
-  },
-  "ep0-r5-b-s03": {
-   "id": "ep0-r5-b-s03",
-   "t": 117.633,
-   "kind": "table",
-   "drawn": "lab:~/security-lab$ curl -s -D - -o /dev/null -H 'x-lab-build: vuln' 'localhost:3000/go?next=//evil.example'",
-   "source": "the take's own command record (command-records/1, row ep0-r5-b); the states sit inside the motion take, so the picture is the terminal running that command"
-  },
-  "ep0-r5-b-s04": {
-   "id": "ep0-r5-b-s04",
-   "t": 121.133,
-   "kind": "table",
-   "drawn": "lab:~/security-lab$ curl -s -D - -o /dev/null -H 'x-lab-build: vuln' 'localhost:3000/go?next=//evil.example'",
-   "source": "the take's own command record (command-records/1, row ep0-r5-b); the states sit inside the motion take, so the picture is the terminal running that command"
-  },
-  "ep0-r5-b-s05": {
-   "id": "ep0-r5-b-s05",
-   "t": 124.633,
-   "kind": "table",
-   "drawn": "lab:~/security-lab$ curl -s -D - -o /dev/null -H 'x-lab-build: vuln' 'localhost:3000/go?next=//evil.example'",
-   "source": "the take's own command record (command-records/1, row ep0-r5-b); the states sit inside the motion take, so the picture is the terminal running that command"
-  },
-  "ep0-r5-b-s06": {
-   "id": "ep0-r5-b-s06",
-   "t": 128.133,
-   "kind": "table",
-   "drawn": "lab:~/security-lab$ curl -s -D - -o /dev/null -H 'x-lab-build: vuln' 'localhost:3000/go?next=//evil.example'",
-   "source": "the take's own command record (command-records/1, row ep0-r5-b); the states sit inside the motion take, so the picture is the terminal running that command"
   },
   "ep0-r1-s03": {
    "id": "ep0-r1-s03",
@@ -855,9 +836,35 @@
    "kind": "table",
    "drawn": "EP 0 | الحلقة صفر | ريكوست واحد،<br>مرتين | نفس الريكوست، ونفس التطبيق، ونفس السطر في الكود.<br>الحاجة الوحيدة اللي بتتغير هي النسخة اللي شغالة.<br><br>والعادة اللي الحلقة دي بتوريك إياها،<br>وكل حلقة بعدها هتتحاكم بيها: <span style=\"color:#ffd166\">سمّي اللي ما اختبرتوش</span>. | NILESHOP · SECURITY LAB",
    "file": "/downloads/ep0s-b0-open-3.png",
-   "source": "card-orig.html?n=open&r=2, matched to this still at r=1.0000"
+   "source": "card-orig.html?n=open&r=2, matched at r=1.0000"
+  },
+  "ep0-r5-b-s03": {
+   "id": "ep0-r5-b-s03",
+   "t": 117.633,
+   "kind": "table",
+   "drawn": "lab:~/security-lab$ curl -s -D - -o /dev/null -H 'x-lab-build: vuln' 'localhost:3000/go?next=//evil.example'",
+   "source": "the take's own command record (command-records/1, row ep0-r5-b)"
+  },
+  "ep0-r5-b-s04": {
+   "id": "ep0-r5-b-s04",
+   "t": 121.133,
+   "kind": "table",
+   "drawn": "lab:~/security-lab$ curl -s -D - -o /dev/null -H 'x-lab-build: vuln' 'localhost:3000/go?next=//evil.example'",
+   "source": "the take's own command record (command-records/1, row ep0-r5-b)"
+  },
+  "ep0-r5-b-s05": {
+   "id": "ep0-r5-b-s05",
+   "t": 124.633,
+   "kind": "table",
+   "drawn": "lab:~/security-lab$ curl -s -D - -o /dev/null -H 'x-lab-build: vuln' 'localhost:3000/go?next=//evil.example'",
+   "source": "the take's own command record (command-records/1, row ep0-r5-b)"
+  },
+  "ep0-r5-b-s06": {
+   "id": "ep0-r5-b-s06",
+   "t": 128.133,
+   "kind": "table",
+   "drawn": "lab:~/security-lab$ curl -s -D - -o /dev/null -H 'x-lab-build: vuln' 'localhost:3000/go?next=//evil.example'",
+   "source": "the take's own command record (command-records/1, row ep0-r5-b)"
   }
- },
- "plan_source": "baseline extracted from this deck: the plan /downloads/timeline-states-ep0v47.json, drawn text taken from the render sidecars of public/card.html and public/card-orig.html and from the row command records",
- "plan_source_kind": "baseline"
+ }
 }
