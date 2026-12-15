@@ -5579,3 +5579,24 @@ with build_candidate.py: /downloads/live-gate-1.2.37-candidate.pyz, sha256
 651f8b164f11fe696b5739d27d0e5e5ab2a39e12a5d9768c7312edcd96a53844, 249,517 B, payload_sha256
 068c89c56ca726f511f064478f3b1ec178fa006686dadc1e2f469555f39a3865. Not the stale 1.2.32. Running
 detached via run_gate_fix37.sh into out/.gate-ep8-fix37, sheet out/ep8-fix37.sheet.json.
+
+## 21:25 the ep7 --row-starts sidecar is BUILT and accepted by the gate's own loader
+
+out/ep7.row-starts.json, built by src/row_starts_ep7.py in the shape sync.load_row_starts names:
+row | clip | lead_trim | speech | source_sha256. 16 rows accepted, 12 skipped and named.
+
+- clip is the ROW MP4, relative to the sidecar ("rows/<row>.mp4"), because a deck moves between
+  lanes and boxes and an absolute path stops working the moment the sidecar is copied.
+- lead_trim is 0.000 on every row as a declaration, not a guess: the clip IS the row's own mp4, so
+  its first sample is the row's first sample by construction, and on the 16 rows that carry a
+  starts record the first line's seg_start confirms 0.000.
+- speech is the measured onset INSIDE the already-trimmed clip - the first line's `speech`, not a
+  sum. Summing was my first version and it was wrong: the field is an onset, the gate prints it and
+  never uses it as the expected value, and a sum would double-count.
+- source_sha256 is the hash of each clip, so a sidecar cannot be read against the wrong deck.
+
+PROVED BY EXERCISING THE LOADER, not by reading the schema. Three refusals in a row, each one a
+real defect in my file: lead_trim None -> "not a number"; speech None -> "not a number"; and the
+first draft carried every row with nulls. The 12 rows without a starts record are SKIPPED and named
+in rows_without_speech_record rather than carried with a null, because a null is a row claiming to
+have been measured. Final: sync.load_row_starts returns 16 rows, clip_path resolves on disk.

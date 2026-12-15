@@ -158,3 +158,10 @@ check. The records are the page's own per-state files (frames8/rowN-M.drawn.json
 map is per builder, not the deck order. Proved by running gate.frames_meta and
 checks._line_provenance on the old and new payloads: the old raises the crash, the new attributes
 209 of 209 plan lines with none unattributed.
+
+## 21:25 ep7 row-starts sidecar
+
+sync.load_row_starts requires row, clip (relative to the sidecar), lead_trim and speech to be
+numbers on every row; a row without a speech record must be SKIPPED and named, not carried with a
+null. Built by src/row_starts_ep7.py into out/ep7.row-starts.json: 16 rows accepted, 12 named as
+skipped. Validated by calling the gate's own loader, which refused the first three drafts.

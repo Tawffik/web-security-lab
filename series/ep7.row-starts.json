@@ -1,0 +1,133 @@
+{
+ "rows": [
+  {
+   "row": "ep7-b0-target",
+   "clip": "rows/ep7-b0-target.mp4",
+   "lead_trim": 0.0,
+   "speech": 0.015,
+   "source_sha256": "3c6d5e004245d40d58a2d420ad6665a73f57e00964ae4bfa3d6e858b8248b6e8"
+  },
+  {
+   "row": "ep7-b0-question",
+   "clip": "rows/ep7-b0-question.mp4",
+   "lead_trim": 0.0,
+   "speech": 0.0,
+   "source_sha256": "86dfca794fe41d9f91c5ead3f92c522a8da8e5dc0e34142f72a6d8aec1a75ce7"
+  },
+  {
+   "row": "ep7-b4-reader-one",
+   "clip": "rows/ep7-b4-reader-one.mp4",
+   "lead_trim": 0.0,
+   "speech": 0.015,
+   "source_sha256": "7664a7ec3d7030b7ee3e08deef77d03c76aa4ec23a79e826ed8929ab1c678573"
+  },
+  {
+   "row": "ep7-b4-xss",
+   "clip": "rows/ep7-b4-xss.mp4",
+   "lead_trim": 0.0,
+   "speech": 0.3,
+   "source_sha256": "a3a8a4b5ffd5d8d2bc1143843cd746148eb5c8459c811026f7da95fecc48f2e9"
+  },
+  {
+   "row": "z1-control-vuln",
+   "clip": "rows/z1-control-vuln.mp4",
+   "lead_trim": 0.0,
+   "speech": 0.245,
+   "source_sha256": "5304d3729e1d17511a0e6e4bb15183a7e556a803db74b86a0fa00e80a11e9763"
+  },
+  {
+   "row": "z2-control-fixed",
+   "clip": "rows/z2-control-fixed.mp4",
+   "lead_trim": 0.0,
+   "speech": 0.2,
+   "source_sha256": "ee5d4dfbdbe2447791d784cd54e68e02beebb6253fa4429acf28a6caf0564c21"
+  },
+  {
+   "row": "z3-attack-vuln",
+   "clip": "rows/z3-attack-vuln.mp4",
+   "lead_trim": 0.0,
+   "speech": 0.05,
+   "source_sha256": "c630fb4f332a6bc3f5aee209ce0e185c4ec727e003a1399bfd648d58c09876b1"
+  },
+  {
+   "row": "z5-confirm-vuln",
+   "clip": "rows/z5-confirm-vuln.mp4",
+   "lead_trim": 0.0,
+   "speech": 0.085,
+   "source_sha256": "ce0a7208e3b87ce82357e9d7475fc18ca3f994ff795575857c2b4f7307ef322d"
+  },
+  {
+   "row": "z7-confirm-table",
+   "clip": "rows/z7-confirm-table.mp4",
+   "lead_trim": 0.0,
+   "speech": 0.0,
+   "source_sha256": "fe2fca6c3c80f6dc4dde296e8142f43b2a141d3df332446ad656a4a83882b883"
+  },
+  {
+   "row": "z6-confirm-fixed",
+   "clip": "rows/z6-confirm-fixed.mp4",
+   "lead_trim": 0.0,
+   "speech": 0.08,
+   "source_sha256": "a627ac6496412c04da29111009cd5bec648fdc05c6b8b895cc7d918d5c742121"
+  },
+  {
+   "row": "ep7-b7-what-changed",
+   "clip": "rows/ep7-b7-what-changed.mp4",
+   "lead_trim": 0.0,
+   "speech": 0.0,
+   "source_sha256": "7d49425ec10a383bf1700f4fd8a237071fef12cc63f80fc97be8b6a091fe298c"
+  },
+  {
+   "row": "z8-naive-attack",
+   "clip": "rows/z8-naive-attack.mp4",
+   "lead_trim": 0.0,
+   "speech": 0.005,
+   "source_sha256": "f1c5765e21035f73fb393c20a195fb6ca2032356b0ae8ce3bb4ce2e2362088cb"
+  },
+  {
+   "row": "z4-attack-fixed",
+   "clip": "rows/z4-attack-fixed.mp4",
+   "lead_trim": 0.0,
+   "speech": 0.315,
+   "source_sha256": "5ecf5631e4dcf61766d310d18d14aed0e4f5f972ed73c172493028e201df53a7"
+  },
+  {
+   "row": "ep7-b9-upload",
+   "clip": "rows/ep7-b9-upload.mp4",
+   "lead_trim": 0.0,
+   "speech": 0.0,
+   "source_sha256": "c676b7effdd185857753ad70913ffddae12bd24d2fd15f0ba5615a3287e3c04c"
+  },
+  {
+   "row": "ep7-b10-smells",
+   "clip": "rows/ep7-b10-smells.mp4",
+   "lead_trim": 0.0,
+   "speech": 0.145,
+   "source_sha256": "8ddafee891765f0320583286123e506ac1e9d2b4391a8cbca8ea912ee4212338"
+  },
+  {
+   "row": "ep7-b10-control-gaps",
+   "clip": "rows/ep7-b10-control-gaps.mp4",
+   "lead_trim": 0.0,
+   "speech": 0.115,
+   "source_sha256": "c3ec2ca8d02e376961d426f13d4ff87c5e9628c7ec54e19bec5254cf244a9d83"
+  }
+ ],
+ "rows_without_clip": [],
+ "rows_without_speech_record": [
+  "ep7-part-title",
+  "ep7-b0-l3-two-requests",
+  "ep7-b1-route",
+  "ep7-b1-decides",
+  "ep7-b1-prepared",
+  "ep7-b2-l1",
+  "ep7-b2-l2",
+  "ep7-b2-l3",
+  "ep7-b3-smell",
+  "ep7-b4-reader-two",
+  "ep7-b7-report-finding",
+  "z10-retimed"
+ ],
+ "built_by": "src/row_starts_ep7.py",
+ "note": "clip is the row mp4 itself, not a derived wav; lead_trim is the first line's seg_start in that row's starts record; speech is the sum of the lines' speech in the same record and is absent where no record exists."
+}
