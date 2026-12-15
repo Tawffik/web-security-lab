@@ -1,0 +1,27 @@
+[
+ {
+  "row": "s5b-b7-1",
+  "t": null,
+  "line": "$ curl -s -b 'sid=bob' localhost:4401/orders/1001"
+ },
+ {
+  "row": "s5b-b7-2",
+  "t": null,
+  "line": "$ curl -s -b 'sid=bob' localhost:4401/orders/1001"
+ },
+ {
+  "row": "s5b-b7-3",
+  "t": null,
+  "line": "$ curl -s -b 'sid=bob' localhost:4401/api/orders/1001"
+ },
+ {
+  "row": "s5b-b7-4",
+  "t": null,
+  "line": "$ curl -s -b 'sid=bob' localhost:4401/api/orders/1001"
+ },
+ {
+  "row": "s5b-b7-5",
+  "t": null,
+  "line": "$ curl -s -b 'sid=bob' localhost:4401/api/orders/1001"
+ }
+]

@@ -1,0 +1,164 @@
+[
+ {
+  "row": "s7-b2",
+  "t": 11.567,
+  "frame": "/tmp/cmdcheck/s7/s7-b2-0.png",
+  "line": "$ curl -sG localhost:3811/api/products/search --data-urlencode 'q=lamp'"
+ },
+ {
+  "row": "s7-b2",
+  "t": 14.751,
+  "frame": "/tmp/cmdcheck/s7/s7-b2-1.png",
+  "line": "$ curl -sG localhost:3811/api/products/search --data-urlencode 'q=lamp'"
+ },
+ {
+  "row": "s7-b2",
+  "t": 17.934,
+  "frame": "/tmp/cmdcheck/s7/s7-b2-2.png",
+  "line": "$ curl -sG localhost:3811/api/products/search --data-urlencode 'q=lamp'"
+ },
+ {
+  "row": "s7-b5",
+  "t": 35.35,
+  "frame": "/tmp/cmdcheck/s7/s7-b5-3.png",
+  "line": "$ curl -sG localhost:3812/api/products/search --data-urlencode 'q=x\" OR \"1\"=\"1'"
+ },
+ {
+  "row": "s7-b5",
+  "t": 38.334,
+  "frame": "/tmp/cmdcheck/s7/s7-b5-4.png",
+  "line": "$ curl -sG localhost:3812/api/products/search --data-urlencode 'q=x\" OR \"1\"=\"1'"
+ },
+ {
+  "row": "s7-b5",
+  "t": 41.317,
+  "frame": "/tmp/cmdcheck/s7/s7-b5-5.png",
+  "line": "$ curl -sG localhost:3812/api/products/search --data-urlencode 'q=x\" OR \"1\"=\"1'"
+ },
+ {
+  "row": "s7-b6",
+  "t": 44.483,
+  "frame": "/tmp/cmdcheck/s7/s7-b6-6.png",
+  "line": "$ curl -sG localhost:3812/api/products/search --data-urlencode \"q=' OR 1=1 --\""
+ },
+ {
+  "row": "s7-b6",
+  "t": 47.833,
+  "frame": "/tmp/cmdcheck/s7/s7-b6-7.png",
+  "line": "$ curl -sG localhost:3812/api/products/search --data-urlencode \"q=' OR 1=1 --\""
+ },
+ {
+  "row": "s7-b6",
+  "t": 51.183,
+  "frame": "/tmp/cmdcheck/s7/s7-b6-8.png",
+  "line": "$ curl -sG localhost:3812/api/products/search --data-urlencode \"q=' OR 1=1 --\""
+ },
+ {
+  "row": "s7-b7",
+  "t": 54.417,
+  "frame": "/tmp/cmdcheck/s7/s7-b7-9.png",
+  "line": "$ curl -sG localhost:3812/api/products/search --data-urlencode 'q=x\" OR \"1\"=\"1'"
+ },
+ {
+  "row": "s7-b7",
+  "t": 57.517,
+  "frame": "/tmp/cmdcheck/s7/s7-b7-10.png",
+  "line": "$ curl -sG localhost:3812/api/products/search --data-urlencode 'q=x\" OR \"1\"=\"1'"
+ },
+ {
+  "row": "s7-b7",
+  "t": 60.617,
+  "frame": "/tmp/cmdcheck/s7/s7-b7-11.png",
+  "line": "$ curl -sG localhost:3812/api/products/search --data-urlencode \"q=' OR 1=1 --\""
+ },
+ {
+  "row": "s7-b7",
+  "t": 63.717,
+  "frame": "/tmp/cmdcheck/s7/s7-b7-12.png",
+  "line": "$ curl -sG localhost:3812/api/products/search --data-urlencode \"q=' OR 1=1 --\""
+ },
+ {
+  "row": "s7-b9",
+  "t": 88.767,
+  "frame": "/tmp/cmdcheck/s7/s7-b9-13.png",
+  "line": "$ curl -sG localhost:3812/api/products/search --data-urlencode \"q=' OR 1=1 --\""
+ },
+ {
+  "row": "s7-b9",
+  "t": 91.567,
+  "frame": "/tmp/cmdcheck/s7/s7-b9-14.png",
+  "line": "$ curl -sG localhost:3812/api/products/search --data-urlencode \"q=' OR 1=1 --\""
+ },
+ {
+  "row": "s7-b9",
+  "t": 94.383,
+  "frame": "/tmp/cmdcheck/s7/s7-b9-15.png",
+  "line": "$ curl -sG localhost:3812/api/products/search --data-urlencode \"q=lamp'\""
+ },
+ {
+  "row": "s7-b9",
+  "t": 97.2,
+  "frame": "/tmp/cmdcheck/s7/s7-b9-16.png",
+  "line": "$ curl -sG localhost:3812/api/products/search --data-urlencode \"q=lamp'\""
+ },
+ {
+  "row": "s7-b13",
+  "t": 132.101,
+  "frame": "/tmp/cmdcheck/s7/s7-b13-17.png",
+  "line": "$ curl -sG localhost:3812/api/products/search --data-urlencode \"q=lamp'\""
+ },
+ {
+  "row": "s7-b13",
+  "t": 134.767,
+  "frame": "/tmp/cmdcheck/s7/s7-b13-18.png",
+  "line": "$ curl -sG localhost:3812/api/products/search --data-urlencode \"q=lamp'\""
+ },
+ {
+  "row": "s7-b13",
+  "t": 137.418,
+  "frame": "/tmp/cmdcheck/s7/s7-b13-19.png",
+  "line": "$ curl -sG localhost:3812/api/products/search --data-urlencode 'q=lamp%'"
+ },
+ {
+  "row": "s7-b13",
+  "t": 140.067,
+  "frame": "/tmp/cmdcheck/s7/s7-b13-20.png",
+  "line": "$ curl -sG localhost:3812/api/products/search --data-urlencode 'q=lamp_'"
+ },
+ {
+  "row": "s7-b14",
+  "t": 143.0,
+  "frame": "/tmp/cmdcheck/s7/s7-b14-21.png",
+  "line": "$ curl -s localhost:3812/api/admin/users -b alice.txt"
+ },
+ {
+  "row": "s7-b14",
+  "t": 146.216,
+  "frame": "/tmp/cmdcheck/s7/s7-b14-22.png",
+  "line": "$ curl -s localhost:3812/api/admin/users -b alice.txt"
+ },
+ {
+  "row": "s7-b14",
+  "t": 149.433,
+  "frame": "/tmp/cmdcheck/s7/s7-b14-23.png",
+  "line": "$ curl -s localhost:3812/api/orders/1001 -b bob.txt"
+ },
+ {
+  "row": "s7-b14",
+  "t": 152.633,
+  "frame": "/tmp/cmdcheck/s7/s7-b14-24.png",
+  "line": "$ curl -s localhost:3812/api/orders/1001 -b bob.txt"
+ },
+ {
+  "row": "s7-b14",
+  "t": 155.833,
+  "frame": "/tmp/cmdcheck/s7/s7-b14-25.png",
+  "line": "$ curl -s localhost:3812/api/admin/users -b bob.txt"
+ },
+ {
+  "row": "s7-b14",
+  "t": 159.049,
+  "frame": "/tmp/cmdcheck/s7/s7-b14-26.png",
+  "line": "‎$ curl -s localhost:3812/api/admin/users -b bob.txt"
+ }
+]
