@@ -75,8 +75,10 @@ and derivable from their rows; a take that exists once does not.
    29.47 s share: share 27.98 s, 1.49 s under the delivered row, 8,089 to 8,044 frames. Nothing has
    to be shot: b13 is a card with a four-step reveal, so the difference is a re-timing of the reveal
    states inside the picture that exists. The sentence is the register re-voice with the restatement
-   cut, so javascript is said once; all three builds are named and hashed in the sidecar. ep1's
-   first gate has not run.
+   cut, so javascript is said once; all three builds are named and hashed in the sidecar. A second row
+   is rebuilt for the same reason: `ep1r-b9-p2` carried the same contradicted not-tested claim, at
+   5.010 s against 6.060 s, `takes/ep1-b9p2-row-15dec.flac`. Both together take the episode from
+   269.633 s to 266.59 s, 8,089 to 8,013 frames. ep1's first gate has not run.
 4. 32 of ep1's 34 takes, and the text their beats are spoken from, are unaccounted for on the
    production box and in this repository. b10, b13 and the two new takes are in hand, so b13 is
    not blocked. What is missing and what would close it: `GAP-ep1-take-set.md`.

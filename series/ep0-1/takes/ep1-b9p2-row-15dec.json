@@ -1,0 +1,52 @@
+{
+  "row": "ep1r-b9-p2",
+  "what": "the row's narration audio, with the contradicted not-tested claim replaced",
+  "built": "2026-12-15T23:44+02:00",
+  "audio": "ep1-b9p2-row-15dec.flac",
+  "format": "flac, 24,000 Hz, mono, from pcm_s16le 16-bit",
+  "duration_s": 5.010,
+  "size_bytes": 119123,
+  "md5": "ffec2d9a0387aa78bdcdb4502f41219e",
+  "sha256": "907e0d5b75d948dd43463e0ab89c8369cd331381d942d111fcb39f400a012984",
+  "sources": {
+    "delivered_row": {
+      "window_in_master_s": [172.55, 178.61],
+      "duration_s": 6.060,
+      "speech_s": [172.57, 177.51],
+      "text_as_transcribed": "واللي ما اختبرتوش الشكل المتشفر ونفس الأولى بس متشفرين",
+      "why_wrong": "b8a says the encoded variant was tested and returned 400; the fixed build does on %2F%2F. So this row's claim was false, and it was the same false claim b13 carried before tonight."
+    },
+    "replacement": {
+      "file": "speech-20261215-214409.wav",
+      "md5": "af2deadbaae4318bf24119e58e083d5f",
+      "duration_s": 4.440,
+      "chars": 66,
+      "text_file": "ep1-b9p2-replacement.txt",
+      "voice_check": "long-term-spectrum cosine 0.9895 to 0.9933 against the four known Charon files, median F0 114.0 Hz inside their 112.7 to 136.4 range"
+    }
+  },
+  "splice": {
+    "rule": "the row's speech span is replaced by the take trimmed to its own speech plus 0.05 s each side, and the row's own tail is kept so the hold after it is unchanged",
+    "speech_span_replaced_s": [172.57, 177.51],
+    "replacement_trim": [0.27, 4.18],
+    "replacement_trimmed_s": 3.910,
+    "tail_kept_s": 1.100,
+    "sum_s": 5.010
+  },
+  "measurements": {
+    "delivered_row_s": 6.060,
+    "new_row_s": 5.010,
+    "delta_s": -1.05,
+    "delta_frames_30fps": -31,
+    "episode_after_both_rows_s": 266.59,
+    "episode_frames_after_both_rows": 8013,
+    "take_pace": "66 chars, 4.440 s total = 14.86 ch/s; 2.82 s of speech inside a 3.81 s span = 23.4 ch/s on speech"
+  },
+  "verification": {
+    "transcript_ar_gemini": "واللي ما اختبرناهوش أشكال التشفير التانية زي الدبل إنكودنج",
+    "transcript_en_deepgram": "Double encoding",
+    "what_it_shows": "the row says the corrected claim, the English recogniser hears the Latin token as English, and nothing else is in the row"
+  },
+  "b10_left_alone": "b10 says the rest of the redirect routes were not tested, which is true and is a different untested item. Two true statements about two different items is a complete answer, so b10 is not re-recorded to make three rows use one word.",
+  "capture": {"row_s": 5.010, "needs": "the row is a card; the 1.05 s difference is a re-timing, not a shoot"}
+}
