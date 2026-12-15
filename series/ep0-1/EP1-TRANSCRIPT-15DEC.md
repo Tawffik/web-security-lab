@@ -99,9 +99,14 @@ length, and never from the episode's average.
 
 ## One observation that is not a finding yet
 
-`ep1r-b9-p2` transcribes as "what you did not test: the encoded form, and the same as the first but
-encoded". The claims check attributes that contradicted claim to b13, and b8a shows the encoded variant
-tested and 400. If the transcript is right, the contradicted claim is in two rows and not one. It is a
-machine transcript of a row nobody has listened to, so it is recorded here as something to check
-against the audio before anyone acts on it.
+`ep1r-b9-p2` says "what you did not test: the encoded form, and the same as the first but encoded".
+The claims check attributes that contradicted claim to b13, and b8a says the encoded variant was tested
+and returned 400. Checked on 15 Dec 23:42 rather than left as a question: two independent transcriber
+passes agree on b9-p2 ("واللي ما اختبرتوش الشكل المتشفر ونفس الأولى بس متشفرين"), two agree on b8a's
+first row ("وعلى المتصلحة 3 وكلهم 400"), and the claims check read b8a independently as "three of them,
+all 400 - //evil.example, the inverted one, and the third the same as the first but encoded". The app
+settles which is true: the fixed build returns 400 on %2F%2F. So the contradicted claim is in TWO rows,
+b9-p2 and b13, the re-record fixed one of them, and the class of defect is that a claim survives a
+row-level fix because nobody read the episode as a set. b8a's own 400s are still not on screen, which
+stays the separate UNPROVEN-as-a-picture item.
 
