@@ -124,13 +124,57 @@ Transcribed again on its own, b10's clause reads "والحدود باقي مسا
 فوق التقرير". So it is **routes**, not ports: the same voice says `بورت` for port and `مسارات` for routes,
 and the whisper transcript dropped the س as it does everywhere else in this table.
 
-## The rule this produced
+## Rule: a claim about what was not tested is stored wherever the episode summarises itself
 
-Read the set before you fix any row. b13's contradicted sentence was visible in one row and was fixed
-first; the effect was to make b9-p2 wrong in a new way, because the two rows had agreed with each other
-and both were wrong. A statement about what was not tested is a summary of the whole episode, so it
-appears wherever the episode summarises itself - here in three rows, b9-p2, b10 and b13 - and a fix to
-one of them is a change to the set. A copy pass run after a fix is a proofread, not a copy pass.
+This is not a note about b13. It is a class of defect that the episode's shape guarantees, and it is the
+finding from tonight that outlives the episode.
+
+A sentence about what was *not* tested is not a fact about one row. It is a claim about the whole episode,
+so it is written wherever the episode summarises itself, and an episode summarises itself more than once.
+Here it is written in three places, in three different sentences:
+
+- `ep1r-b9-p2`: "what you did not test: the encoded form, and the same as the first but encoded".
+- `b10`: "and the limits: the rest of the redirect routes were not tested, and the date is written above
+  the report".
+- `b13`: "and what was not tested in any of the redirect routes in the app, and the encoded form I left
+  you".
+
+b13 was the row re-recorded first. Its sentence was replaced with the true one, and the effect was to make
+b9-p2 the only row still asserting the encoded form was untested: the fix, correctly aimed at the row it
+was meant for, left the episode contradicting itself. The three rows had agreed with each other and all
+three were wrong, so agreement between rows was worth nothing as evidence, and a row-by-row read cannot
+find this class of defect at all because each row is internally consistent.
+
+How to apply it: before changing any sentence that summarises, grep the whole episode for the claim rather
+than the row you found it in, and read the set again after the fix, because the fix changes which row is
+now the outlier.
+
+The same claim appears a fourth time, as a question rather than a statement, and the question and its
+answer straddle a row boundary. `ep1r-b9-p1` ends by asking what was not tested and what comes after it,
+and `ep1r-b9-p2` opens by naming it. Checked in the audio rather than in the transcripts on 15 Dec 23:46,
+with a window cut across the boundary from 171 to 179 s: "and the one after it? and what did you not test?
+the encoded form. and the same as the first but encoded." So the two row transcripts carry the phrase
+twice because the episode says it twice, question then answer, and an edit to the answer row alone has to
+leave the question still answerable. The rebuilt b9-p2 does: the question asks what was not tested and the
+new answer names the other encoding forms.
+
+## The head of b9-p3 is not narration
+
+`ep1r-b9-p3` opens at 178.61 s with a click, an electronic chime and a synthesised female voice saying
+"success", and narration starts at 179.05 s. The row transcript records the synthesised word as the row's
+first word, which makes it read as though the narrator said it; it is the demo's own success sound sitting
+inside the delivered row. Anything that trims the head of b9-p3 deletes it, and deletes a word the
+transcript has counted as spoken, so the first 0.45 s of the row is not spare.
+
+The corollary, which cost more tonight than the original defect: a copy pass run after a fix is a
+proofread, not a copy pass. A proofread confirms the sentence you changed. A copy pass asks what the
+episode now says.
+
+A second, unrelated instance of the same shape, reported by main at 23:45 and owned by the card lane: the
+card's item 2 carries `يربجع` where it should be `بيرجع`, in the line about 302, and it has been on screen
+in every render. It survived because every pass over this episode read transcripts instead of looking at
+the picture. A transcript is evidence that a word is there; it is never evidence of how the word is
+spelled or drawn.
 
 ## b9-p2, settled
 
