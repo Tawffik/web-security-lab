@@ -266,8 +266,19 @@ fixed method the known-good files score 0.957 to 0.987 against each other and th
 
 The b13 row transcribed end to end after the splice and reads as written, running straight on into the
 JavaScript sentence. The b9-p1 to b9-p2 pair keeps 0.961 s of pause across the join against the delivered
-0.89 s, so the answer still arrives after the question: the concatenated check file was rejected twice by the
-transcriber, so the pair was checked as a measurement rather than as a transcript.
+0.89 s, so the answer still arrives after the question.
+
+The b9-p2 words are confirmed as well, but not by transcribing the row. Five attempts at the whole take
+returned only the English recogniser, which heard the single word "Redirect", and the concatenated pair file
+came back empty twice. The take was then split at its own two internal pauses into pieces of 1.230, 2.230 and
+2.150 s, and each piece transcribed alone came back in Arabic on the first attempt, joining to the text file
+word for word: "what we did not test yet: other routes for the redirect inside the app, and malformed input on
+the broken builds". The only differences were orthographic, ثانية for تانية and the loanword spelled in Arabic
+letters rather than as the Latin token the text file carries.
+
+That is a method worth keeping: when a whole take transcribes as the wrong language, split it at its own
+pauses rather than re-rendering it. A re-render tests the pipeline and leaves the file in the estate still
+unconfirmed; the split tests the file that is actually there.
 
 ## Rule: a sentence about what was not tested comes from a status code
 

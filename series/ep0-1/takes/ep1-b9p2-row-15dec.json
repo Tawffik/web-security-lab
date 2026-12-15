@@ -72,7 +72,8 @@
       "ep1-claims-check-addendum-15dec.md",
       "ep1-claims-check.md"
     ],
-    "transcript_20261215": "not obtained. Four attempts at the row and at the take returned only the English recogniser (which heard the single word \"Redirect\"), and the concatenated b9-p1 plus b9-p2 file came back empty twice. So the words of this row are NOT machine-confirmed: what is confirmed is that the take was rendered from takes/ep1-b9p2-replacement-v2.txt, that its duration matches that text at the expected pace, and where its speech starts and stops. The b13 row transcribed cleanly end to end on the same pipeline, which supports the method but does not verify this row."
+    "transcript_20261215": "confirmed by chunked transcription, 16 Dec 00:11. The take was split at its own two internal pauses (1.336-1.756 and 3.879-4.419) into 1.230, 2.230 and 2.150 s pieces and each piece transcribed alone; all three came back in Arabic and join to \"اللي ما اختبرناهوش لسه: مسارات ثانية للريدايركت جوة التطبيق، ومدخلات مشوهة على النسخ المكسورة\", which is the text file word for word. The only differences are orthography the recogniser chooses: ثانية for تانية and the loanword spelled in Arabic letters rather than as the Latin token in the text file. The whole file had returned only the English recogniser five times; the same audio in three short pieces transcribed in Arabic on the first attempt.",
+    "why_the_whole_file_failed": "the long file and its 44.1 kHz mp3 both came back from Deepgram only, hearing the single word \"Redirect\". Chunking changed the provider outcome, not the audio, so the method to reach for next time is the split rather than a re-render."
   },
   "b10_left_alone": "b10 says the rest of the redirect routes were not tested, which is true and is a different untested item. Two true statements about two different items is a complete answer, so b10 is not re-recorded to make three rows use one word.",
   "capture": {
