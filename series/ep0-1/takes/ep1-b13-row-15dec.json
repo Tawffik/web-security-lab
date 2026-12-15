@@ -4,7 +4,7 @@
   "built": "2026-12-15T21:44+02:00",
   "audio": "ep1-b13-row-15dec.flac",
   "format": "flac, 24,000 Hz, mono, from pcm_s16le 16-bit",
-  "duration_s": 35.740,
+  "duration_s": 35.74,
   "size_bytes": 849343,
   "md5": "7eee3363e09db9a5b8619a4c190e6ca5",
   "sha256": "68e0942c311443651f1b4c68e2a66beb298f125a5dc8c154c049d5b2ed92a9c7",
@@ -12,23 +12,29 @@
     "delivered_take": {
       "file": "speech-20261213-165049.wav",
       "md5": "8aa0b8a655bcd7d83c49117019beb267",
-      "duration_s": 28.960,
+      "duration_s": 28.96,
       "chars": 316,
       "text_file": "ep1-b13-text.txt"
     },
     "replacement": {
       "file": "ep1-b13-replacement-194118.flac",
       "sha256": "677c12dc6e3d7f71d6c486205ef0b92776fbd849518a2be69e621a625cb32ab9",
-      "duration_s": 12.960,
+      "duration_s": 12.96,
       "chars": 121
     }
   },
   "splice": {
     "rule": "the sentence is cut at the silence on each side of its own speech, and the replacement is trimmed to its own speech plus 0.05 s, so the row's pause structure is the delivered take's, not the new clip's",
-    "sentence_span_in_take": [17.27, 22.84],
+    "sentence_span_in_take": [
+      17.27,
+      22.84
+    ],
     "sentence_span_s": 5.57,
     "sentence_speech_s": 3.88,
-    "replacement_trim": [0.23, 12.58],
+    "replacement_trim": [
+      0.23,
+      12.58
+    ],
     "replacement_trimmed_s": 12.35,
     "tail_kept_s": 6.12
   },
@@ -39,18 +45,21 @@
     "delta_s": 6.77,
     "delta_frames_30fps": 203,
     "episode_before_s": 269.633,
-    "episode_after_s": 276.40,
+    "episode_after_s": 276.4,
     "frames_before": 8089,
-    "frames_after": 8292
+    "frames_after": 8292,
+    "sentence_measured_s": 5.57,
+    "sentence_speech_s": 3.88
   },
   "verification": {
     "transcript_en_deepgram": "Will get. Redirect next query. Will control. Next slash orders. Slash orders. Redirect double encoding JavaScript. JavaScript",
     "what_it_shows": "the four utterances are in order with nothing clipped: the opening, line 2, line 3, the replacement sentence, then line 5",
-    "open_register_question": "line 5 says javascript as al-javascript in Arabic, and the replacement says it as English javascript, so the row now says it twice in two registers"
+    "open_register_question": "decided 15 Dec 21:46: the sentence is re-voiced in the row's own register, al-redirect with the article and al-javascript in Arabic letters. The sentence for that render is takes/ep1-b13-replacement-register.txt, 126 chars, and it replaces this row's splice when it lands."
   },
   "capture": {
     "old_row_s": 29.47,
     "new_row_s": 36.24,
     "needs": "the terminal capture has to be re-recorded to run for the row's whole 36.24 s; the 29.5 s one cannot cover it and stretching it makes the row a hold"
-  }
+  },
+  "why_the_estimate_was_wrong": "2.48 s was 27 characters at the line's average pace of 10.9 ch/s. The sentence measures 5.57 s in the take, a factor of 2.2, because a sentence at a boundary carries a pause on each side that the average pace does not contain. This is the third character-derived number in this work to be wrong about time. Measure the span in the take; do not divide characters by a rate."
 }

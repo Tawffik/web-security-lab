@@ -4,6 +4,13 @@ The record of how ep0 and ep1 of the web security series are cut from this lab. 
 rest of `series/`: the masters, the row trees and the gate's work directories stay on the
 production machine; what is here is what has to survive the machine.
 
+**Audio that exists nowhere else is committed here.** That rule changed on 15 Dec 2026, after it
+produced a gap: the takes lived in a temporary directory on one machine, the estate could not name
+the machine, and a lane reading an absent directory reported the whole set as lost. So an artefact
+that exists nowhere else goes in this repository, at most about 5 MB per file, with a sidecar
+naming its source, its splice points and its hashes. The masters stay out because they are large
+and derivable from their rows; a take that exists once does not.
+
 ## State at 15 December 2026, 21:20
 
 - **ep0 v47: gated on live-gate/1.2.37, FAIL on one check.** Sheet `gate-ep0v47-237b.json`, md5
@@ -53,7 +60,10 @@ production machine; what is here is what has to survive the machine.
    replacement sentence, 12.960 s, and the b2 line with one clause cut, 8.280 s. The b13 row is
    re-cut with the replacement spliced in, `takes/ep1-b13-row-15dec.flac`, 35.740 s against a
    29.47 s share, and its terminal capture has to be re-recorded to run the row's whole length.
-   ep1's first gate has not run.
+   A re-voice of that sentence in the row's own register is pending, because the delivered take
+   says `al-redirect` with the article and `al-javascript` in Arabic letters where the first
+   render said them in Latin; the sentence for it is
+   `takes/ep1-b13-replacement-register.txt`, 126 characters. ep1's first gate has not run.
 4. 32 of ep1's 34 takes, and the text their beats are spoken from, are unaccounted for on the
    production box and in this repository. b10, b13 and the two new takes are in hand, so b13 is
    not blocked. What is missing and what would close it: `GAP-ep1-take-set.md`.
