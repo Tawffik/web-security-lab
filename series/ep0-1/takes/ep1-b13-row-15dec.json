@@ -2,11 +2,11 @@
   "row": "ep1-b13",
   "what": "the row's narration audio, with the replacement sentence spliced in, in the row's own register",
   "built": "2026-12-15T21:47+02:00",
-  "audio": "ep1-b13-row-15dec.flac",
+  "audio": "ep1-b13-row-15dec-v4.flac",
   "format": "flac, 24,000 Hz, mono, from pcm_s16le 16-bit",
-  "duration_s": 27.48,
-  "md5": "76d4ac7e4f50e4f3a127c0e14ec83f4d",
-  "sha256": "b0f0640f345de49d49609e3a9027580895e588c683d90b2b7337fbd034d8ab8a",
+  "duration_s": 29.941875,
+  "md5": "38a244ed14b0963517bc1b819e7b3a4c",
+  "sha256": "74869062aa7ca25657350fe054a60ef0c5c51de94d27ef5f7ea72af18fde2400",
   "sources": {
     "delivered_take": {
       "file": "speech-20261213-165049.wav",
@@ -26,23 +26,21 @@
     }
   },
   "splice": {
-    "rule": "the sentence is cut at the silence on each side of its own speech, and the replacement is trimmed to its own speech plus 0.05 s each side, so the row keeps the delivered take's pause structure and not the new clip's lead and tail",
+    "rule": "the sentence is cut at the silence on each side of its own speech, and the replacement is trimmed to its own speech plus 0.05 s each side, so the row keeps the delivered take pause structure rather than the new clip lead and tail",
     "sentence_span_in_take": [
       17.27,
       22.84
     ],
-    "sentence_span_s": 5.57,
-    "sentence_speech_s": 3.88,
-    "replacement_trim": [
-      0.26,
-      4.35
+    "replacement_speech_s": [
+      0.166,
+      6.718
     ],
-    "replacement_trimmed_s": 4.09,
+    "replacement_trimmed_s": 6.552,
     "tail_kept_s": 6.12,
-    "sum_s": 27.48
+    "sum_s": 29.942
   },
   "measurements": {
-    "share_s": 27.98,
+    "share_s": 30.442,
     "share_rule": "share = narration + 0.50",
     "delivered_share_s": 29.47,
     "delta_s": -1.49,
@@ -52,7 +50,12 @@
     "frames_before": 8089,
     "frames_after": 8044,
     "row_speech_s": null,
-    "take_pace": "62 chars, 4.640 s total = 13.36 ch/s; 3.16 s of speech inside a 3.99 s span = 19.6 ch/s on speech against the delivered take's 18.7"
+    "take_pace": "94 chars, 7.000 s total = 13.43 ch/s, inside the predicted 6.3-7.8 s band",
+    "take_s": 7.0,
+    "take_speech_s": 6.552,
+    "row_s": 29.942,
+    "delta_vs_delivered_s": 0.972,
+    "episode_after_both_rows_s": 271.508
   },
   "builds": [
     {
@@ -78,16 +81,32 @@
       "share_s": 27.98,
       "sha256": "b0f0640f345de49d49609e3a9027580895e588c683d90b2b7337fbd034d8ab8a",
       "why": "the sentence cut to one untested item so javascript is said once in the row, not twice; current build, 1.49 s under the delivered share, so no capture"
+    },
+    {
+      "v": 4,
+      "replacement": "speech-20261215-214927-eebfbbd8.wav (94 chars, 7.000 s, Charon)",
+      "duration_s": 29.942,
+      "share_s": 30.442,
+      "sha256": "74869062aa7ca25657350fe054a60ef0c5c51de94d27ef5f7ea72af18fde2400",
+      "why": "the coverage-form sentence: the routes half and the malformed-input half, both grounded. Replaces v3, which claimed double encoding untested when the twenty-payload matrix shows every encoding form returning 400 on the fixed build.",
+      "claim": "takes/ep1-b13-replacement-v4.txt"
     }
   ],
   "verification": {
     "transcript_ar_gemini": "والـ get أربع جمل. السطر الـ redirect بياخد next من الـ query من غير أي تحقق. والـ control next يساوي slash orders بيرجع 302 على slash orders في كل النسخ. واللي ما اختبرناهوش باقي أشكال التشفير، زي الـ double encoding. واللي بعده الـ JavaScript، وإيه اللي بيحصل قبل ما الـ data تسيب الجهاز؟",
     "what_it_shows": "five utterances in order, nothing clipped, the new sentence in place, javascript once",
-    "orthography_note": "the same audio came back as al-redirect in Latin from this pass and as الريدايركت from an earlier one, so a transcript is evidence of sameness, not of spelling"
+    "orthography_note": "the same audio came back as al-redirect in Latin from this pass and as الريدايركت from an earlier one, so a transcript is evidence of sameness, not of spelling",
+    "voice_20261215_214927": "median F0 113.2 Hz, inside the recorded Charon band 112-137. Long-term-spectrum cosine 0.9647 against the delivered take and 0.9586 against the 66-character render, inside the band the known-good files occupy among themselves (0.957-0.987, mean-of-unit-spectra method). The 0.989 recorded for v3 came from an implementation not available tonight, so this is a calibration against the known-good files rather than a repeat of that figure.",
+    "transcript_20261215_214927": "the spliced row transcribed end to end; the sentence reads as intended and the row continues into the JavaScript sentence without a seam.",
+    "evidence_cited_not_restated": [
+      "ep1-encoding-matrix-2347.md",
+      "app-observations-15dec.md",
+      "ep1-claims-check.md"
+    ]
   },
   "capture": {
-    "row_s": 27.98,
-    "needs": "nothing. b13 is a card with a four-step reveal, so the 1.49 s is a re-timing of the reveal states inside the existing picture, not a shoot, a stretch or a hold."
+    "needed": false,
+    "why": "main ruled 15 Dec 23:49 that both rows are cards and can be re-timed, with the clip rebuilt against the real row length, so the row is not trimmed to a frame count. It now runs 0.97 s past the delivered share by design."
   },
   "why_the_estimate_was_wrong": {
     "estimate": "2.48 s, from 27 characters at the line's average pace of 10.9 ch/s",
@@ -109,12 +128,16 @@
     "why_here": "the string is not recorded anywhere else in the estate, and on 15 Dec a render was made without it and came back in two other voices. A take that cannot be reproduced is a take that will be re-guessed."
   },
   "claim_status": {
-    "state": "on hold, 15 Dec 23:47, not final",
-    "claim": "واللي ما اختبرناهوش: باقي أشكال التشفير زي الـdouble encoding.",
-    "text_file": "takes/ep1-b13-replacement-final.txt",
+    "state": "settled 15 Dec 23:49, coverage form, awaiting render; the sentence now in the row is withdrawn",
+    "text_file": "takes/ep1-b13-replacement-v4.txt",
     "why": "double encoding is tested. The ep0-1 lane measured the pinned lab against the fixed build and %252F%252Fevil.example returns 400. The claim is true of the three payloads the episode shows and false of the app, which is the same shape as the claim it replaced.",
     "what_stands": "the take, the splice, the duration and the frame count. This row is a measurement of what the text said when it was measured.",
     "pending": "the ep0-1 lane is measuring partial and mixed forms (%2F/ with one slash encoded, /%2F, mixed-case hex, %252F%252F with only the first slash double-encoded, an overlong UTF-8 slash) before any replacement is worded",
-    "do_not": "do not re-record from this text, and do not treat this sentence as settled"
-  }
+    "do_not": "do not re-record from the superseded text, and do not shorten this one to fit a frame count (main, 15 Dec 23:49: both rows are cards and can be re-timed)",
+    "superseded_claim": "واللي ما اختبرناهوش: باقي أشكال التشفير زي الـdouble encoding.",
+    "claim": "واللي ما اختبرناهوش: باقي مسارات الـredirect في التطبيق، والمدخلات المشوهة على النسخ المكسورة.",
+    "chars": 94,
+    "why_this_one": "both halves come from a measurement: the routes half from b10 limits plus s4.js:57 and s5.js:22 not being exercised anywhere in ep1, the malformed-input half from the twenty-payload matrix. Main ruled the coverage form over the crash on 15 Dec 23:49."
+  },
+  "bytes": 710177
 }

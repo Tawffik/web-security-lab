@@ -2,12 +2,12 @@
   "row": "ep1r-b9-p2",
   "what": "the row's narration audio, with the contradicted not-tested claim replaced",
   "built": "2026-12-15T23:44+02:00",
-  "audio": "ep1-b9p2-row-15dec.flac",
+  "audio": "ep1-b9p2-row-15dec-v2.flac",
   "format": "flac, 24,000 Hz, mono, from pcm_s16le 16-bit",
-  "duration_s": 5.01,
+  "duration_s": 7.465667,
   "size_bytes": 119123,
-  "md5": "ffec2d9a0387aa78bdcdb4502f41219e",
-  "sha256": "907e0d5b75d948dd43463e0ab89c8369cd331381d942d111fcb39f400a012984",
+  "md5": "f497c18041e9d603fe7b7c29e1d9929c",
+  "sha256": "ffccd89661a430d3337eb423959098c8575c546be0c201437275f814a5ee3967",
   "sources": {
     "delivered_row": {
       "window_in_master_s": [
@@ -32,45 +32,62 @@
     }
   },
   "splice": {
-    "rule": "the row's speech span is replaced by the take trimmed to its own speech plus 0.05 s each side, and the row's own tail is kept so the hold after it is unchanged",
-    "speech_span_replaced_s": [
+    "rule": "the row speech span is replaced by the take trimmed to its own speech plus 0.05 s each side, and the row own tail is kept so the hold after it is unchanged",
+    "speech_span_replaced_in_master_s": [
       172.57,
       177.51
     ],
-    "replacement_trim": [
-      0.27,
-      4.18
+    "replacement_speech_s": [
+      0.161,
+      6.506
     ],
-    "replacement_trimmed_s": 3.91,
+    "replacement_trimmed_s": 6.346,
+    "lead_kept_s": 0.02,
     "tail_kept_s": 1.1,
-    "sum_s": 5.01
+    "sum_s": 7.466
   },
   "measurements": {
     "delivered_row_s": 6.06,
     "new_row_s": 5.01,
     "delta_s": -1.05,
     "delta_frames_30fps": -31,
-    "episode_after_both_rows_s": 266.59,
+    "episode_after_both_rows_s": 271.508,
     "episode_frames_after_both_rows": 8013,
-    "take_pace": "66 chars, 4.440 s total = 14.86 ch/s; 2.82 s of speech inside a 3.81 s span = 23.4 ch/s on speech"
+    "take_pace": "95 chars, 6.760 s total = 14.05 ch/s, inside the predicted 6.4-7.8 s band",
+    "take_s": 6.76,
+    "take_speech_s": 6.346,
+    "row_s": 7.466,
+    "delta_vs_delivered_s": 1.406,
+    "pause_before_the_answer_s": 0.961
   },
   "verification": {
     "transcript_ar_gemini": "واللي ما اختبرناهوش أشكال التشفير التانية زي الدبل إنكودنج",
     "transcript_en_deepgram": "Double encoding",
-    "what_it_shows": "the row says the corrected claim, the English recogniser hears the Latin token as English, and nothing else is in the row"
+    "what_it_shows": "the row says the corrected claim, the English recogniser hears the Latin token as English, and nothing else is in the row",
+    "voice_20261215_214930": "median F0 124.4 Hz, inside the recorded Charon band 112-137. Long-term-spectrum cosine 0.9852 against the delivered take, at the top of the band the known-good files occupy among themselves (0.957-0.987, mean-of-unit-spectra method).",
+    "pair_check": "b9-p1 plus the new b9-p2 measured as one file: 0.961 s of pause across the join, longer than the 0.89 s the delivered pair had, so the answer still arrives after the question rather than over it. See the transcription note in the transcript file.",
+    "evidence_cited_not_restated": [
+      "ep1-encoding-matrix-2347.md",
+      "app-observations-15dec.md",
+      "ep1-claims-check.md"
+    ]
   },
   "b10_left_alone": "b10 says the rest of the redirect routes were not tested, which is true and is a different untested item. Two true statements about two different items is a complete answer, so b10 is not re-recorded to make three rows use one word.",
   "capture": {
-    "row_s": 5.01,
-    "needs": "the row is a card; the 1.05 s difference is a re-timing, not a shoot"
+    "needed": false,
+    "why": "card re-timed against the real row length (main, 15 Dec 23:49). The row runs 1.41 s past the delivered row by design."
   },
   "claim_status": {
-    "state": "on hold, 15 Dec 23:47, not final",
-    "claim": "واللي ما اختبرناهوش: أشكال التشفير التانية، زي الـdouble encoding.",
-    "text_file": "takes/ep1-b9p2-replacement.txt",
+    "state": "settled 15 Dec 23:49, coverage form, awaiting render; the sentence now in the row is withdrawn",
+    "text_file": "takes/ep1-b9p2-replacement-v2.txt",
     "why": "double encoding is tested. The ep0-1 lane measured the pinned lab against the fixed build and %252F%252Fevil.example returns 400. The claim is true of the three payloads the episode shows and false of the app, which is the same shape as the claim it replaced.",
     "what_stands": "the take, the splice, the duration and the frame count. This row is a measurement of what the text said when it was measured.",
     "pending": "the ep0-1 lane is measuring partial and mixed forms (%2F/ with one slash encoded, /%2F, mixed-case hex, %252F%252F with only the first slash double-encoded, an overlong UTF-8 slash) before any replacement is worded",
-    "do_not": "do not re-record from this text, and do not treat this sentence as settled"
-  }
+    "do_not": "do not re-record from the superseded text, and do not shorten this one to fit a frame count (main, 15 Dec 23:49: both rows are cards and can be re-timed)",
+    "superseded_claim": "واللي ما اختبرناهوش: أشكال التشفير التانية، زي الـdouble encoding.",
+    "claim": "اللي ما اختبرناهوش لسه: مسارات تانية للـredirect جوة التطبيق، ومدخلات مشوهة على النسخ المكسورة.",
+    "chars": 95,
+    "why_this_one": "both halves come from a measurement: the routes half from b10 limits plus s4.js:57 and s5.js:22 not being exercised anywhere in ep1, the malformed-input half from the twenty-payload matrix. Main ruled the coverage form over the crash on 15 Dec 23:49."
+  },
+  "bytes": 188473
 }

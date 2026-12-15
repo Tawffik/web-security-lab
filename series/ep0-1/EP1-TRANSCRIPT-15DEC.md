@@ -224,8 +224,50 @@ double-encoded, and an overlong UTF-8 slash if the lab takes it. If any of them 
 a finding instead of a sentence. If all return 400 the untested claim is partial and mixed encoding, and
 the wording comes from that table.
 
-Nothing is re-recorded and nothing is rolled back until that table exists. Both rows stay in the estate as
-they are, marked here and in their sidecars.
+Settled at 23:49, on the coverage form rather than the crash. The sentence both rows will carry:
+
+- `b13` sentence 3, 94 characters, `takes/ep1-b13-replacement-v4.txt`:
+  "what we did not test: the rest of the redirect routes in the app, and malformed inputs on the broken
+  builds."
+- `ep1r-b9-p2`, 95 characters, `takes/ep1-b9p2-replacement-v2.txt`:
+  "what we did not test yet: other routes for the redirect inside the app, and malformed input on the broken
+  builds."
+
+Both halves come from a measurement. The routes half: b10's own limits field, plus s4.js:57 and s5.js:22 not
+being exercised anywhere in ep1. The malformed-input half: `//evil.example%00`, `%C0%AFevil.example` and
+`%E0%80%AFevil.example` return 500 on the naive and vuln builds and 400 on the fixed one, in
+`ep1-encoding-matrix-2347.md`, whose own note calls that "an untested thing that is genuinely untested".
+
+The crash was available and was not taken, deliberately: "malformed inputs on the broken builds" names an
+input class and where it was not tried, while "the app crashes" would be a claim about behaviour the episode
+never shows. A sentence about coverage and a sentence about behaviour are different sentences, and only one
+of them is backed by what the episode puts on screen.
+
+Neither text was shortened to fit a frame count. At 94 and 95 characters both rows grow past their delivered
+slots, and the ruling was that a card can be re-timed and a clip rebuilt against the real number, whereas a
+sentence clipped to fit a slot is written for the frame rather than for the viewer.
+
+## Both rows rebuilt, 16 Dec 00:00
+
+Measured rather than predicted, since the predictions had a range and the render had one value.
+
+| | take | trimmed | row before | row now | vs delivered | pace |
+| `b13` sentence 3 | 7.000 s | 6.552 s | 27.480 s | 29.942 s | +0.97 s on the share | 13.43 ch/s |
+| `ep1r-b9-p2` | 6.760 s | 6.346 s | 5.010 s | 7.466 s | +1.41 s | 14.05 ch/s |
+
+The episode goes from 266.590 s to 271.508 s, +4.918 s. Both rows are cards, so the length is absorbed by
+re-timing the cards rather than by trimming the sentences.
+
+Voice: median F0 113.2 Hz and 124.4 Hz, inside the recorded Charon band of 112 to 137. The cosine figure is
+quoted against a calibration rather than against the 0.989 recorded for v3, because that implementation was
+not available tonight and could not be reproduced even between files known to be the same voice. Under one
+fixed method the known-good files score 0.957 to 0.987 against each other and the new takes score 0.9647 and
+0.9852 against the delivered take.
+
+The b13 row transcribed end to end after the splice and reads as written, running straight on into the
+JavaScript sentence. The b9-p1 to b9-p2 pair keeps 0.961 s of pause across the join against the delivered
+0.89 s, so the answer still arrives after the question: the concatenated check file was rejected twice by the
+transcriber, so the pair was checked as a measurement rather than as a transcript.
 
 ## Rule: a sentence about what was not tested comes from a status code
 
