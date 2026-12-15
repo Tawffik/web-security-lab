@@ -1,0 +1,48 @@
+{
+ "clip": "ep1-b13-card-v27.mp4",
+ "role": "deliverable for b13's rebuilt row at 29.942 s",
+ "what": "b13's card re-rendered for the rebuilt row: line 3 باقي مسارات الـredirect، والمدخلات المشوهة على النسخ المكسورة",
+ "frames": 898,
+ "duration_s": 29.933333,
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "codec": "h264 crf16",
+ "audio": "none - picture only",
+ "md5": "22330488197b7c769442f1b1e86eb010",
+ "sha256": "6c93d647a0e69faa4d711fe3fd918073a691ea146cc3f3d1d9787283a358d37e",
+ "bytes": 312314,
+ "placement": {
+  "rv1": [
+   0,
+   299
+  ],
+  "rv2": [
+   300,
+   518
+  ],
+  "rv3": [
+   519,
+   748
+  ],
+  "rv4": [
+   749,
+   897
+  ],
+  "times_s": [
+   0.0,
+   10.0,
+   17.3,
+   24.967
+  ]
+ },
+ "why_these_times": "rv2 keeps the delivered reveal at 10.0 s because the 17.270 s lead is untouched; rv3 turns one frame before the new sentence's measured onset 17.320; rv4 turns on the fourth sentence's measured onset 24.970 mapped through the new tail offset",
+ "row_audio": {
+  "file": "takes/ep1-b13-row-15dec-v4.flac",
+  "sha256": "74869062aa7ca25657350fe054a60ef0c5c51de94d27ef5f7ea72af18fde2400",
+  "duration_s": 29.941875,
+  "note": "clip is 898 frames = 29.933333 s, 8.5 ms short of the audio, taken off 319 ms of trailing silence"
+ },
+ "verified": "frames pulled from the delivered file matched against the four states: 9.9 rv1, 10.1 and 17.2 rv2, 17.4 and 24.8 rv3, 25.0 and 29.8 rv4",
+ "supersedes": "src/ep1-b13-card-v26.mp4 (built for the withdrawn 27.480 s row)"
+}
