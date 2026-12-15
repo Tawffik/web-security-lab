@@ -103,7 +103,8 @@
       "app-observations-15dec.md",
       "ep1-claims-check-addendum-15dec.md",
       "ep1-claims-check.md"
-    ]
+    ],
+    "splice_structure": "the row has 16 speech runs before and after the splice, and every gap outside sentence three is identical to the delivered take (0.990, 1.193, 1.183, 0.872, 0.786, 0.442 before it; 0.720 and 0.840 after it). The new sentence brings its own internal pauses (1.055, 0.511, 0.456) and the hold after it is 1.198 s against the delivered 1.161 s. So the splice changed the sentence and nothing else."
   },
   "capture": {
     "needed": false,

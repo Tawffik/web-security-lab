@@ -65,13 +65,14 @@
     "transcript_en_deepgram": "Double encoding",
     "what_it_shows": "the row says the corrected claim, the English recogniser hears the Latin token as English, and nothing else is in the row",
     "voice_20261215_214930": "median F0 124.4 Hz, inside the recorded Charon band 112-137. Long-term-spectrum cosine 0.9852 against the delivered take, at the top of the band the known-good files occupy among themselves (0.957-0.987, mean-of-unit-spectra method).",
-    "pair_check": "b9-p1 plus the new b9-p2 measured as one file: 0.961 s of pause across the join, longer than the 0.89 s the delivered pair had, so the answer still arrives after the question rather than over it. See the transcription note in the transcript file.",
+    "pair_check": "0.961 s of pause across the join against 0.89 s delivered, measured from the audio; the concatenated file could not be transcribed, so the pair is checked as a timing rather than as a transcript.",
     "evidence_cited_not_restated": [
       "ep1-encoding-matrix-2347.md",
       "app-observations-15dec.md",
       "ep1-claims-check-addendum-15dec.md",
       "ep1-claims-check.md"
-    ]
+    ],
+    "transcript_20261215": "not obtained. Four attempts at the row and at the take returned only the English recogniser (which heard the single word \"Redirect\"), and the concatenated b9-p1 plus b9-p2 file came back empty twice. So the words of this row are NOT machine-confirmed: what is confirmed is that the take was rendered from takes/ep1-b9p2-replacement-v2.txt, that its duration matches that text at the expected pace, and where its speech starts and stops. The b13 row transcribed cleanly end to end on the same pipeline, which supports the method but does not verify this row."
   },
   "b10_left_alone": "b10 says the rest of the redirect routes were not tested, which is true and is a different untested item. Two true statements about two different items is a complete answer, so b10 is not re-recorded to make three rows use one word.",
   "capture": {
