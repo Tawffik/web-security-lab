@@ -33,7 +33,10 @@ from PIL import Image
 W, H = 1920, 1080
 SW, SH = 480, 270          # detection scale
 FPS = 30
-SWAP_FRAC = 0.01           # a whole-frame state swap, not a keystroke
+SWAP_FRAC = 0.0005         # 0.05 per cent of the frame at 480x270: a state swap here can be one
+                           # code line, and at 1 per cent this row's 14 states collapsed to 7 and
+                           # the rebuild froze the states it had merged - which is how the row
+                           # acquired a still in the first place
 HEAD_W, RULE_H = 60, 10        # a travelling head, not a rule that spans the frame: it
                                # must stay inside the 96..1824 content edge for EDGE INK
 CONTENT_W = 1728
