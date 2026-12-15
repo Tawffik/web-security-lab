@@ -4,22 +4,28 @@
   "built": "2026-12-15T23:44+02:00",
   "audio": "ep1-b9p2-row-15dec.flac",
   "format": "flac, 24,000 Hz, mono, from pcm_s16le 16-bit",
-  "duration_s": 5.010,
+  "duration_s": 5.01,
   "size_bytes": 119123,
   "md5": "ffec2d9a0387aa78bdcdb4502f41219e",
   "sha256": "907e0d5b75d948dd43463e0ab89c8369cd331381d942d111fcb39f400a012984",
   "sources": {
     "delivered_row": {
-      "window_in_master_s": [172.55, 178.61],
-      "duration_s": 6.060,
-      "speech_s": [172.57, 177.51],
+      "window_in_master_s": [
+        172.55,
+        178.61
+      ],
+      "duration_s": 6.06,
+      "speech_s": [
+        172.57,
+        177.51
+      ],
       "text_as_transcribed": "واللي ما اختبرتوش الشكل المتشفر ونفس الأولى بس متشفرين",
       "why_wrong": "b8a says the encoded variant was tested and returned 400; the fixed build does on %2F%2F. So this row's claim was false, and it was the same false claim b13 carried before tonight."
     },
     "replacement": {
       "file": "speech-20261215-214409.wav",
       "md5": "af2deadbaae4318bf24119e58e083d5f",
-      "duration_s": 4.440,
+      "duration_s": 4.44,
       "chars": 66,
       "text_file": "ep1-b9p2-replacement.txt",
       "voice_check": "long-term-spectrum cosine 0.9895 to 0.9933 against the four known Charon files, median F0 114.0 Hz inside their 112.7 to 136.4 range"
@@ -27,15 +33,21 @@
   },
   "splice": {
     "rule": "the row's speech span is replaced by the take trimmed to its own speech plus 0.05 s each side, and the row's own tail is kept so the hold after it is unchanged",
-    "speech_span_replaced_s": [172.57, 177.51],
-    "replacement_trim": [0.27, 4.18],
-    "replacement_trimmed_s": 3.910,
-    "tail_kept_s": 1.100,
-    "sum_s": 5.010
+    "speech_span_replaced_s": [
+      172.57,
+      177.51
+    ],
+    "replacement_trim": [
+      0.27,
+      4.18
+    ],
+    "replacement_trimmed_s": 3.91,
+    "tail_kept_s": 1.1,
+    "sum_s": 5.01
   },
   "measurements": {
-    "delivered_row_s": 6.060,
-    "new_row_s": 5.010,
+    "delivered_row_s": 6.06,
+    "new_row_s": 5.01,
     "delta_s": -1.05,
     "delta_frames_30fps": -31,
     "episode_after_both_rows_s": 266.59,
@@ -48,5 +60,17 @@
     "what_it_shows": "the row says the corrected claim, the English recogniser hears the Latin token as English, and nothing else is in the row"
   },
   "b10_left_alone": "b10 says the rest of the redirect routes were not tested, which is true and is a different untested item. Two true statements about two different items is a complete answer, so b10 is not re-recorded to make three rows use one word.",
-  "capture": {"row_s": 5.010, "needs": "the row is a card; the 1.05 s difference is a re-timing, not a shoot"}
+  "capture": {
+    "row_s": 5.01,
+    "needs": "the row is a card; the 1.05 s difference is a re-timing, not a shoot"
+  },
+  "claim_status": {
+    "state": "on hold, 15 Dec 23:47, not final",
+    "claim": "واللي ما اختبرناهوش: أشكال التشفير التانية، زي الـdouble encoding.",
+    "text_file": "takes/ep1-b9p2-replacement.txt",
+    "why": "double encoding is tested. The ep0-1 lane measured the pinned lab against the fixed build and %252F%252Fevil.example returns 400. The claim is true of the three payloads the episode shows and false of the app, which is the same shape as the claim it replaced.",
+    "what_stands": "the take, the splice, the duration and the frame count. This row is a measurement of what the text said when it was measured.",
+    "pending": "the ep0-1 lane is measuring partial and mixed forms (%2F/ with one slash encoded, /%2F, mixed-case hex, %252F%252F with only the first slash double-encoded, an overlong UTF-8 slash) before any replacement is worded",
+    "do_not": "do not re-record from this text, and do not treat this sentence as settled"
+  }
 }

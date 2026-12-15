@@ -139,8 +139,9 @@ Here it is written in three places, in three different sentences:
 - `b13`: "and what was not tested in any of the redirect routes in the app, and the encoded form I left
   you".
 
-b13 was the row re-recorded first. Its sentence was replaced with the true one, and the effect was to make
-b9-p2 the only row still asserting the encoded form was untested: the fix, correctly aimed at the row it
+b13 was the row re-recorded first. Its sentence was replaced, and the replacement is itself on hold as of
+23:47 (see below), so neither the old sentence nor the new one was ever sourced from a measurement. The
+effect of that first fix was to make b9-p2 the only row still asserting the encoded form was untested: the fix, correctly aimed at the row it
 was meant for, left the episode contradicting itself. The three rows had agreed with each other and all
 three were wrong, so agreement between rows was worth nothing as evidence, and a row-by-row read cannot
 find this class of defect at all because each row is internally consistent.
@@ -192,5 +193,44 @@ stays the separate UNPROVEN-as-a-picture item.
 The replacement for b9-p2 is `takes/ep1-b9p2-replacement.txt`:
 `واللي ما اختبرناهوش: أشكال التشفير التانية، زي الـdouble encoding.` - 66 characters, the same claim as
 b13's new sentence and worded differently, so the episode does not say one sentence twice sixty-eight
-seconds apart. b8a is untouched: it is right, and its missing pictures are a separate item.
+seconds apart. Both sentences are on hold as of 23:47; see below. b8a is untouched: it is right, and its missing pictures are a separate item.
 
+## On hold: the sentence in both rebuilt rows, 15 Dec 23:47
+
+The rows stand. The sentence does not.
+
+Both rebuilt rows are measurements and stay committed as measurements: the takes, the splices, the
+durations and the frame counts are real, and each sidecar records what the text said at the moment it was
+measured. What does not stand is the claim inside the new text, and it must not be read as settled by
+anyone who opens this file next.
+
+The claim on hold, in both rows:
+
+- `b13`, v3, 62 characters (`takes/ep1-b13-replacement-final.txt`): "what we did not test: the rest of the
+  encoding forms, like double encoding."
+- `ep1r-b9-p2` (`takes/ep1-b9p2-replacement.txt`): "what we did not test: the other encoding forms, like
+  double encoding."
+
+Double encoding is tested. The ep0-1 lane measured the pinned lab against the fixed build and
+`%252F%252Fevil.example` returns 400. The claim is true of the three payloads the episode shows and false
+of the app, which is the same shape as the claim it replaced: a summary of what was not tested,
+contradicted by a status code, in the place where the episode summarises itself.
+
+The sequence, because it is the lesson and not an aside: b8a's transcript contradicted the original claim,
+so the sentence was reworded; the app contradicts the reworded sentence. Both were reasoned from what
+seemed likely, and neither came from a measurement. The lane is now measuring the partial and mixed forms,
+`%2F/` with one slash encoded, `/%2F`, mixed-case hex, `%252F%252F` with only the first slash
+double-encoded, and an overlong UTF-8 slash if the lab takes it. If any of them returns 302 the episode has
+a finding instead of a sentence. If all return 400 the untested claim is partial and mixed encoding, and
+the wording comes from that table.
+
+Nothing is re-recorded and nothing is rolled back until that table exists. Both rows stay in the estate as
+they are, marked here and in their sidecars.
+
+## Rule: a sentence about what was not tested comes from a status code
+
+The harder rule, which this one sentence needed twice: a claim about what was not tested cannot be reasoned
+to. It is a report of a measurement, so it is written from a status code or it is not written at all. Two
+consecutive attempts at this sentence were each contradicted, the first by b8a and the second by the app
+itself, and both were fluent, plausible and in the right register. Fluency is not evidence, and a sentence
+that fits the episode's voice is exactly the kind that gets waved through.

@@ -107,5 +107,14 @@
     "source": "the deck's own string, copied verbatim from /downloads/ep1-b10-b13-voice-manifest-22a554cf.json (rendered 2026-12-13 18:50, tool tools speak, voice Charon); the voice of record is Charon per /downloads/voice-register-f9a4713a.md, spectrum cosine 0.9917 and median F0 131.5 Hz",
     "measured_15_dec": "the delivered b13 take and the two accepted renders agree at long-term-spectrum cosine 0.993 to 0.997 with median F0 112.7 to 134.8 Hz",
     "why_here": "the string is not recorded anywhere else in the estate, and on 15 Dec a render was made without it and came back in two other voices. A take that cannot be reproduced is a take that will be re-guessed."
+  },
+  "claim_status": {
+    "state": "on hold, 15 Dec 23:47, not final",
+    "claim": "واللي ما اختبرناهوش: باقي أشكال التشفير زي الـdouble encoding.",
+    "text_file": "takes/ep1-b13-replacement-final.txt",
+    "why": "double encoding is tested. The ep0-1 lane measured the pinned lab against the fixed build and %252F%252Fevil.example returns 400. The claim is true of the three payloads the episode shows and false of the app, which is the same shape as the claim it replaced.",
+    "what_stands": "the take, the splice, the duration and the frame count. This row is a measurement of what the text said when it was measured.",
+    "pending": "the ep0-1 lane is measuring partial and mixed forms (%2F/ with one slash encoded, /%2F, mixed-case hex, %252F%252F with only the first slash double-encoded, an overlong UTF-8 slash) before any replacement is worded",
+    "do_not": "do not re-record from this text, and do not treat this sentence as settled"
   }
 }
