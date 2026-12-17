@@ -2,8 +2,9 @@
  "run": "17 Dec, after the patch was approved",
  "with_command_lines": {
   "frames": 24,
-  "drew": 0,
-  "refused": 0
+  "drew": 24,
+  "refused": 0,
+  "state_word": "the renderer's own word for a good frame is 'drawn'"
  },
  "fallback": {
   "frames": 6,
