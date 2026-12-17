@@ -1,0 +1,273 @@
+{
+ "deck": "s5b",
+ "probe": "/downloads/probe-s5.sh",
+ "capture": "/downloads/s5b-capture-17dec.txt",
+ "ports": [
+  {
+   "build": "vuln",
+   "port": 4401
+  },
+  {
+   "build": "naive",
+   "port": 4402
+  },
+  {
+   "build": "fixed",
+   "port": 4403
+  }
+ ],
+ "runs": 0,
+ "commands_in_script": [
+  "curl -s -c /tmp/s5b$p -o /dev/null -X POST \"http://127.0.0.1:$p/login\" -d 'email=bob@globex.test&password=bob123'",
+  "curl -s -c /tmp/s5a$p -o /dev/null -X POST \"http://127.0.0.1:$p/login\" -d 'email=alice@acme.test&password=alice123'",
+  "curl -s -b /tmp/s5b$p -o /dev/null -w '%{http_code}\\n' \"http://127.0.0.1:$p/api/orders/2001\"",
+  "curl -s -b /tmp/s5b$p -o /dev/null -w '%{http_code}' \"http://127.0.0.1:$p/api/orders/1001\"",
+  "curl -s -b /tmp/s5b$p -o /dev/null -w '%{http_code}\\n' \"http://127.0.0.1:$p/orders/1001\"",
+  "curl -s -b /tmp/s5b$p -o /dev/null -w '%{http_code}\\n' \"http://127.0.0.1:$p/api/orders/9999\"",
+  "curl -s -b /tmp/s5b$p -o /dev/null -w '%{http_code}\\n' \"http://127.0.0.1:$p/api/admin/users\"",
+  "curl -s -b /tmp/s5a$p \"http://127.0.0.1:$p/api/tenant/orders\""
+ ],
+ "generated": [
+  {
+   "deck": "s5b",
+   "label": "literal",
+   "term": null,
+   "build": "vuln",
+   "port": 4401,
+   "command": "curl -s -c /tmp/s5b4401 -o /dev/null -X POST \"http://127.0.0.1:4401/login\" -d 'email=bob@globex.test&password=bob123'",
+   "output_line": "4401: 200",
+   "column": "200"
+  },
+  {
+   "deck": "s5b",
+   "label": "literal",
+   "term": null,
+   "build": "naive",
+   "port": 4402,
+   "command": "curl -s -c /tmp/s5b4402 -o /dev/null -X POST \"http://127.0.0.1:4402/login\" -d 'email=bob@globex.test&password=bob123'",
+   "output_line": "4402: 200",
+   "column": "200"
+  },
+  {
+   "deck": "s5b",
+   "label": "literal",
+   "term": null,
+   "build": "fixed",
+   "port": 4403,
+   "command": "curl -s -c /tmp/s5b4403 -o /dev/null -X POST \"http://127.0.0.1:4403/login\" -d 'email=bob@globex.test&password=bob123'",
+   "output_line": "4403: 403",
+   "column": "403"
+  },
+  {
+   "deck": "s5b",
+   "label": "literal",
+   "term": null,
+   "build": "vuln",
+   "port": 4401,
+   "command": "curl -s -c /tmp/s5a4401 -o /dev/null -X POST \"http://127.0.0.1:4401/login\" -d 'email=alice@acme.test&password=alice123'",
+   "output_line": "4401: 200",
+   "column": "200"
+  },
+  {
+   "deck": "s5b",
+   "label": "literal",
+   "term": null,
+   "build": "naive",
+   "port": 4402,
+   "command": "curl -s -c /tmp/s5a4402 -o /dev/null -X POST \"http://127.0.0.1:4402/login\" -d 'email=alice@acme.test&password=alice123'",
+   "output_line": "4402: 200",
+   "column": "200"
+  },
+  {
+   "deck": "s5b",
+   "label": "literal",
+   "term": null,
+   "build": "fixed",
+   "port": 4403,
+   "command": "curl -s -c /tmp/s5a4403 -o /dev/null -X POST \"http://127.0.0.1:4403/login\" -d 'email=alice@acme.test&password=alice123'",
+   "output_line": "4403: 403",
+   "column": "403"
+  },
+  {
+   "deck": "s5b",
+   "label": "literal",
+   "term": null,
+   "build": "vuln",
+   "port": 4401,
+   "command": "curl -s -b /tmp/s5b4401 -o /dev/null -w '%{http_code}\\n' \"http://127.0.0.1:4401/api/orders/2001\"",
+   "output_line": "4401: 200",
+   "column": "200"
+  },
+  {
+   "deck": "s5b",
+   "label": "literal",
+   "term": null,
+   "build": "naive",
+   "port": 4402,
+   "command": "curl -s -b /tmp/s5b4402 -o /dev/null -w '%{http_code}\\n' \"http://127.0.0.1:4402/api/orders/2001\"",
+   "output_line": "4402: 200",
+   "column": "200"
+  },
+  {
+   "deck": "s5b",
+   "label": "literal",
+   "term": null,
+   "build": "fixed",
+   "port": 4403,
+   "command": "curl -s -b /tmp/s5b4403 -o /dev/null -w '%{http_code}\\n' \"http://127.0.0.1:4403/api/orders/2001\"",
+   "output_line": "4403: 403",
+   "column": "403"
+  },
+  {
+   "deck": "s5b",
+   "label": "literal",
+   "term": null,
+   "build": "vuln",
+   "port": 4401,
+   "command": "curl -s -b /tmp/s5b4401 -o /dev/null -w '%{http_code}' \"http://127.0.0.1:4401/api/orders/1001\"",
+   "output_line": "4401: 200",
+   "column": "200"
+  },
+  {
+   "deck": "s5b",
+   "label": "literal",
+   "term": null,
+   "build": "naive",
+   "port": 4402,
+   "command": "curl -s -b /tmp/s5b4402 -o /dev/null -w '%{http_code}' \"http://127.0.0.1:4402/api/orders/1001\"",
+   "output_line": "4402: 200",
+   "column": "200"
+  },
+  {
+   "deck": "s5b",
+   "label": "literal",
+   "term": null,
+   "build": "fixed",
+   "port": 4403,
+   "command": "curl -s -b /tmp/s5b4403 -o /dev/null -w '%{http_code}' \"http://127.0.0.1:4403/api/orders/1001\"",
+   "output_line": "4403: 403",
+   "column": "403"
+  },
+  {
+   "deck": "s5b",
+   "label": "literal",
+   "term": null,
+   "build": "vuln",
+   "port": 4401,
+   "command": "curl -s -b /tmp/s5b4401 -o /dev/null -w '%{http_code}\\n' \"http://127.0.0.1:4401/orders/1001\"",
+   "output_line": "4401: 200",
+   "column": "200"
+  },
+  {
+   "deck": "s5b",
+   "label": "literal",
+   "term": null,
+   "build": "naive",
+   "port": 4402,
+   "command": "curl -s -b /tmp/s5b4402 -o /dev/null -w '%{http_code}\\n' \"http://127.0.0.1:4402/orders/1001\"",
+   "output_line": "4402: 200",
+   "column": "200"
+  },
+  {
+   "deck": "s5b",
+   "label": "literal",
+   "term": null,
+   "build": "fixed",
+   "port": 4403,
+   "command": "curl -s -b /tmp/s5b4403 -o /dev/null -w '%{http_code}\\n' \"http://127.0.0.1:4403/orders/1001\"",
+   "output_line": "4403: 403",
+   "column": "403"
+  },
+  {
+   "deck": "s5b",
+   "label": "literal",
+   "term": null,
+   "build": "vuln",
+   "port": 4401,
+   "command": "curl -s -b /tmp/s5b4401 -o /dev/null -w '%{http_code}\\n' \"http://127.0.0.1:4401/api/orders/9999\"",
+   "output_line": "4401: 200",
+   "column": "200"
+  },
+  {
+   "deck": "s5b",
+   "label": "literal",
+   "term": null,
+   "build": "naive",
+   "port": 4402,
+   "command": "curl -s -b /tmp/s5b4402 -o /dev/null -w '%{http_code}\\n' \"http://127.0.0.1:4402/api/orders/9999\"",
+   "output_line": "4402: 200",
+   "column": "200"
+  },
+  {
+   "deck": "s5b",
+   "label": "literal",
+   "term": null,
+   "build": "fixed",
+   "port": 4403,
+   "command": "curl -s -b /tmp/s5b4403 -o /dev/null -w '%{http_code}\\n' \"http://127.0.0.1:4403/api/orders/9999\"",
+   "output_line": "4403: 403",
+   "column": "403"
+  },
+  {
+   "deck": "s5b",
+   "label": "literal",
+   "term": null,
+   "build": "vuln",
+   "port": 4401,
+   "command": "curl -s -b /tmp/s5b4401 -o /dev/null -w '%{http_code}\\n' \"http://127.0.0.1:4401/api/admin/users\"",
+   "output_line": "4401: 200",
+   "column": "200"
+  },
+  {
+   "deck": "s5b",
+   "label": "literal",
+   "term": null,
+   "build": "naive",
+   "port": 4402,
+   "command": "curl -s -b /tmp/s5b4402 -o /dev/null -w '%{http_code}\\n' \"http://127.0.0.1:4402/api/admin/users\"",
+   "output_line": "4402: 200",
+   "column": "200"
+  },
+  {
+   "deck": "s5b",
+   "label": "literal",
+   "term": null,
+   "build": "fixed",
+   "port": 4403,
+   "command": "curl -s -b /tmp/s5b4403 -o /dev/null -w '%{http_code}\\n' \"http://127.0.0.1:4403/api/admin/users\"",
+   "output_line": "4403: 403",
+   "column": "403"
+  },
+  {
+   "deck": "s5b",
+   "label": "literal",
+   "term": null,
+   "build": "vuln",
+   "port": 4401,
+   "command": "curl -s -b /tmp/s5a4401 \"http://127.0.0.1:4401/api/tenant/orders\"",
+   "output_line": "4401: 200",
+   "column": "200"
+  },
+  {
+   "deck": "s5b",
+   "label": "literal",
+   "term": null,
+   "build": "naive",
+   "port": 4402,
+   "command": "curl -s -b /tmp/s5a4402 \"http://127.0.0.1:4402/api/tenant/orders\"",
+   "output_line": "4402: 200",
+   "column": "200"
+  },
+  {
+   "deck": "s5b",
+   "label": "literal",
+   "term": null,
+   "build": "fixed",
+   "port": 4403,
+   "command": "curl -s -b /tmp/s5a4403 \"http://127.0.0.1:4403/api/tenant/orders\"",
+   "output_line": "4403: 403",
+   "column": "403"
+  }
+ ],
+ "failed": []
+}

@@ -1,0 +1,60 @@
+{
+  "schema": "lab-run/1",
+  "recorded_at": "2026-12-17T08:42:20Z",
+  "why": "s7 and s5b command cards declared a run on a tree named ef76c52 / a765ad0. That object exists in none of the 105 repositories the account can see, and GitHub will not serve a fetch by object id, so it can never be recovered. This record replaces it with a run that was made here and a tree id that can be recomputed by anyone.",
+  "lab": {
+    "archive": "lab-e5d0f3b.tar-6f996285.gz",
+    "archive_sha256": "0bb0749831a45070105c035e4dd328563702068e6b011501d6ccebe5b42c71ad",
+    "extracted_to": "/downloads/lab/lab",
+    "files": 77,
+    "tree_digest": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
+    "tree_digest_method": "sha256 over the sorted list of '<sha256 of file>  <relative path>' for every file, excluding node_modules and data/probe-*; the same digest comes out of the archive and of the on-box checkout, which is what makes it checkable rather than asserted",
+    "second_tree": {
+      "archive": "lab-9ab2f77.tar-a5450ce1.gz",
+      "tree_digest": "1fdb845d590de947b443ab4f6edbde2ca8144988ae30fecc7235c9018e433bcf",
+      "note": "the build s5b-b9b resolves under; not the tree these runs were made on"
+    },
+    "node": "v22.24.0",
+    "run": "LAB_MODE=<build> PORT=<port> DATA_DIR=data/probe-<deck>/<b> node server.js, one process per build, clean data directory"
+  },
+  "captures": {
+    "s7": {
+      "file": "s7-capture-17dec.txt",
+      "sha256": "0a75fc4dbb49df038f38a066c0a1af95ac1d5d6d2379dd1d09be675c703b465c",
+      "probe": "probe-s7.sh",
+      "ports": {
+        "vuln": 3811,
+        "naive": 3812,
+        "fixed": 3813
+      }
+    },
+    "s5b": {
+      "file": "s5b-capture-17dec.txt",
+      "sha256": "58954ca83881e73caeaa54d09b41c437d14300e19e0964bad983a8190e8ab096",
+      "probe": "probe-s5.sh",
+      "ports": {
+        "vuln": 4401,
+        "naive": 4402,
+        "fixed": 4403
+      }
+    }
+  },
+  "cards": {
+    "s7": {
+      "file": "s7-cards-17dec.json",
+      "sha256": "dda293e6d3e71a66514a4a596a72b071545f945def5daf0c091646dc4577fab8",
+      "generated": 27,
+      "failed": 0
+    },
+    "s5b": {
+      "file": "s5b-cards-17dec.json",
+      "sha256": "9d7c8fd4b4f2a55abc422a4ad513f429ef81b678387a0783d222c2481dac22b5",
+      "generated": 24,
+      "failed": 0
+    }
+  },
+  "what_the_run_shows": {
+    "s7": "vuln and naive return 3 rows for \"' OR 1=1 --\" where the honest query returns 1; fixed returns 0 with no statement built. The statement the vuln build builds is shown verbatim: WHERE name LIKE '%lamp'%'",
+    "s5b": "bob reads alice's order 1001 with 200 on vuln (api and page), 200 api / 404 page on naive, 404/404 on fixed; bob's own 2001 is 200 on all three; bob on /api/admin/users is 200, 200, 403"
+  }
+}

@@ -1,0 +1,297 @@
+{
+ "deck": "s7",
+ "probe": "/downloads/probe-s7.sh",
+ "capture": "/downloads/s7-capture-17dec.txt",
+ "ports": [
+  {
+   "build": "vuln",
+   "port": 3811
+  },
+  {
+   "build": "naive",
+   "port": 3812
+  },
+  {
+   "build": "fixed",
+   "port": 3813
+  }
+ ],
+ "runs": 8,
+ "commands_in_script": [
+  "curl -s --max-time 3 -G \"http://127.0.0.1:$p/api/products/search\" --data-urlencode \"q=$term\"",
+  "curl -s --max-time 3 -G \"http://127.0.0.1:$p/api/products/search\" --data-urlencode \"q=lamp'\""
+ ],
+ "generated": [
+  {
+   "deck": "s7",
+   "label": "lamp",
+   "term": "lamp",
+   "build": "vuln",
+   "port": 3811,
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp\"",
+   "output_line": "lamp                           | rows=1  | rows=1  | rows=1 ",
+   "column": "rows=1"
+  },
+  {
+   "deck": "s7",
+   "label": "lamp",
+   "term": "lamp",
+   "build": "naive",
+   "port": 3812,
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp\"",
+   "output_line": "lamp                           | rows=1  | rows=1  | rows=1 ",
+   "column": "rows=1"
+  },
+  {
+   "deck": "s7",
+   "label": "lamp",
+   "term": "lamp",
+   "build": "fixed",
+   "port": 3813,
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=lamp\"",
+   "output_line": "lamp                           | rows=1  | rows=1  | rows=1 ",
+   "column": "rows=1"
+  },
+  {
+   "deck": "s7",
+   "label": "zzz",
+   "term": "zzz",
+   "build": "vuln",
+   "port": 3811,
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=zzz\"",
+   "output_line": "zzz                            | rows=0  | rows=0  | rows=0 ",
+   "column": "rows=0"
+  },
+  {
+   "deck": "s7",
+   "label": "zzz",
+   "term": "zzz",
+   "build": "naive",
+   "port": 3812,
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=zzz\"",
+   "output_line": "zzz                            | rows=0  | rows=0  | rows=0 ",
+   "column": "rows=0"
+  },
+  {
+   "deck": "s7",
+   "label": "zzz",
+   "term": "zzz",
+   "build": "fixed",
+   "port": 3813,
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=zzz\"",
+   "output_line": "zzz                            | rows=0  | rows=0  | rows=0 ",
+   "column": "rows=0"
+  },
+  {
+   "deck": "s7",
+   "label": "quote or 1=1",
+   "term": "' OR 1=1 --",
+   "build": "vuln",
+   "port": 3811,
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+   "output_line": "quote or 1=1                   | rows=3  | rows=3  | rows=0 ",
+   "column": "rows=3"
+  },
+  {
+   "deck": "s7",
+   "label": "quote or 1=1",
+   "term": "' OR 1=1 --",
+   "build": "naive",
+   "port": 3812,
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+   "output_line": "quote or 1=1                   | rows=3  | rows=3  | rows=0 ",
+   "column": "rows=3"
+  },
+  {
+   "deck": "s7",
+   "label": "quote or 1=1",
+   "term": "' OR 1=1 --",
+   "build": "fixed",
+   "port": 3813,
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+   "output_line": "quote or 1=1                   | rows=3  | rows=3  | rows=0 ",
+   "column": "rows=0"
+  },
+  {
+   "deck": "s7",
+   "label": "double quote",
+   "term": "x\" OR \"1\"=\"1",
+   "build": "vuln",
+   "port": 3811,
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\"",
+   "output_line": "double quote                   | rows=0  | rows=0  | rows=0 ",
+   "column": "rows=0"
+  },
+  {
+   "deck": "s7",
+   "label": "double quote",
+   "term": "x\" OR \"1\"=\"1",
+   "build": "naive",
+   "port": 3812,
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\"",
+   "output_line": "double quote                   | rows=0  | rows=0  | rows=0 ",
+   "column": "rows=0"
+  },
+  {
+   "deck": "s7",
+   "label": "double quote",
+   "term": "x\" OR \"1\"=\"1",
+   "build": "fixed",
+   "port": 3813,
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\"",
+   "output_line": "double quote                   | rows=0  | rows=0  | rows=0 ",
+   "column": "rows=0"
+  },
+  {
+   "deck": "s7",
+   "label": "lamp quote",
+   "term": "lamp'",
+   "build": "vuln",
+   "port": 3811,
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp'\"",
+   "output_line": "lamp quote                     | rows=0 \"error\": \"unrecognized token: \\\" | rows=0 \"error\": \"unrecognized token: \\\" | rows=0 ",
+   "column": "rows=0 \"error\": \"unrecognized token: \\\""
+  },
+  {
+   "deck": "s7",
+   "label": "lamp quote",
+   "term": "lamp'",
+   "build": "naive",
+   "port": 3812,
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\"",
+   "output_line": "lamp quote                     | rows=0 \"error\": \"unrecognized token: \\\" | rows=0 \"error\": \"unrecognized token: \\\" | rows=0 ",
+   "column": "rows=0 \"error\": \"unrecognized token: \\\""
+  },
+  {
+   "deck": "s7",
+   "label": "lamp quote",
+   "term": "lamp'",
+   "build": "fixed",
+   "port": 3813,
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=lamp'\"",
+   "output_line": "lamp quote                     | rows=0 \"error\": \"unrecognized token: \\\" | rows=0 \"error\": \"unrecognized token: \\\" | rows=0 ",
+   "column": "rows=0"
+  },
+  {
+   "deck": "s7",
+   "label": "zzz quote",
+   "term": "zzz'",
+   "build": "vuln",
+   "port": 3811,
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=zzz'\"",
+   "output_line": "zzz quote                      | rows=0 \"error\": \"unrecognized token: \\\" | rows=0 \"error\": \"unrecognized token: \\\" | rows=0 ",
+   "column": "rows=0 \"error\": \"unrecognized token: \\\""
+  },
+  {
+   "deck": "s7",
+   "label": "zzz quote",
+   "term": "zzz'",
+   "build": "naive",
+   "port": 3812,
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=zzz'\"",
+   "output_line": "zzz quote                      | rows=0 \"error\": \"unrecognized token: \\\" | rows=0 \"error\": \"unrecognized token: \\\" | rows=0 ",
+   "column": "rows=0 \"error\": \"unrecognized token: \\\""
+  },
+  {
+   "deck": "s7",
+   "label": "zzz quote",
+   "term": "zzz'",
+   "build": "fixed",
+   "port": 3813,
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=zzz'\"",
+   "output_line": "zzz quote                      | rows=0 \"error\": \"unrecognized token: \\\" | rows=0 \"error\": \"unrecognized token: \\\" | rows=0 ",
+   "column": "rows=0"
+  },
+  {
+   "deck": "s7",
+   "label": "zzz or",
+   "term": "zzz' OR '1'='1",
+   "build": "vuln",
+   "port": 3811,
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=zzz' OR '1'='1\"",
+   "output_line": "zzz or                         | rows=0  | rows=0  | rows=0 ",
+   "column": "rows=0"
+  },
+  {
+   "deck": "s7",
+   "label": "zzz or",
+   "term": "zzz' OR '1'='1",
+   "build": "naive",
+   "port": 3812,
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=zzz' OR '1'='1\"",
+   "output_line": "zzz or                         | rows=0  | rows=0  | rows=0 ",
+   "column": "rows=0"
+  },
+  {
+   "deck": "s7",
+   "label": "zzz or",
+   "term": "zzz' OR '1'='1",
+   "build": "fixed",
+   "port": 3813,
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=zzz' OR '1'='1\"",
+   "output_line": "zzz or                         | rows=0  | rows=0  | rows=0 ",
+   "column": "rows=0"
+  },
+  {
+   "deck": "s7",
+   "label": "zzz or --",
+   "term": "zzz' OR '1'='1' --",
+   "build": "vuln",
+   "port": 3811,
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=zzz' OR '1'='1' --\"",
+   "output_line": "zzz or --                      | rows=3  | rows=3  | rows=0 ",
+   "column": "rows=3"
+  },
+  {
+   "deck": "s7",
+   "label": "zzz or --",
+   "term": "zzz' OR '1'='1' --",
+   "build": "naive",
+   "port": 3812,
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=zzz' OR '1'='1' --\"",
+   "output_line": "zzz or --                      | rows=3  | rows=3  | rows=0 ",
+   "column": "rows=3"
+  },
+  {
+   "deck": "s7",
+   "label": "zzz or --",
+   "term": "zzz' OR '1'='1' --",
+   "build": "fixed",
+   "port": 3813,
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=zzz' OR '1'='1' --\"",
+   "output_line": "zzz or --                      | rows=3  | rows=3  | rows=0 ",
+   "column": "rows=0"
+  },
+  {
+   "deck": "s7",
+   "label": "literal",
+   "term": null,
+   "build": "vuln",
+   "port": 3811,
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp'\"",
+   "output_line": "3811: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
+   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'"
+  },
+  {
+   "deck": "s7",
+   "label": "literal",
+   "term": null,
+   "build": "naive",
+   "port": 3812,
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\"",
+   "output_line": "3812: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
+   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'"
+  },
+  {
+   "deck": "s7",
+   "label": "literal",
+   "term": null,
+   "build": "fixed",
+   "port": 3813,
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=lamp'\"",
+   "output_line": "3813: ",
+   "column": ""
+  }
+ ],
+ "failed": []
+}

@@ -1,0 +1,57 @@
+# capture s5b-capture-17dec
+# lab source: /downloads/lab/lab, extracted from lab-e5d0f3b.tar-6f996285.gz (archive sha256 0bb0749831a45070105c035e4dd328563702068e6b011501d6ccebe5b42c71ad)
+# tree digest 59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73 over 77 files (sorted path + file sha256, node_modules and data/probe-* excluded)
+# reproduction: tar -xzf lab-e5d0f3b.tar-6f996285.gz && cd lab && node --version  # v22.24.0
+# run at 2026-12-17T08:42:23Z
+
+commit   tree 
+--- bob reads his own order 2001 (control)
+4401 api: 200
+4402 api: 200
+4403 api: 200
+--- bob reads alice's order 1001 (the attack)
+4401 api: 200   page: 200
+4402 api: 200   page: 404
+4403 api: 404   page: 404
+--- an order that does not exist, bob
+4401 api: 404
+4402 api: 404
+4403 api: 404
+--- bob on the admin list
+4401: 200
+4402: 200
+4403: 403
+--- alice, admin of tenant 1, on the tenant report
+4401: {
+  "tenant": 1,
+  "orders": [
+    {
+      "id": 1001,
+      "tenant_id": 1,
+      "user_id": 1,
+      "total_cents": 12000
+    },
+    {
+      "id": 2
+4402: {
+  "tenant": 1,
+  "orders": [
+    {
+      "id": 1001,
+      "tenant_id": 1,
+      "user_id": 1,
+      "total_cents": 12000
+    },
+    {
+      "id": 2
+4403: {
+  "tenant": 1,
+  "orders": [
+    {
+      "id": 1001,
+      "tenant_id": 1,
+      "user_id": 1,
+      "total_cents": 12000
+    }
+  ],
+  "build": "fix

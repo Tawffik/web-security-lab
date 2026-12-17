@@ -1,0 +1,22 @@
+# capture s7-capture-17dec
+# lab source: /downloads/lab/lab, extracted from lab-e5d0f3b.tar-6f996285.gz (archive sha256 0bb0749831a45070105c035e4dd328563702068e6b011501d6ccebe5b42c71ad)
+# tree digest 59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73 over 77 files (sorted path + file sha256, node_modules and data/probe-* excluded)
+# reproduction: tar -xzf lab-e5d0f3b.tar-6f996285.gz && cd lab && node --version  # v22.24.0
+# run at 2026-12-17T08:42:20Z
+
+commit   tree 
+lamp                           | rows=1  | rows=1  | rows=1 
+zzz                            | rows=0  | rows=0  | rows=0 
+quote or 1=1                   | rows=3  | rows=3  | rows=0 
+double quote                   | rows=0  | rows=0  | rows=0 
+lamp quote                     | rows=0 "error": "unrecognized token: \" | rows=0 "error": "unrecognized token: \" | rows=0 
+zzz quote                      | rows=0 "error": "unrecognized token: \" | rows=0 "error": "unrecognized token: \" | rows=0 
+zzz or                         | rows=0  | rows=0  | rows=0 
+zzz or --                      | rows=3  | rows=3  | rows=0 
+
+the statement built, for the quote payload:
+3811: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'
+
+3812: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'
+
+3813: 
