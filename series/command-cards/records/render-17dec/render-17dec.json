@@ -145,5 +145,12 @@
    "frame": "s7-s7-b9-4",
    "state": "drawn"
   }
- ]
+ ],
+ "b14_rerender": {
+  "frames": 6,
+  "drawn": 6,
+  "refused": 0,
+  "drawn_vs_run": "exact 6 of 6",
+  "why": "the six b14 commands were unwrapped at the source after their first render, so they were re-rendered from the corrected spec"
+ }
 }

@@ -31,3 +31,24 @@ the generator (`wrap()` reproduces the command byte for byte over all 51 command
 The general shape: when a template publishes a contract about geometry, a layout that satisfies the eye can
 still violate the contract. Read the contract before designing the layout, and let the refusal message name
 the fix.
+
+## A checker that reports a uniform failure across every row is describing itself
+
+Twice in one session a check came back with every row failing and every row was fine.
+
+First: joining a drawn row's tokens with `""` instead of by their x geometry. `curl -s --max-time 3 -G`
+became `curl-s--max-time3-G`, and 24 of 24 commands reported as differing from the run. The artefact was
+right; the join was wrong.
+
+Second, the same day, in the other direction: the count guard on the generator said 60 produced against 51
+expected and refused the file - correctly, because the access-control section was new and the expectation
+had not been told about it. The refusal was the guard working, but the number was the instrument's.
+
+The rule that comes out of it: when a check fails uniformly - every row, the same way - read it as a
+statement about the check before reading it as a statement about the data. A real defect scatters. A
+uniform one usually means the join, the key, the units or the expectation is wrong, and the fix belongs in
+the instrument, not in the artefact.
+
+Both examples are in this lane's own history: `check-drawn-vs-run.py` carries the geometry join and the
+comment that says why, and the generator's count expectation now counts the access-control section
+explicitly instead of being widened by hand.
