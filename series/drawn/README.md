@@ -32,3 +32,12 @@ not vouch for it.
 
 That ratio is the honest cost of reading Arabic and code off a 1920x1080 frame: one word in five
 cannot be tied back to anything the deck itself declares.
+
+**The conclusion, one line, so nobody chases it:** a suspect-heavy deck is a known limit of reading
+pictures for text, not a defect to be fixed by a better OCR - the fix is for the renderer to emit
+`drawn`, and until it does, a recovered record is the best available input and it says so.
+
+## s5b
+
+`frames-s5b-drawn.json`: 78 frames, 78 carrying tokens, 2,998 tokens, **685 suspect (22.8%)**, vocab
+454 words. Same rule, same limits.

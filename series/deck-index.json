@@ -1,0 +1,122 @@
+{
+ "schema": "deck-index/1",
+ "written": "17 Dec 2026",
+ "why": "one page that says, for every deck in this lane, which of the three join keys it carries, whether its drawn record exists, and which of its gaps needs a renderer versus a recorded run - because those need different people.",
+ "columns": [
+  "deck",
+  "frames",
+  "states",
+  "master",
+  "duration_s",
+  "per_frame_time",
+  "lab_root_in_payload",
+  "binding",
+  "drawn_in_payload",
+  "drawn_recovered",
+  "master_on_this_box",
+  "measured_tree_on_this_box",
+  "gate_record",
+  "state"
+ ],
+ "decks": [
+  {
+   "deck": "s1",
+   "frames": 93,
+   "states": 93,
+   "master": "s1-card-pass-v5.mp4",
+   "duration_s": 290.9,
+   "per_frame_time": false,
+   "lab_root_in_payload": "named in the path (lab/lab, lab92/lab)",
+   "binding": "n/a - no command cards",
+   "drawn_in_payload": true,
+   "drawn_recovered": false,
+   "master_on_this_box": true,
+   "measured_tree_on_this_box": false,
+   "gate_record": "s1-gate-v7.json (8cb6ae52): sync pass 19/19 at 33 ms, placeholders the only failing check",
+   "state": "built and gated; 1.2.9 sheet needs a 220 s process",
+   "join_keys": {
+    "time": "no",
+    "lab_root": "named in the path (lab/lab, lab92/lab)",
+    "binding": "n/a - no command cards"
+   }
+  },
+  {
+   "deck": "s14",
+   "frames": 95,
+   "states": 95,
+   "master": "s14-card-pass.mp4",
+   "duration_s": 254.333,
+   "per_frame_time": false,
+   "lab_root_in_payload": "no - paths are src/features/s14.js",
+   "binding": "n/a - no command cards",
+   "drawn_in_payload": false,
+   "drawn_recovered": true,
+   "master_on_this_box": true,
+   "measured_tree_on_this_box": false,
+   "gate_record": "none green: two FAILs, one of them this drawn gap",
+   "state": "built; drawn record recovered from the master",
+   "join_keys": {
+    "time": "no",
+    "lab_root": "no - paths are src/features/s14.js",
+    "binding": "n/a - no command cards"
+   }
+  },
+  {
+   "deck": "s5b",
+   "frames": 78,
+   "states": 78,
+   "master": "s5b-card-pass.mp4",
+   "duration_s": 237.567,
+   "per_frame_time": false,
+   "lab_root_in_payload": "no - paths are src/features/s5.js",
+   "binding": "0 of 5 bound",
+   "drawn_in_payload": false,
+   "drawn_recovered": true,
+   "master_on_this_box": true,
+   "measured_tree_on_this_box": false,
+   "gate_record": "none green",
+   "state": "built; 5 command cards off; output side needs the measured tree",
+   "join_keys": {
+    "time": "no",
+    "lab_root": "no - paths are src/features/s5.js",
+    "binding": "0 of 5 bound"
+   }
+  },
+  {
+   "deck": "s7",
+   "frames": 55,
+   "states": 55,
+   "master": "s7-card-pass.mp4",
+   "duration_s": 163.867,
+   "per_frame_time": false,
+   "lab_root_in_payload": "no - paths are src/features/s7.js",
+   "binding": "0 of 7 bound",
+   "drawn_in_payload": false,
+   "drawn_recovered": true,
+   "master_on_this_box": true,
+   "measured_tree_on_this_box": false,
+   "gate_record": "none green",
+   "state": "HELD: 18 cards off, claim unproved",
+   "join_keys": {
+    "time": "no",
+    "lab_root": "no - paths are src/features/s7.js",
+    "binding": "0 of 7 bound"
+   }
+  }
+ ],
+ "out_of_scope": [
+  {
+   "deck": "s2",
+   "why": "carries no text to join"
+  },
+  {
+   "deck": "s3",
+   "why": "carries no text to join"
+  },
+  {
+   "deck": "s8",
+   "why": "carries no text to join"
+  }
+ ],
+ "reading": "No deck carries a per-frame time. No deck carries the lab root except s1, and s1 carries it by naming the tree inside the path. No deck carries a binding. Three of the four have had their drawn record recovered from the master because the payload never carried one. Every master is on this box; none of the trees they were measured on is."
+}
