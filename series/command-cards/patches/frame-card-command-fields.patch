@@ -1,0 +1,27 @@
+diff --git a/downloads/frame-r47-l-4e4e49c5.html b/frame.html
+index 3562975..5f11f67 100644
+--- a/downloads/frame-r47-l-4e4e49c5.html
++++ b/frame.html
+@@ -100,6 +100,9 @@ html,body{background:#000}
+ /* terminal transcript */
+ .term{border:1px solid var(--rule);background:#070A0E;direction:ltr;padding:14px 0}
+ .term div{font-family:var(--mono);font-size:19px;line-height:27px;white-space:pre;padding:0 18px;color:#BFD3E1}
++/* a command that does not fit wraps after a space and hangs by two characters; no marker is
++   added, so the text is still the command that ran, character for character */
++.term div.wrap{white-space:pre-wrap;padding-left:calc(18px + 2ch);text-indent:-2ch}
+ .term div.cmd{color:var(--ink)}
+ .term div.cmd .p{color:var(--amber)}
+ .term div.out{color:#9FB4C4}
+@@ -641,7 +644,11 @@ const bodies = {
+   terminal: () => `<div class="stage">
+       <div class="kicker ltr">${F.kicker || 'what the server returned'}</div>
+       ${F.headline ? `<h2>${F.headline}</h2>` : ''}
+-      <div class="term">${F.lines.map((l) => `<div class="${l.cls || 'out'}">${l.cls === 'cmd' ? '<span class="p">$ </span>' : ''}${esc(l.t)}</div>`).join('')}</div>
++      <div class="term">${(F.command
++        ? [`<div class="cmd wrap"><span class="p">$ </span>${esc(F.command)}</div>`,
++           ...(F.output ? [`<div class="out">${esc(F.output)}</div>`] : [])]
++        : F.lines.map((l) => `<div class="${l.cls || 'out'}">${l.cls === 'cmd' ? '<span class="p">$ </span>' : ''}${esc(l.t)}</div>`)
++      ).join('')}</div>
+       ${F.cap ? `<div class="tblcap">${F.cap}</div>` : ''}
+       ${F.say ? `<div class="annot"><span class="tag ltr">${F.tag || 'note'}</span><span class="say">${ltrin(F.say)}</span></div>` : ''}
+     </div>`,
