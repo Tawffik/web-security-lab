@@ -36,7 +36,9 @@
    "port": 3811,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp\"",
    "output_line": "lamp                           | rows=1  | rows=1  | rows=1 ",
-   "column": "rows=1"
+   "column": "rows=1",
+   "kind": "no_difference",
+   "section": "control"
   },
   {
    "deck": "s7",
@@ -46,7 +48,9 @@
    "port": 3812,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp\"",
    "output_line": "lamp                           | rows=1  | rows=1  | rows=1 ",
-   "column": "rows=1"
+   "column": "rows=1",
+   "kind": "no_difference",
+   "section": "control"
   },
   {
    "deck": "s7",
@@ -56,7 +60,9 @@
    "port": 3813,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=lamp\"",
    "output_line": "lamp                           | rows=1  | rows=1  | rows=1 ",
-   "column": "rows=1"
+   "column": "rows=1",
+   "kind": "no_difference",
+   "section": "control"
   },
   {
    "deck": "s7",
@@ -66,7 +72,9 @@
    "port": 3811,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=zzz\"",
    "output_line": "zzz                            | rows=0  | rows=0  | rows=0 ",
-   "column": "rows=0"
+   "column": "rows=0",
+   "kind": "no_difference",
+   "section": "control"
   },
   {
    "deck": "s7",
@@ -76,7 +84,9 @@
    "port": 3812,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=zzz\"",
    "output_line": "zzz                            | rows=0  | rows=0  | rows=0 ",
-   "column": "rows=0"
+   "column": "rows=0",
+   "kind": "no_difference",
+   "section": "control"
   },
   {
    "deck": "s7",
@@ -86,7 +96,9 @@
    "port": 3813,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=zzz\"",
    "output_line": "zzz                            | rows=0  | rows=0  | rows=0 ",
-   "column": "rows=0"
+   "column": "rows=0",
+   "kind": "no_difference",
+   "section": "control"
   },
   {
    "deck": "s7",
@@ -96,7 +108,9 @@
    "port": 3811,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
    "output_line": "quote or 1=1                   | rows=3  | rows=3  | rows=0 ",
-   "column": "rows=3"
+   "column": "rows=3",
+   "kind": "difference",
+   "section": "bypass"
   },
   {
    "deck": "s7",
@@ -106,7 +120,9 @@
    "port": 3812,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
    "output_line": "quote or 1=1                   | rows=3  | rows=3  | rows=0 ",
-   "column": "rows=3"
+   "column": "rows=3",
+   "kind": "difference",
+   "section": "bypass"
   },
   {
    "deck": "s7",
@@ -116,7 +132,9 @@
    "port": 3813,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
    "output_line": "quote or 1=1                   | rows=3  | rows=3  | rows=0 ",
-   "column": "rows=0"
+   "column": "rows=0",
+   "kind": "difference",
+   "section": "bypass"
   },
   {
    "deck": "s7",
@@ -126,7 +144,9 @@
    "port": 3811,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\"",
    "output_line": "double quote                   | rows=0  | rows=0  | rows=0 ",
-   "column": "rows=0"
+   "column": "rows=0",
+   "kind": "no_difference",
+   "section": "control"
   },
   {
    "deck": "s7",
@@ -136,7 +156,9 @@
    "port": 3812,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\"",
    "output_line": "double quote                   | rows=0  | rows=0  | rows=0 ",
-   "column": "rows=0"
+   "column": "rows=0",
+   "kind": "no_difference",
+   "section": "control"
   },
   {
    "deck": "s7",
@@ -146,7 +168,9 @@
    "port": 3813,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\"",
    "output_line": "double quote                   | rows=0  | rows=0  | rows=0 ",
-   "column": "rows=0"
+   "column": "rows=0",
+   "kind": "no_difference",
+   "section": "control"
   },
   {
    "deck": "s7",
@@ -156,7 +180,9 @@
    "port": 3811,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp'\"",
    "output_line": "lamp quote                     | rows=0 \"error\": \"unrecognized token: \\\" | rows=0 \"error\": \"unrecognized token: \\\" | rows=0 ",
-   "column": "rows=0 \"error\": \"unrecognized token: \\\""
+   "column": "rows=0 \"error\": \"unrecognized token: \\\"",
+   "kind": "difference",
+   "section": "bypass"
   },
   {
    "deck": "s7",
@@ -166,7 +192,9 @@
    "port": 3812,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\"",
    "output_line": "lamp quote                     | rows=0 \"error\": \"unrecognized token: \\\" | rows=0 \"error\": \"unrecognized token: \\\" | rows=0 ",
-   "column": "rows=0 \"error\": \"unrecognized token: \\\""
+   "column": "rows=0 \"error\": \"unrecognized token: \\\"",
+   "kind": "difference",
+   "section": "bypass"
   },
   {
    "deck": "s7",
@@ -176,7 +204,9 @@
    "port": 3813,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=lamp'\"",
    "output_line": "lamp quote                     | rows=0 \"error\": \"unrecognized token: \\\" | rows=0 \"error\": \"unrecognized token: \\\" | rows=0 ",
-   "column": "rows=0"
+   "column": "rows=0",
+   "kind": "difference",
+   "section": "bypass"
   },
   {
    "deck": "s7",
@@ -186,7 +216,9 @@
    "port": 3811,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=zzz'\"",
    "output_line": "zzz quote                      | rows=0 \"error\": \"unrecognized token: \\\" | rows=0 \"error\": \"unrecognized token: \\\" | rows=0 ",
-   "column": "rows=0 \"error\": \"unrecognized token: \\\""
+   "column": "rows=0 \"error\": \"unrecognized token: \\\"",
+   "kind": "difference",
+   "section": "bypass"
   },
   {
    "deck": "s7",
@@ -196,7 +228,9 @@
    "port": 3812,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=zzz'\"",
    "output_line": "zzz quote                      | rows=0 \"error\": \"unrecognized token: \\\" | rows=0 \"error\": \"unrecognized token: \\\" | rows=0 ",
-   "column": "rows=0 \"error\": \"unrecognized token: \\\""
+   "column": "rows=0 \"error\": \"unrecognized token: \\\"",
+   "kind": "difference",
+   "section": "bypass"
   },
   {
    "deck": "s7",
@@ -206,7 +240,9 @@
    "port": 3813,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=zzz'\"",
    "output_line": "zzz quote                      | rows=0 \"error\": \"unrecognized token: \\\" | rows=0 \"error\": \"unrecognized token: \\\" | rows=0 ",
-   "column": "rows=0"
+   "column": "rows=0",
+   "kind": "difference",
+   "section": "bypass"
   },
   {
    "deck": "s7",
@@ -216,7 +252,9 @@
    "port": 3811,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=zzz' OR '1'='1\"",
    "output_line": "zzz or                         | rows=0  | rows=0  | rows=0 ",
-   "column": "rows=0"
+   "column": "rows=0",
+   "kind": "no_difference",
+   "section": "control"
   },
   {
    "deck": "s7",
@@ -226,7 +264,9 @@
    "port": 3812,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=zzz' OR '1'='1\"",
    "output_line": "zzz or                         | rows=0  | rows=0  | rows=0 ",
-   "column": "rows=0"
+   "column": "rows=0",
+   "kind": "no_difference",
+   "section": "control"
   },
   {
    "deck": "s7",
@@ -236,7 +276,9 @@
    "port": 3813,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=zzz' OR '1'='1\"",
    "output_line": "zzz or                         | rows=0  | rows=0  | rows=0 ",
-   "column": "rows=0"
+   "column": "rows=0",
+   "kind": "no_difference",
+   "section": "control"
   },
   {
    "deck": "s7",
@@ -246,7 +288,9 @@
    "port": 3811,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=zzz' OR '1'='1' --\"",
    "output_line": "zzz or --                      | rows=3  | rows=3  | rows=0 ",
-   "column": "rows=3"
+   "column": "rows=3",
+   "kind": "difference",
+   "section": "bypass"
   },
   {
    "deck": "s7",
@@ -256,7 +300,9 @@
    "port": 3812,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=zzz' OR '1'='1' --\"",
    "output_line": "zzz or --                      | rows=3  | rows=3  | rows=0 ",
-   "column": "rows=3"
+   "column": "rows=3",
+   "kind": "difference",
+   "section": "bypass"
   },
   {
    "deck": "s7",
@@ -266,7 +312,9 @@
    "port": 3813,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=zzz' OR '1'='1' --\"",
    "output_line": "zzz or --                      | rows=3  | rows=3  | rows=0 ",
-   "column": "rows=0"
+   "column": "rows=0",
+   "kind": "difference",
+   "section": "bypass"
   },
   {
    "deck": "s7",
@@ -276,7 +324,9 @@
    "port": 3811,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp_\"",
    "output_line": "underscore                     | rows=0  | rows=0  | rows=0 ",
-   "column": "rows=0"
+   "column": "rows=0",
+   "kind": "no_difference",
+   "section": "control"
   },
   {
    "deck": "s7",
@@ -286,7 +336,9 @@
    "port": 3812,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp_\"",
    "output_line": "underscore                     | rows=0  | rows=0  | rows=0 ",
-   "column": "rows=0"
+   "column": "rows=0",
+   "kind": "no_difference",
+   "section": "control"
   },
   {
    "deck": "s7",
@@ -296,7 +348,9 @@
    "port": 3813,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=lamp_\"",
    "output_line": "underscore                     | rows=0  | rows=0  | rows=0 ",
-   "column": "rows=0"
+   "column": "rows=0",
+   "kind": "no_difference",
+   "section": "control"
   },
   {
    "deck": "s7",
@@ -306,7 +360,9 @@
    "port": 3811,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp%\"",
    "output_line": "percent                        | rows=1  | rows=1  | rows=1 ",
-   "column": "rows=1"
+   "column": "rows=1",
+   "kind": "no_difference",
+   "section": "control"
   },
   {
    "deck": "s7",
@@ -316,7 +372,9 @@
    "port": 3812,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp%\"",
    "output_line": "percent                        | rows=1  | rows=1  | rows=1 ",
-   "column": "rows=1"
+   "column": "rows=1",
+   "kind": "no_difference",
+   "section": "control"
   },
   {
    "deck": "s7",
@@ -326,7 +384,9 @@
    "port": 3813,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=lamp%\"",
    "output_line": "percent                        | rows=1  | rows=1  | rows=1 ",
-   "column": "rows=1"
+   "column": "rows=1",
+   "kind": "no_difference",
+   "section": "control"
   },
   {
    "deck": "s7",
@@ -336,7 +396,9 @@
    "port": 3811,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp'\"",
    "output_line": "3811: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
-   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'"
+   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
+   "kind": "difference",
+   "section": "bypass"
   },
   {
    "deck": "s7",
@@ -346,7 +408,9 @@
    "port": 3812,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\"",
    "output_line": "3812: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
-   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'"
+   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
+   "kind": "difference",
+   "section": "bypass"
   },
   {
    "deck": "s7",
@@ -356,7 +420,9 @@
    "port": 3813,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=lamp'\"",
    "output_line": "3813: ",
-   "column": ""
+   "column": "",
+   "kind": "difference",
+   "section": "bypass"
   },
   {
    "deck": "s7",
@@ -366,7 +432,9 @@
    "port": 3811,
    "command": "curl -s -c /tmp/bob3811.txt -o /dev/null -X POST \"http://127.0.0.1:3811/login\" -d 'email=bob@globex.test&password=bob123'",
    "output_line": "3811: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
-   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'"
+   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
+   "kind": "difference",
+   "section": "bypass"
   },
   {
    "deck": "s7",
@@ -376,7 +444,9 @@
    "port": 3812,
    "command": "curl -s -c /tmp/bob3812.txt -o /dev/null -X POST \"http://127.0.0.1:3812/login\" -d 'email=bob@globex.test&password=bob123'",
    "output_line": "3812: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
-   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'"
+   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
+   "kind": "difference",
+   "section": "bypass"
   },
   {
    "deck": "s7",
@@ -386,7 +456,9 @@
    "port": 3813,
    "command": "curl -s -c /tmp/bob3813.txt -o /dev/null -X POST \"http://127.0.0.1:3813/login\" -d 'email=bob@globex.test&password=bob123'",
    "output_line": "3813: ",
-   "column": ""
+   "column": "",
+   "kind": "difference",
+   "section": "bypass"
   },
   {
    "deck": "s7",
@@ -396,7 +468,9 @@
    "port": 3811,
    "command": "curl -s -c /tmp/alice3811.txt -o /dev/null -X POST \"http://127.0.0.1:3811/login\" -d 'email=alice@acme.test&password=alice123'",
    "output_line": "3811: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
-   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'"
+   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
+   "kind": "difference",
+   "section": "bypass"
   },
   {
    "deck": "s7",
@@ -406,7 +480,9 @@
    "port": 3812,
    "command": "curl -s -c /tmp/alice3812.txt -o /dev/null -X POST \"http://127.0.0.1:3812/login\" -d 'email=alice@acme.test&password=alice123'",
    "output_line": "3812: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
-   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'"
+   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
+   "kind": "difference",
+   "section": "bypass"
   },
   {
    "deck": "s7",
@@ -416,7 +492,9 @@
    "port": 3813,
    "command": "curl -s -c /tmp/alice3813.txt -o /dev/null -X POST \"http://127.0.0.1:3813/login\" -d 'email=alice@acme.test&password=alice123'",
    "output_line": "3813: ",
-   "column": ""
+   "column": "",
+   "kind": "difference",
+   "section": "bypass"
   },
   {
    "deck": "s7",
@@ -426,7 +504,9 @@
    "port": 3811,
    "command": "curl -s -b /tmp/alice3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/admin/users\")\"",
    "output_line": "3811: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
-   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'"
+   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
+   "kind": "difference",
+   "section": "bypass"
   },
   {
    "deck": "s7",
@@ -436,7 +516,9 @@
    "port": 3812,
    "command": "curl -s -b /tmp/alice3812.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3812/api/admin/users\")\"",
    "output_line": "3812: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
-   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'"
+   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
+   "kind": "difference",
+   "section": "bypass"
   },
   {
    "deck": "s7",
@@ -446,7 +528,9 @@
    "port": 3813,
    "command": "curl -s -b /tmp/alice3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/admin/users\")\"",
    "output_line": "3813: ",
-   "column": ""
+   "column": "",
+   "kind": "difference",
+   "section": "bypass"
   },
   {
    "deck": "s7",
@@ -456,7 +540,9 @@
    "port": 3811,
    "command": "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/admin/users\")\"",
    "output_line": "3811: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
-   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'"
+   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
+   "kind": "difference",
+   "section": "bypass"
   },
   {
    "deck": "s7",
@@ -466,7 +552,9 @@
    "port": 3812,
    "command": "curl -s -b /tmp/bob3812.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3812/api/admin/users\")\"",
    "output_line": "3812: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
-   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'"
+   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
+   "kind": "difference",
+   "section": "bypass"
   },
   {
    "deck": "s7",
@@ -476,7 +564,9 @@
    "port": 3813,
    "command": "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/admin/users\")\"",
    "output_line": "3813: ",
-   "column": ""
+   "column": "",
+   "kind": "difference",
+   "section": "bypass"
   },
   {
    "deck": "s7",
@@ -486,7 +576,9 @@
    "port": 3811,
    "command": "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/orders/1001\")\"",
    "output_line": "3811: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
-   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'"
+   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
+   "kind": "difference",
+   "section": "bypass"
   },
   {
    "deck": "s7",
@@ -496,7 +588,9 @@
    "port": 3812,
    "command": "curl -s -b /tmp/bob3812.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3812/api/orders/1001\")\"",
    "output_line": "3812: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
-   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'"
+   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
+   "kind": "difference",
+   "section": "bypass"
   },
   {
    "deck": "s7",
@@ -506,7 +600,9 @@
    "port": 3813,
    "command": "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/orders/1001\")\"",
    "output_line": "3813: ",
-   "column": ""
+   "column": "",
+   "kind": "difference",
+   "section": "bypass"
   },
   {
    "deck": "s7",
@@ -516,7 +612,9 @@
    "port": 3811,
    "command": "curl -s -b /tmp/alice3811.txt \"http://127.0.0.1:3811/api/admin/users\"",
    "output_line": "3811: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
-   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'"
+   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
+   "kind": "difference",
+   "section": "bypass"
   },
   {
    "deck": "s7",
@@ -526,7 +624,9 @@
    "port": 3812,
    "command": "curl -s -b /tmp/alice3812.txt \"http://127.0.0.1:3812/api/admin/users\"",
    "output_line": "3812: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
-   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'"
+   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
+   "kind": "difference",
+   "section": "bypass"
   },
   {
    "deck": "s7",
@@ -536,7 +636,117 @@
    "port": 3813,
    "command": "curl -s -b /tmp/alice3813.txt \"http://127.0.0.1:3813/api/admin/users\"",
    "output_line": "3813: ",
-   "column": ""
+   "column": "",
+   "kind": "difference",
+   "section": "bypass"
+  },
+  {
+   "deck": "s7",
+   "label": "alice admin",
+   "term": null,
+   "build": "vuln",
+   "port": 3811,
+   "command": "curl -s -b /tmp/alice3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/admin/users\")\"",
+   "output_line": "3811 alice admin: 200  bob admin: 200  bob order 1001: 200",
+   "column": "200",
+   "kind": "no_difference",
+   "section": "control"
+  },
+  {
+   "deck": "s7",
+   "label": "bob admin",
+   "term": null,
+   "build": "vuln",
+   "port": 3811,
+   "command": "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/admin/users\")\"",
+   "output_line": "3811 alice admin: 200  bob admin: 200  bob order 1001: 200",
+   "column": "200",
+   "kind": "difference",
+   "section": "bypass"
+  },
+  {
+   "deck": "s7",
+   "label": "bob order 1001",
+   "term": null,
+   "build": "vuln",
+   "port": 3811,
+   "command": "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/orders/1001\")\"",
+   "output_line": "3811 alice admin: 200  bob admin: 200  bob order 1001: 200",
+   "column": "200",
+   "kind": "difference",
+   "section": "bypass"
+  },
+  {
+   "deck": "s7",
+   "label": "alice admin",
+   "term": null,
+   "build": "naive",
+   "port": 3812,
+   "command": "curl -s -b /tmp/alice3812.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3812/api/admin/users\")\"",
+   "output_line": "3812 alice admin: 200  bob admin: 200  bob order 1001: 200",
+   "column": "200",
+   "kind": "no_difference",
+   "section": "control"
+  },
+  {
+   "deck": "s7",
+   "label": "bob admin",
+   "term": null,
+   "build": "naive",
+   "port": 3812,
+   "command": "curl -s -b /tmp/bob3812.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3812/api/admin/users\")\"",
+   "output_line": "3812 alice admin: 200  bob admin: 200  bob order 1001: 200",
+   "column": "200",
+   "kind": "difference",
+   "section": "bypass"
+  },
+  {
+   "deck": "s7",
+   "label": "bob order 1001",
+   "term": null,
+   "build": "naive",
+   "port": 3812,
+   "command": "curl -s -b /tmp/bob3812.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3812/api/orders/1001\")\"",
+   "output_line": "3812 alice admin: 200  bob admin: 200  bob order 1001: 200",
+   "column": "200",
+   "kind": "difference",
+   "section": "bypass"
+  },
+  {
+   "deck": "s7",
+   "label": "alice admin",
+   "term": null,
+   "build": "fixed",
+   "port": 3813,
+   "command": "curl -s -b /tmp/alice3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/admin/users\")\"",
+   "output_line": "3813 alice admin: 200  bob admin: 403  bob order 1001: 404",
+   "column": "200",
+   "kind": "no_difference",
+   "section": "control"
+  },
+  {
+   "deck": "s7",
+   "label": "bob admin",
+   "term": null,
+   "build": "fixed",
+   "port": 3813,
+   "command": "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/admin/users\")\"",
+   "output_line": "3813 alice admin: 200  bob admin: 403  bob order 1001: 404",
+   "column": "403",
+   "kind": "difference",
+   "section": "bypass"
+  },
+  {
+   "deck": "s7",
+   "label": "bob order 1001",
+   "term": null,
+   "build": "fixed",
+   "port": 3813,
+   "command": "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/orders/1001\")\"",
+   "output_line": "3813 alice admin: 200  bob admin: 403  bob order 1001: 404",
+   "column": "404",
+   "kind": "difference",
+   "section": "bypass"
   }
  ],
  "failed": []

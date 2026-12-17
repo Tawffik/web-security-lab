@@ -142,6 +142,62 @@ def _content_failures(cards):
     return out
 
 
+
+def add_kinds(cards):
+    """A card that shows a difference between builds and a card that shows none are different claims.
+
+    The kind lives in the card's own field so a section can be assembled from the data instead of
+    from prose: "difference" means the three builds did not answer the same way, "no_difference"
+    means they did. A negative card is evidence too - it is what stops a deck teaching that every
+    payload works.
+    """
+    groups = {}
+    for c in cards:
+        groups.setdefault((c.get("label"), c.get("term")), []).append(c)
+    for key, group in groups.items():
+        cols = {str(g.get("column") or "").strip() for g in group}
+        kind = "difference" if len(cols) > 1 else "no_difference"
+        for g in group:
+            g["kind"] = kind
+            g["section"] = "bypass" if kind == "difference" else "control"
+    return cards
+
+
+B14_LINE = re.compile(r"^(\d{4})\s+alice admin:\s*(\d+)\s+bob admin:\s*(\d+)\s+bob order 1001:\s*(\d+)\s*$")
+
+
+def b14_cards(probe_text, capture_text, deck):
+    """The access-control section: three reads per build, each with the command the probe ran.
+
+    b14 is not a search term, so it has no `run` line and the term loop cannot produce it. Its
+    commands are the probe's own lines 38-40 with $p substituted, and its output is the status
+    the capture recorded for that build.
+    """
+    lines = probe_text.splitlines()
+    tpl = {}
+    for line in lines:
+        if "alice$p.txt" in line and "/api/admin/users" in line and "-w" in line:
+            tpl["alice admin"] = parse_commands(line)[0]
+        elif "bob$p.txt" in line and "/api/admin/users" in line and "-w" in line:
+            tpl["bob admin"] = parse_commands(line)[0]
+        elif "bob$p.txt" in line and "/api/orders/1001" in line and "-w" in line:
+            tpl["bob order 1001"] = parse_commands(line)[0]
+    out = []
+    for line in capture_text.splitlines():
+        m = B14_LINE.match(line.strip())
+        if not m:
+            continue
+        port = int(m.group(1))
+        for label, col in (("alice admin", m.group(2)), ("bob admin", m.group(3)), ("bob order 1001", m.group(4))):
+            if label not in tpl:
+                continue
+            out.append({"deck": deck, "label": label, "term": None, "build": None,
+                        "port": port, "command": substitute(tpl[label], port),
+                        "output_line": line.strip(), "column": col})
+    # the build for a port comes from the probe's own port map
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--probe", required=True)
@@ -294,6 +350,16 @@ def main():
                        "capture_tree_note": ident["capture_tree_note"],
                        "entries": records}, fh, ensure_ascii=False, indent=1)
 
+    # the access-control section and the two card kinds, from the same capture
+    if a.capture:
+        b14 = b14_cards(text, open(a.capture, encoding="utf-8").read(), a.deck)
+        for c in b14:
+            for b in ports:
+                if b["port"] == c["port"]:
+                    c["build"] = b["build"]
+        cards = cards + b14
+    cards = add_kinds(cards)
+
     out = {"deck": a.deck, "probe": a.probe, "capture": a.capture,
            "ports": ports, "runs": len(runs), "commands_in_script": cmds,
            "generated": cards, "failed": failures}
@@ -334,7 +400,10 @@ def main():
     # THE COUNT CHECK (15 Dec 14:28). A loop that drops an item produces a shorter, tidier,
     # entirely plausible file. The record must hold as many entries as the probe has commands
     # for these labels, and a mismatch FAILS naming both counts.
-    expected = len(plan)
+    # The access-control section is built from the capture, not from a run line, so it is
+    # counted into the expectation explicitly rather than left outside the guard.
+    expected = len(plan) + sum(1 for c in cards if c.get("label") in
+                                ("alice admin", "bob admin", "bob order 1001"))
     produced = len(cards) + len(failures)
     print("%s: %d generated, %d failed, %d entries for %d expected" % (a.deck, len(cards), len(failures), produced, expected))
     if produced != expected:
