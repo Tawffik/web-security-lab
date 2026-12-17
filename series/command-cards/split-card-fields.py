@@ -13,7 +13,7 @@ import argparse, json, re
 TERM = re.compile(r"--data-urlencode\s+(?:'([^']*)'|\"([^\"]*)\"|(\S+))")
 PORT = re.compile(r"localhost:(\d+)")
 
-def split_frame(f, index):
+def split_frame(f, index, build_port):
     h = f.get("headline", "")
     title, _, _rest = h.partition(" curl ")
     m_t, m_p = TERM.search(h), PORT.search(h)
@@ -33,22 +33,30 @@ def split_frame(f, index):
         return out
     if " curl " in h and m_p:
         # the access-control section: no term, so it is matched on its path and whose jar it used
-        port = int(m_p.group(1))
+        # THE PORT FOLLOWS THE TITLE (main, 17 Dec 10:46): the build a frame names decides which
+        # build's line it draws, and the port is looked up from that build, never copied from
+        # whatever port the old headline happened to carry.
+        named = [b for b in ("vuln", "naive", "fixed") if re.search(r"\b%s\b" % b, h)]
+        port = build_port.get(named[0]) if named else None
+        if port is None:
+            out["no_run"] = {"why": "the frame names no build, so no build's line can be drawn"}
+            return out
+        # whose read it is comes from the frame's TITLE, not from the body underneath it: the JSON
+        # body names both users, and reading the who out of the body once gave bob's frame alice's
+        # command (17 Dec, caught by auditing the six cards rather than the count)
+        who = title.lower()
         if "/api/admin/users" in h:
-            label = "alice admin" if "alice" in h else ("bob admin" if "bob" in h else None)
+            label = "alice admin" if "alice" in who else ("bob admin" if "bob" in who else None)
         elif "/api/orders/1001" in h:
             label = "bob order 1001"
         else:
             label = None
         card = index.get((port, label)) if label else None
         if card:
-            named = [b for b in ("vuln", "naive", "fixed") if re.search(r"\b%s\b" % b, h)]
-            if named and card.get("build") and named[0] != card.get("build"):
-                # the frame names a build and the port it draws belongs to another one: that is a
-                # defect in the card, not something to substitute around
+            if card.get("build") and named[0] != card.get("build"):
                 out["conflict"] = {"names_build": named[0], "port": port,
                                    "port_is": card.get("build"),
-                                   "why": "the card's title names one build and its command draws another"}
+                                   "why": "the capture's line for this build does not carry this read"}
                 return out
             out.update({"command": card["command"], "output": card["column"],
                         "run": {"port": port, "build": card["build"], "label": label},
@@ -66,14 +74,20 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--spec", required=True); ap.add_argument("--cards", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--probe", required=True)
     a = ap.parse_args()
     spec = json.load(open(a.spec, encoding="utf-8"))
+    build_port = {}
+    for line in open(a.probe, encoding="utf-8"):
+        m = re.search(r"LAB_MODE=(\w+)\s+PORT=(\d+)", line)
+        if m:
+            build_port[m.group(1)] = int(m.group(2))
     cards = json.load(open(a.cards, encoding="utf-8"))["generated"]
     index = {(c["port"], (c.get("term") or "").strip()): c for c in cards if c.get("term")}
     for c in cards:
         if c.get("label") in ("alice admin", "bob admin", "bob order 1001"):
             index[(c["port"], c["label"])] = c
-    frames = [split_frame(f, index) for f in spec["frames"]]
+    frames = [split_frame(f, index, build_port) for f in spec["frames"]]
     n_run = sum(1 for f in frames if "command" in f)
     n_no = sum(1 for f in frames if "no_run" in f)
     n_conf = sum(1 for f in frames if "conflict" in f)

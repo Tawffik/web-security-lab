@@ -1,7 +1,7 @@
 {
  "schema": "card-frames/2",
  "source_spec": "sources/spec-s7.json",
- "cards": "/tmp/s7-cards-17dec-c.json",
+ "cards": "records/s7-cards-17dec.json",
  "frames": [
   {
    "id": "s7-s7-b1-1",
@@ -408,61 +408,85 @@
   {
    "id": "s7-s7-b14-1",
    "title": "GET /api/admin/users · alice, admin of tenant 1 · fixed",
-   "conflict": {
-    "names_build": "fixed",
-    "port": 3812,
-    "port_is": "naive",
-    "why": "the card's title names one build and its command draws another"
+   "command": "curl -s -b /tmp/alice3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/admin/users\")\"",
+   "output": "200",
+   "run": {
+    "port": 3813,
+    "build": "fixed",
+    "label": "alice admin"
+   },
+   "replaces": {
+    "typed_in_headline": "curl -s localhost:3812/api/admin/users -b alice.txt \"users\": [{\"id\": 1, \"email\": \"alice@acme.test\", \"role\": \"admin\"}] \"build\": \"fixed\""
    }
   },
   {
    "id": "s7-s7-b14-2",
    "title": "GET /api/admin/users · alice · vuln",
-   "conflict": {
-    "names_build": "vuln",
-    "port": 3812,
-    "port_is": "naive",
-    "why": "the card's title names one build and its command draws another"
+   "command": "curl -s -b /tmp/alice3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/admin/users\")\"",
+   "output": "200",
+   "run": {
+    "port": 3811,
+    "build": "vuln",
+    "label": "alice admin"
+   },
+   "replaces": {
+    "typed_in_headline": "curl -s localhost:3812/api/admin/users -b alice.txt \"users\": [{\"id\": 1, \"email\": \"alice@acme.test\"}, {\"id\": 2, \"email\": \"bob@globex.test\"}] \"build\": \"vuln\""
    }
   },
   {
    "id": "s7-s7-b14-3",
    "title": "GET /api/orders/1001 · bob · vuln",
-   "conflict": {
-    "names_build": "vuln",
-    "port": 3812,
-    "port_is": "naive",
-    "why": "the card's title names one build and its command draws another"
+   "command": "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/orders/1001\")\"",
+   "output": "200",
+   "run": {
+    "port": 3811,
+    "build": "vuln",
+    "label": "bob order 1001"
+   },
+   "replaces": {
+    "typed_in_headline": "curl -s localhost:3812/api/orders/1001 -b bob.txt \"order\": {\"id\": 1001, \"user_id\": 1, \"tenant_id\": 1, \"total_cents\": 12000} \"build\": \"vuln\""
    }
   },
   {
    "id": "s7-s7-b14-4",
    "title": "GET /api/orders/1001 · bob · fixed",
-   "conflict": {
-    "names_build": "fixed",
-    "port": 3812,
-    "port_is": "naive",
-    "why": "the card's title names one build and its command draws another"
+   "command": "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/orders/1001\")\"",
+   "output": "404",
+   "run": {
+    "port": 3813,
+    "build": "fixed",
+    "label": "bob order 1001"
+   },
+   "replaces": {
+    "typed_in_headline": "curl -s localhost:3812/api/orders/1001 -b bob.txt \"error\": \"not found\" \"build\": \"fixed\""
    }
   },
   {
    "id": "s7-s7-b14-5",
    "title": "GET /api/admin/users · bob · vuln",
-   "conflict": {
-    "names_build": "vuln",
-    "port": 3812,
-    "port_is": "naive",
-    "why": "the card's title names one build and its command draws another"
+   "command": "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/admin/users\")\"",
+   "output": "200",
+   "run": {
+    "port": 3811,
+    "build": "vuln",
+    "label": "bob admin"
+   },
+   "replaces": {
+    "typed_in_headline": "curl -s localhost:3812/api/admin/users -b bob.txt \"users\": [{\"id\": 1, \"email\": \"alice@acme.test\"}, {\"id\": 2, \"email\": \"bob@globex.test\"}] \"build\": \"vuln\""
    }
   },
   {
    "id": "s7-s7-b14-6",
    "title": "GET /api/admin/users · bob · fixed",
-   "conflict": {
-    "names_build": "fixed",
-    "port": 3812,
-    "port_is": "naive",
-    "why": "the card's title names one build and its command draws another"
+   "command": "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/admin/users\")\"",
+   "output": "403",
+   "run": {
+    "port": 3813,
+    "build": "fixed",
+    "label": "bob admin"
+   },
+   "replaces": {
+    "typed_in_headline": "curl -s localhost:3812/api/admin/users -b bob.txt \"error\": \"admins only\" \"build\": \"fixed\""
    }
   },
   {
@@ -473,9 +497,9 @@
  ],
  "counts": {
   "frames": 55,
-  "with_a_run": 18,
+  "with_a_run": 24,
   "without_a_run": 0,
-  "build_conflicts": 6,
-  "plain": 37
+  "build_conflicts": 0,
+  "plain": 31
  }
 }
