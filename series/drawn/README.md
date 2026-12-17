@@ -18,3 +18,17 @@ Limits, stated in the file's own provenance block as well:
 
 So it answers "what does the picture say" for a deck that never recorded it, and it cannot answer
 "what did the renderer draw". A deck that needs the second needs its renderer to emit `drawn`.
+
+## s7, with suspect tokens marked
+
+`frames-s7-drawn.json` is the same recovery for s7: 55 frames, 55 carrying tokens, 2,436 tokens.
+
+s7 is where a misread matters most, because its cards draw SQL and shell, so this file marks rather
+than passes: **501 of 2,436 tokens (20.6%) are `suspect: true`** - a token longer than two
+characters that does not appear in the deck's own vocabulary (its headline, body, say, kicker and
+sentence text, its code lines, its table cells and its narration, 441 distinct words). A suspect
+token is not corrected and not dropped; it is labelled, so a reader can see that the record does
+not vouch for it.
+
+That ratio is the honest cost of reading Arabic and code off a 1920x1080 frame: one word in five
+cannot be tied back to anything the deck itself declares.

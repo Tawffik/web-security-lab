@@ -1,0 +1,53 @@
+{
+ "schema": "command-bindings/1",
+ "deck": "s5b",
+ "lab": {
+  "commit": null,
+  "tree_hash": null,
+  "note": "the tree the episode was measured on is ef76c52 / a765ad0; it is not held, so this field is empty rather than guessed"
+ },
+ "entries": {},
+ "needs": {
+  "s5b-b7-1": {
+   "probe": "probe-s5.sh",
+   "label": null,
+   "port": null,
+   "capture": null,
+   "capture_tree_hash": null,
+   "gap": "no authoring source records which run this card shows; the probe is known, the run is not"
+  },
+  "s5b-b7-2": {
+   "probe": "probe-s5.sh",
+   "label": null,
+   "port": null,
+   "capture": null,
+   "capture_tree_hash": null,
+   "gap": "no authoring source records which run this card shows; the probe is known, the run is not"
+  },
+  "s5b-b7-3": {
+   "probe": "probe-s5.sh",
+   "label": null,
+   "port": null,
+   "capture": null,
+   "capture_tree_hash": null,
+   "gap": "no authoring source records which run this card shows; the probe is known, the run is not"
+  },
+  "s5b-b7-4": {
+   "probe": "probe-s5.sh",
+   "label": null,
+   "port": null,
+   "capture": null,
+   "capture_tree_hash": null,
+   "gap": "no authoring source records which run this card shows; the probe is known, the run is not"
+  },
+  "s5b-b7-5": {
+   "probe": "probe-s5.sh",
+   "label": null,
+   "port": null,
+   "capture": null,
+   "capture_tree_hash": null,
+   "gap": "no authoring source records which run this card shows; the probe is known, the run is not"
+  }
+ },
+ "note": "A skeleton, not a binding file: every card is named and every field it needs is empty. check-bindings.py refuses each one as UNBOUND, which is the point - the file exists so the refusal is specific rather than 'no bindings at all'."
+}
