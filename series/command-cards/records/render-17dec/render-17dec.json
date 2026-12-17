@@ -1,0 +1,148 @@
+{
+ "run": "17 Dec, after the patch was approved",
+ "with_command_lines": {
+  "frames": 24,
+  "drew": 0,
+  "refused": 0
+ },
+ "fallback": {
+  "frames": 6,
+  "pixel_identical": 6,
+  "detail": [
+   {
+    "frame": "s7-s7-b1-1",
+    "identical": true,
+    "sha256": "4ffcee6fce2b83f8"
+   },
+   {
+    "frame": "s7-s7-b1-2",
+    "identical": true,
+    "sha256": "5f4bc9c56a24ad75"
+   },
+   {
+    "frame": "s7-s7-b1-3",
+    "identical": true,
+    "sha256": "894ef8e078ff22c6"
+   },
+   {
+    "frame": "s7-s7-b2-3",
+    "identical": true,
+    "sha256": "407199e8d3de69b7"
+   },
+   {
+    "frame": "s7-s7-b3-1",
+    "identical": true,
+    "sha256": "37c1436118f1689c"
+   },
+   {
+    "frame": "s7-s7-b3-2",
+    "identical": true,
+    "sha256": "c35d135cfeaf75f5"
+   }
+  ],
+  "note": "six frames that carry no command_lines were rendered on the patched and the unpatched template; the PNGs are byte-identical, so the old path did not move"
+ },
+ "first_patch_refused": {
+  "frames": 24,
+  "refused": 16,
+  "reason": "TERMINAL LINE WRAPPED: a CSS-wrapped line drew 54.0 px where one line is 27 px. The renderer refuses a wrapped terminal line by contract, so the command is stacked as separate lines and the patch needs no stylesheet change at all"
+ },
+ "verdicts": [
+  {
+   "frame": "s7-s7-b13-1",
+   "state": "drawn"
+  },
+  {
+   "frame": "s7-s7-b13-2",
+   "state": "drawn"
+  },
+  {
+   "frame": "s7-s7-b13-3",
+   "state": "drawn"
+  },
+  {
+   "frame": "s7-s7-b13-4",
+   "state": "drawn"
+  },
+  {
+   "frame": "s7-s7-b14-1",
+   "state": "drawn"
+  },
+  {
+   "frame": "s7-s7-b14-2",
+   "state": "drawn"
+  },
+  {
+   "frame": "s7-s7-b14-3",
+   "state": "drawn"
+  },
+  {
+   "frame": "s7-s7-b14-4",
+   "state": "drawn"
+  },
+  {
+   "frame": "s7-s7-b14-5",
+   "state": "drawn"
+  },
+  {
+   "frame": "s7-s7-b14-6",
+   "state": "drawn"
+  },
+  {
+   "frame": "s7-s7-b2-1",
+   "state": "drawn"
+  },
+  {
+   "frame": "s7-s7-b2-2",
+   "state": "drawn"
+  },
+  {
+   "frame": "s7-s7-b5-1",
+   "state": "drawn"
+  },
+  {
+   "frame": "s7-s7-b5-2",
+   "state": "drawn"
+  },
+  {
+   "frame": "s7-s7-b6-1",
+   "state": "drawn"
+  },
+  {
+   "frame": "s7-s7-b6-2",
+   "state": "drawn"
+  },
+  {
+   "frame": "s7-s7-b7-1",
+   "state": "drawn"
+  },
+  {
+   "frame": "s7-s7-b7-2",
+   "state": "drawn"
+  },
+  {
+   "frame": "s7-s7-b7-3",
+   "state": "drawn"
+  },
+  {
+   "frame": "s7-s7-b7-4",
+   "state": "drawn"
+  },
+  {
+   "frame": "s7-s7-b9-1",
+   "state": "drawn"
+  },
+  {
+   "frame": "s7-s7-b9-2",
+   "state": "drawn"
+  },
+  {
+   "frame": "s7-s7-b9-3",
+   "state": "drawn"
+  },
+  {
+   "frame": "s7-s7-b9-4",
+   "state": "drawn"
+  }
+ ]
+}
