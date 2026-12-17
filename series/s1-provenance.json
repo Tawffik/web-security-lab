@@ -1,0 +1,20 @@
+{
+ "episode": "s1",
+ "renderer": "frame-r47-l-4e4e49c5.html",
+ "md5": "4b5722af14457a66b4bd0923c4313578",
+ "sha256": "b789537ce8f2db5232f66b8292071439dd6e68f6b6a3d4c7fa26aaf820329fcc",
+ "bytes": 80402,
+ "template_of_record": {
+  "renderer": "frame-r40-l-7bdd6039.html",
+  "md5": "c9df4e6cd320e44ef70845dc50610d97",
+  "sha256": "822979f6c8ceeade436b62a6612f8dca012062c446228dfbe20177d1672a1003",
+  "bytes": 66860
+ },
+ "frames": 93,
+ "equivalence_to_r40": {
+  "proved": false,
+  "note": "drawn on r47, which is newer than the template of record r40. Equivalence to r40 is NOT established for this deck: no frame of it has been re-rendered on r40 and compared. The record says so rather than leaving the field blank or claiming a chain it has not measured."
+ },
+ "written": "2026-12-17",
+ "by": "the command-cards lane"
+}
