@@ -70,12 +70,19 @@ def main():
     counts = {}
     for r in out:
         counts[r["verdict"]] = counts.get(r["verdict"], 0) + 1
-    print(json.dumps({"frames": len(out), "counts": counts}, indent=1))
+    # THE ROW IS A GROUPING, NOT A VERDICT (main, 17 Dec 10:51): a row with four frames covering two
+    # payloads says four of four or names the frame that differs. Picking one frame to represent a
+    # row would pass a check by changing what the check measures.
+    rows = {}
+    for r in out:
+        rows.setdefault(r["row"], []).append(r)
+    rowsum = {k: {"frames": len(v), "exact": sum(1 for x in v if x["verdict"] == "exact")} for k, v in sorted(rows.items())}
+    print(json.dumps({"frames": len(out), "counts": counts, "rows": rowsum}, indent=1))
     for r in out:
         if r["verdict"] != "exact":
             print("  %s %s\n    drawn : %r\n    expect: %r" % (r["frame"], r["verdict"], r["drawn"], r["expected"]))
     if a.json:
-        json.dump({"counts": counts, "frames": out}, open(a.json, "w"), indent=1)
+        json.dump({"counts": counts, "rows": rowsum, "frames": out}, open(a.json, "w"), indent=1)
     return 0 if not (counts.get("differs") or counts.get("no drawn command")) else 2
 
 

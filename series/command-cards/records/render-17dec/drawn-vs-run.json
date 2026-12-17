@@ -2,6 +2,36 @@
  "counts": {
   "exact": 24
  },
+ "rows": {
+  "s7-b13": {
+   "frames": 4,
+   "exact": 4
+  },
+  "s7-b14": {
+   "frames": 6,
+   "exact": 6
+  },
+  "s7-b2": {
+   "frames": 2,
+   "exact": 2
+  },
+  "s7-b5": {
+   "frames": 2,
+   "exact": 2
+  },
+  "s7-b6": {
+   "frames": 2,
+   "exact": 2
+  },
+  "s7-b7": {
+   "frames": 4,
+   "exact": 4
+  },
+  "s7-b9": {
+   "frames": 4,
+   "exact": 4
+  }
+ },
  "frames": [
   {
    "frame": "s7-s7-b13-1",
@@ -35,43 +65,43 @@
    "frame": "s7-s7-b14-1",
    "row": "s7-b14",
    "verdict": "exact",
-   "drawn": "curl -s -b /tmp/alice3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/admin/users\")\"",
-   "expected": "curl -s -b /tmp/alice3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/admin/users\")\""
+   "drawn": "curl -s -b /tmp/alice3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/admin/users\"",
+   "expected": "curl -s -b /tmp/alice3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/admin/users\""
   },
   {
    "frame": "s7-s7-b14-2",
    "row": "s7-b14",
    "verdict": "exact",
-   "drawn": "curl -s -b /tmp/alice3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/admin/users\")\"",
-   "expected": "curl -s -b /tmp/alice3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/admin/users\")\""
+   "drawn": "curl -s -b /tmp/alice3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/admin/users\"",
+   "expected": "curl -s -b /tmp/alice3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/admin/users\""
   },
   {
    "frame": "s7-s7-b14-3",
    "row": "s7-b14",
    "verdict": "exact",
-   "drawn": "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/orders/1001\")\"",
-   "expected": "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/orders/1001\")\""
+   "drawn": "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/orders/1001\"",
+   "expected": "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/orders/1001\""
   },
   {
    "frame": "s7-s7-b14-4",
    "row": "s7-b14",
    "verdict": "exact",
-   "drawn": "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/orders/1001\")\"",
-   "expected": "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/orders/1001\")\""
+   "drawn": "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/orders/1001\"",
+   "expected": "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/orders/1001\""
   },
   {
    "frame": "s7-s7-b14-5",
    "row": "s7-b14",
    "verdict": "exact",
-   "drawn": "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/admin/users\")\"",
-   "expected": "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/admin/users\")\""
+   "drawn": "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/admin/users\"",
+   "expected": "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/admin/users\""
   },
   {
    "frame": "s7-s7-b14-6",
    "row": "s7-b14",
    "verdict": "exact",
-   "drawn": "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/admin/users\")\"",
-   "expected": "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/admin/users\")\""
+   "drawn": "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/admin/users\"",
+   "expected": "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/admin/users\""
   },
   {
    "frame": "s7-s7-b2-1",

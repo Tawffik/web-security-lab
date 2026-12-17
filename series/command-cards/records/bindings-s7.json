@@ -1,90 +1,294 @@
 {
- "schema": "command-bindings/1",
+ "schema": "command-bindings/2",
  "deck": "s7",
  "lab": {
   "commit": null,
   "tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
-  "note": "the run made on 17 Dec on lab-e5d0f3b, tree digest recomputable from the archive; it replaces the ef76c52/a765ad0 citation, which was never committed"
+  "note": "the run made on 17 Dec on lab-e5d0f3b; it replaces the ef76c52/a765ad0 citation, which was never committed"
  },
- "entries": {
-  "s7-b2": {
-   "probe": "probe-s7.sh",
-   "label": "lamp",
-   "port": 3811,
-   "build": "vuln",
-   "capture": "records/s7-capture-17dec.txt",
-   "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
-   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp\"",
-   "output": "rows=1",
-   "frame": "s7-s7-b2-2"
-  },
-  "s7-b5": {
-   "probe": "probe-s7.sh",
-   "label": "x\" OR \"1\"=\"1",
-   "port": 3812,
-   "build": "naive",
-   "capture": "records/s7-capture-17dec.txt",
-   "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
-   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\"",
-   "output": "rows=0",
-   "frame": "s7-s7-b5-2"
-  },
-  "s7-b6": {
-   "probe": "probe-s7.sh",
-   "label": "' OR 1=1 --",
-   "port": 3812,
-   "build": "naive",
-   "capture": "records/s7-capture-17dec.txt",
-   "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
-   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
-   "output": "rows=3",
-   "frame": "s7-s7-b6-2"
-  },
-  "s7-b7": {
-   "probe": "probe-s7.sh",
-   "label": "' OR 1=1 --",
-   "port": 3812,
-   "build": "naive",
-   "capture": "records/s7-capture-17dec.txt",
-   "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
-   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
-   "output": "rows=3",
-   "frame": "s7-s7-b7-4"
-  },
-  "s7-b9": {
-   "probe": "probe-s7.sh",
-   "label": "lamp'",
-   "port": 3812,
-   "build": "naive",
-   "capture": "records/s7-capture-17dec.txt",
-   "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
-   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\"",
-   "output": "rows=0 \"error\": \"unrecognized token: \\\"",
-   "frame": "s7-s7-b9-4"
-  },
-  "s7-b13": {
-   "probe": "probe-s7.sh",
-   "label": "lamp_",
-   "port": 3812,
-   "build": "naive",
-   "capture": "records/s7-capture-17dec.txt",
-   "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
-   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp_\"",
-   "output": "rows=0",
-   "frame": "s7-s7-b13-4"
-  },
-  "s7-b14": {
-   "probe": "probe-s7.sh",
-   "label": "bob admin",
-   "port": 3813,
-   "build": "fixed",
-   "capture": "records/s7-capture-17dec.txt",
-   "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
-   "command": "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/admin/users\")\"",
-   "output": "403",
-   "frame": "s7-s7-b14-6"
-  }
+ "keyed_by": "frame, grouped by row: a row with four frames covering two payloads is four bindings, not one verdict",
+ "rows": {
+  "s7-b2": [
+   {
+    "frame": "s7-s7-b2-1",
+    "probe": "probe-s7.sh",
+    "label": "lamp",
+    "port": 3811,
+    "build": "vuln",
+    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp\"",
+    "output": "rows=1",
+    "capture": "records/s7-capture-17dec.txt",
+    "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73"
+   },
+   {
+    "frame": "s7-s7-b2-2",
+    "probe": "probe-s7.sh",
+    "label": "lamp",
+    "port": 3811,
+    "build": "vuln",
+    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp\"",
+    "output": "rows=1",
+    "capture": "records/s7-capture-17dec.txt",
+    "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73"
+   }
+  ],
+  "s7-b5": [
+   {
+    "frame": "s7-s7-b5-1",
+    "probe": "probe-s7.sh",
+    "label": "x\" OR \"1\"=\"1",
+    "port": 3812,
+    "build": "naive",
+    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\"",
+    "output": "rows=0",
+    "capture": "records/s7-capture-17dec.txt",
+    "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73"
+   },
+   {
+    "frame": "s7-s7-b5-2",
+    "probe": "probe-s7.sh",
+    "label": "x\" OR \"1\"=\"1",
+    "port": 3812,
+    "build": "naive",
+    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\"",
+    "output": "rows=0",
+    "capture": "records/s7-capture-17dec.txt",
+    "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73"
+   }
+  ],
+  "s7-b6": [
+   {
+    "frame": "s7-s7-b6-1",
+    "probe": "probe-s7.sh",
+    "label": "' OR 1=1 --",
+    "port": 3812,
+    "build": "naive",
+    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+    "output": "rows=3",
+    "capture": "records/s7-capture-17dec.txt",
+    "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73"
+   },
+   {
+    "frame": "s7-s7-b6-2",
+    "probe": "probe-s7.sh",
+    "label": "' OR 1=1 --",
+    "port": 3812,
+    "build": "naive",
+    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+    "output": "rows=3",
+    "capture": "records/s7-capture-17dec.txt",
+    "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73"
+   }
+  ],
+  "s7-b7": [
+   {
+    "frame": "s7-s7-b7-1",
+    "probe": "probe-s7.sh",
+    "label": "x\" OR \"1\"=\"1",
+    "port": 3812,
+    "build": "naive",
+    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\"",
+    "output": "rows=0",
+    "capture": "records/s7-capture-17dec.txt",
+    "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73"
+   },
+   {
+    "frame": "s7-s7-b7-2",
+    "probe": "probe-s7.sh",
+    "label": "x\" OR \"1\"=\"1",
+    "port": 3812,
+    "build": "naive",
+    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\"",
+    "output": "rows=0",
+    "capture": "records/s7-capture-17dec.txt",
+    "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73"
+   },
+   {
+    "frame": "s7-s7-b7-3",
+    "probe": "probe-s7.sh",
+    "label": "' OR 1=1 --",
+    "port": 3812,
+    "build": "naive",
+    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+    "output": "rows=3",
+    "capture": "records/s7-capture-17dec.txt",
+    "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73"
+   },
+   {
+    "frame": "s7-s7-b7-4",
+    "probe": "probe-s7.sh",
+    "label": "' OR 1=1 --",
+    "port": 3812,
+    "build": "naive",
+    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+    "output": "rows=3",
+    "capture": "records/s7-capture-17dec.txt",
+    "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73"
+   }
+  ],
+  "s7-b9": [
+   {
+    "frame": "s7-s7-b9-1",
+    "probe": "probe-s7.sh",
+    "label": "' OR 1=1 --",
+    "port": 3812,
+    "build": "naive",
+    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+    "output": "rows=3",
+    "capture": "records/s7-capture-17dec.txt",
+    "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73"
+   },
+   {
+    "frame": "s7-s7-b9-2",
+    "probe": "probe-s7.sh",
+    "label": "' OR 1=1 --",
+    "port": 3812,
+    "build": "naive",
+    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+    "output": "rows=3",
+    "capture": "records/s7-capture-17dec.txt",
+    "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73"
+   },
+   {
+    "frame": "s7-s7-b9-3",
+    "probe": "probe-s7.sh",
+    "label": "lamp'",
+    "port": 3812,
+    "build": "naive",
+    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\"",
+    "output": "rows=0 \"error\": \"unrecognized token: \\\"",
+    "capture": "records/s7-capture-17dec.txt",
+    "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73"
+   },
+   {
+    "frame": "s7-s7-b9-4",
+    "probe": "probe-s7.sh",
+    "label": "lamp'",
+    "port": 3812,
+    "build": "naive",
+    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\"",
+    "output": "rows=0 \"error\": \"unrecognized token: \\\"",
+    "capture": "records/s7-capture-17dec.txt",
+    "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73"
+   }
+  ],
+  "s7-b13": [
+   {
+    "frame": "s7-s7-b13-1",
+    "probe": "probe-s7.sh",
+    "label": "lamp'",
+    "port": 3812,
+    "build": "naive",
+    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\"",
+    "output": "rows=0 \"error\": \"unrecognized token: \\\"",
+    "capture": "records/s7-capture-17dec.txt",
+    "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73"
+   },
+   {
+    "frame": "s7-s7-b13-2",
+    "probe": "probe-s7.sh",
+    "label": "lamp'",
+    "port": 3812,
+    "build": "naive",
+    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\"",
+    "output": "rows=0 \"error\": \"unrecognized token: \\\"",
+    "capture": "records/s7-capture-17dec.txt",
+    "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73"
+   },
+   {
+    "frame": "s7-s7-b13-3",
+    "probe": "probe-s7.sh",
+    "label": "lamp%",
+    "port": 3812,
+    "build": "naive",
+    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp%\"",
+    "output": "rows=1",
+    "capture": "records/s7-capture-17dec.txt",
+    "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73"
+   },
+   {
+    "frame": "s7-s7-b13-4",
+    "probe": "probe-s7.sh",
+    "label": "lamp_",
+    "port": 3812,
+    "build": "naive",
+    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp_\"",
+    "output": "rows=0",
+    "capture": "records/s7-capture-17dec.txt",
+    "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73"
+   }
+  ],
+  "s7-b14": [
+   {
+    "frame": "s7-s7-b14-1",
+    "probe": "probe-s7.sh",
+    "label": "alice admin",
+    "port": 3813,
+    "build": "fixed",
+    "command": "curl -s -b /tmp/alice3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/admin/users\"",
+    "output": "200",
+    "capture": "records/s7-capture-17dec.txt",
+    "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73"
+   },
+   {
+    "frame": "s7-s7-b14-2",
+    "probe": "probe-s7.sh",
+    "label": "alice admin",
+    "port": 3811,
+    "build": "vuln",
+    "command": "curl -s -b /tmp/alice3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/admin/users\"",
+    "output": "200",
+    "capture": "records/s7-capture-17dec.txt",
+    "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73"
+   },
+   {
+    "frame": "s7-s7-b14-3",
+    "probe": "probe-s7.sh",
+    "label": "bob order 1001",
+    "port": 3811,
+    "build": "vuln",
+    "command": "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/orders/1001\"",
+    "output": "200",
+    "capture": "records/s7-capture-17dec.txt",
+    "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73"
+   },
+   {
+    "frame": "s7-s7-b14-4",
+    "probe": "probe-s7.sh",
+    "label": "bob order 1001",
+    "port": 3813,
+    "build": "fixed",
+    "command": "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/orders/1001\"",
+    "output": "404",
+    "capture": "records/s7-capture-17dec.txt",
+    "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73"
+   },
+   {
+    "frame": "s7-s7-b14-5",
+    "probe": "probe-s7.sh",
+    "label": "bob admin",
+    "port": 3811,
+    "build": "vuln",
+    "command": "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/admin/users\"",
+    "output": "200",
+    "capture": "records/s7-capture-17dec.txt",
+    "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73"
+   },
+   {
+    "frame": "s7-s7-b14-6",
+    "probe": "probe-s7.sh",
+    "label": "bob admin",
+    "port": 3813,
+    "build": "fixed",
+    "command": "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/admin/users\"",
+    "output": "403",
+    "capture": "records/s7-capture-17dec.txt",
+    "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73"
+   }
+  ]
  },
- "needs": {},
- "keyed_by": "row (s7-b13), with the frame id carried inside each entry - the checker keys by row"
+ "counts": {
+  "rows": 7,
+  "frames": 24
+ }
 }
