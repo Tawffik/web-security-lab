@@ -1,0 +1,224 @@
+{
+ "frames": [
+  {
+   "id": "s7-s7-b1-1",
+   "headline": "إمتى الكلمة تبطّل تبقى بيانات؟"
+  },
+  {
+   "id": "s7-s7-b1-2",
+   "headline": "إمتى الكلمة تبطّل تبقى بيانات؟"
+  },
+  {
+   "id": "s7-s7-b1-3",
+   "headline": "إمتى الكلمة تبطّل تبقى بيانات؟"
+  },
+  {
+   "id": "s7-s7-b2-1",
+   "headline": "the request curl -sG localhost:3811/api/products/search --data-urlencode 'q=lamp'"
+  },
+  {
+   "id": "s7-s7-b2-2",
+   "headline": "the request curl -sG localhost:3811/api/products/search --data-urlencode 'q=lamp' \"query\": \"lamp\", \"sql\": \"SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp%'\","
+  },
+  {
+   "id": "s7-s7-b2-3",
+   "headline": "الكلمة بقت جزء من الجملة"
+  },
+  {
+   "id": "s7-s7-b3-1",
+   "headline": "the term is pasted into the statement, so whatever the term contains is part of the statement"
+  },
+  {
+   "id": "s7-s7-b3-2",
+   "headline": "two quotes close the string; anything a term carries past them is read as code"
+  },
+  {
+   "id": "s7-s7-b3-3",
+   "headline": "it assumes the term has no quote in it, and nothing on this line checks that"
+  },
+  {
+   "id": "s7-s7-b4-1",
+   "headline": "بيهرّب المزدوجة"
+  },
+  {
+   "id": "s7-s7-b4-2",
+   "headline": "بيهرّب المزدوجة"
+  },
+  {
+   "id": "s7-s7-b4-3",
+   "headline": "الحرف الغلط"
+  },
+  {
+   "id": "s7-s7-b5-1",
+   "headline": "the payload the patch was written for curl -sG localhost:3812/api/products/search --data-urlencode 'q=x\" OR \"1\"=\"1'"
+  },
+  {
+   "id": "s7-s7-b5-2",
+   "headline": "the payload the patch was written for curl -sG localhost:3812/api/products/search --data-urlencode 'q=x\" OR \"1\"=\"1' \"sql\": \"SELECT id, name, price_cents FROM products WHERE name LIKE '%x\"\" OR \"\"1\"\"=\"\"1%'\","
+  },
+  {
+   "id": "s7-s7-b5-3",
+   "headline": "الباتش شغال على المزدوجة"
+  },
+  {
+   "id": "s7-s7-b6-1",
+   "headline": "the payload nobody tried curl -sG localhost:3812/api/products/search --data-urlencode \"q=' OR 1=1 --\""
+  },
+  {
+   "id": "s7-s7-b6-2",
+   "headline": "the payload nobody tried curl -sG localhost:3812/api/products/search --data-urlencode \"q=' OR 1=1 --\" \"sql\": \"SELECT id, name, price_cents FROM products WHERE name LIKE '%' OR 1=1 --%'\","
+  },
+  {
+   "id": "s7-s7-b6-3",
+   "headline": "الحرف التاني هو اللي بيقفل"
+  },
+  {
+   "id": "s7-s7-b7-1",
+   "headline": "GET /api/products/search · build vuln curl -sG localhost:3812/api/products/search --data-urlencode 'q=x\" OR \"1\"=\"1' \"query\": \"x\\\" OR \\\"1\\\"=\\\"1\", \"sql\": \"SELECT id, name, price_cents FROM products WHERE name LIKE '%x\\\" OR \\\"1\\\"=\\\"1%'\", \"rows\": [], \"build\": \"vuln\""
+  },
+  {
+   "id": "s7-s7-b7-2",
+   "headline": "GET /api/products/search · build fixed curl -sG localhost:3812/api/products/search --data-urlencode 'q=x\" OR \"1\"=\"1' \"query\": \"x\\\" OR \\\"1\\\"=\\\"1\", \"rows\": [], \"build\": \"fixed\""
+  },
+  {
+   "id": "s7-s7-b7-3",
+   "headline": "GET /api/products/search · build vuln curl -sG localhost:3812/api/products/search --data-urlencode \"q=' OR 1=1 --\" \"sql\": \"SELECT id, name, price_cents FROM products         WHERE name LIKE '%' OR 1=1 --%'\", \"rows\": [3 rows]  (id 1 Acme Desk Lamp, id 2 Acme Notebook, id 3 Globex Cargo Strap)"
+  },
+  {
+   "id": "s7-s7-b7-4",
+   "headline": "GET /api/products/search · build fixed curl -sG localhost:3812/api/products/search --data-urlencode \"q=' OR 1=1 --\" \"query\": \"' OR 1=1 --\", \"rows\": [], \"build\": \"fixed\""
+  },
+  {
+   "id": "s7-s7-b8-1",
+   "headline": "الكلمة قيمة، مش جزء من الجملة"
+  },
+  {
+   "id": "s7-s7-b8-2",
+   "headline": "الكلمة قيمة، مش جزء من الجملة"
+  },
+  {
+   "id": "s7-s7-b8-3",
+   "headline": "الكلمة قيمة، مش جزء من الجملة"
+  },
+  {
+   "id": "s7-s7-b8-4",
+   "headline": "الكلمة قيمة، مش جزء من الجملة"
+  },
+  {
+   "id": "s7-s7-b8-5",
+   "headline": "الكلمة قيمة، مش جزء من الجملة"
+  },
+  {
+   "id": "s7-s7-b8-6",
+   "headline": "الكلمة قيمة، مش جزء من الجملة"
+  },
+  {
+   "id": "s7-s7-b8-7",
+   "headline": "الكلمة قيمة، مش جزء من الجملة"
+  },
+  {
+   "id": "s7-s7-b9-1",
+   "headline": "GET /api/products/search · build vuln curl -sG localhost:3812/api/products/search --data-urlencode \"q=' OR 1=1 --\" \"query\": \"' OR 1=1 --\", \"rows\": [3 rows]  (id 1 Acme Desk Lamp, id 2 Acme Notebook, id 3 Globex Cargo Strap) \"build\": \"vuln\""
+  },
+  {
+   "id": "s7-s7-b9-2",
+   "headline": "GET /api/products/search · build fixed curl -sG localhost:3812/api/products/search --data-urlencode \"q=' OR 1=1 --\" \"query\": \"' OR 1=1 --\", \"rows\": [], \"build\": \"fixed\""
+  },
+  {
+   "id": "s7-s7-b9-3",
+   "headline": "GET /api/products/search · build vuln curl -sG localhost:3812/api/products/search --data-urlencode \"q=lamp'\" \"query\": \"lamp'\", \"sql\": \"... WHERE name LIKE '%lamp'%'\", \"error\": \"unrecognized token: \\\"'\\\"\""
+  },
+  {
+   "id": "s7-s7-b9-4",
+   "headline": "GET /api/products/search · build fixed curl -sG localhost:3812/api/products/search --data-urlencode \"q=lamp'\" \"query\": \"lamp'\", \"rows\": [], \"build\": \"fixed\""
+  },
+  {
+   "id": "s7-s7-b10-1",
+   "headline": "الكنترول"
+  },
+  {
+   "id": "s7-s7-b10-2",
+   "headline": "الكنترول"
+  },
+  {
+   "id": "s7-s7-b10-3",
+   "headline": "كلمة مالهاش نتيجة"
+  },
+  {
+   "id": "s7-s7-b10-4",
+   "headline": "صف واحد، وصفر"
+  },
+  {
+   "id": "s7-s7-b11-1",
+   "headline": "الاعتراض"
+  },
+  {
+   "id": "s7-s7-b11-2",
+   "headline": "الاعتراض"
+  },
+  {
+   "id": "s7-s7-b11-3",
+   "headline": "تغيير واحد"
+  },
+  {
+   "id": "s7-s7-b12-1",
+   "headline": "علامة واحدة بتغيّر العدد"
+  },
+  {
+   "id": "s7-s7-b12-2",
+   "headline": "علامة واحدة بتغيّر العدد"
+  },
+  {
+   "id": "s7-s7-b12-3",
+   "headline": "علامة واحدة بتغيّر العدد"
+  },
+  {
+   "id": "s7-s7-b12-4",
+   "headline": "علامة واحدة بتغيّر العدد"
+  },
+  {
+   "id": "s7-s7-b13-1",
+   "headline": "GET /api/products/search · build fixed curl -sG localhost:3812/api/products/search --data-urlencode \"q=lamp'\" \"query\": \"lamp'\", \"rows\": [], \"build\": \"fixed\""
+  },
+  {
+   "id": "s7-s7-b13-2",
+   "headline": "GET /api/products/search · build vuln curl -sG localhost:3812/api/products/search --data-urlencode \"q=lamp'\" \"query\": \"lamp'\", \"error\": \"unrecognized token: \\\"'\\\"\","
+  },
+  {
+   "id": "s7-s7-b13-3",
+   "headline": "GET /api/products/search · build fixed curl -sG localhost:3812/api/products/search --data-urlencode 'q=lamp%' \"query\": \"lamp%\", \"rows\": [1 row]  (id 1 Acme Desk Lamp) \"build\": \"fixed\""
+  },
+  {
+   "id": "s7-s7-b13-4",
+   "headline": "GET /api/products/search · build fixed curl -sG localhost:3812/api/products/search --data-urlencode 'q=lamp_' \"query\": \"lamp_\", \"rows\": [], \"build\": \"fixed\""
+  },
+  {
+   "id": "s7-s7-b14-1",
+   "headline": "GET /api/admin/users · alice, admin of tenant 1 · fixed curl -s localhost:3812/api/admin/users -b alice.txt \"users\": [{\"id\": 1, \"email\": \"alice@acme.test\", \"role\": \"admin\"}] \"build\": \"fixed\""
+  },
+  {
+   "id": "s7-s7-b14-2",
+   "headline": "GET /api/admin/users · alice · vuln curl -s localhost:3812/api/admin/users -b alice.txt \"users\": [{\"id\": 1, \"email\": \"alice@acme.test\"}, {\"id\": 2, \"email\": \"bob@globex.test\"}] \"build\": \"vuln\""
+  },
+  {
+   "id": "s7-s7-b14-3",
+   "headline": "GET /api/orders/1001 · bob · vuln curl -s localhost:3812/api/orders/1001 -b bob.txt \"order\": {\"id\": 1001, \"user_id\": 1, \"tenant_id\": 1, \"total_cents\": 12000} \"build\": \"vuln\""
+  },
+  {
+   "id": "s7-s7-b14-4",
+   "headline": "GET /api/orders/1001 · bob · fixed curl -s localhost:3812/api/orders/1001 -b bob.txt \"error\": \"not found\" \"build\": \"fixed\""
+  },
+  {
+   "id": "s7-s7-b14-5",
+   "headline": "GET /api/admin/users · bob · vuln curl -s localhost:3812/api/admin/users -b bob.txt \"users\": [{\"id\": 1, \"email\": \"alice@acme.test\"}, {\"id\": 2, \"email\": \"bob@globex.test\"}] \"build\": \"vuln\""
+  },
+  {
+   "id": "s7-s7-b14-6",
+   "headline": "GET /api/admin/users · bob · fixed curl -s localhost:3812/api/admin/users -b bob.txt \"error\": \"admins only\" \"build\": \"fixed\""
+  },
+  {
+   "id": "s7-s7-b14-7",
+   "headline": "اللي ما اتقاسش"
+  }
+ ]
+}

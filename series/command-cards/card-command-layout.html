@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}html,body{background:#000}
+.frame{position:relative;width:1280px;height:720px;overflow:hidden;background:linear-gradient(180deg,#0C1117 0%,#0A0E13 62%,#080B0F 100%);color:#E8EEF4;font-family:'Noto Sans Arabic',sans-serif;-webkit-font-smoothing:antialiased;margin-bottom:8px}
+.stage{position:absolute;top:64px;left:64px;right:64px;bottom:150px;padding-top:40px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.kicker{font-family:'DejaVu Sans Mono',monospace;font-size:15px;letter-spacing:.2em;color:#F5C451;text-transform:uppercase;margin-bottom:18px}
+.term{border:1px solid rgba(34,48,60,.9);background:#070A0E;direction:ltr;padding:14px 0}
+.term div{font-family:'DejaVu Sans Mono',monospace;font-size:19px;line-height:27px;white-space:pre;padding:0 18px;color:#BFD3E1}
+.term div.cmd{color:#E8EEF4}.term div.cmd .p{color:#F5C451}.term div.out{color:#9FB4C4}
+.meta{margin-top:14px;font-family:'DejaVu Sans Mono',monospace;font-size:13px;color:#7E93A4;letter-spacing:.06em}
+</style></head><body>
+<div class="frame"><div class="stage"><div class="kicker">s7 &middot; command card &middot; one line: the s7 probe command, verbatim</div>
+<div class="term"><div class="cmd"><span class="p">$ </span>curl -s --max-time 3 -G &quot;http://127.0.0.1:3811/api/products/search&quot; --data-urlencode &quot;q=lamp&quot;</div>
+<div class="out">rows=1</div></div>
+<div class="meta">93 chars &middot; 1064 px at 19px &middot; 1 line &middot; frame fits 95 chars per line</div>
+</div></div>
+<div class="frame"><div class="stage"><div class="kicker">s7 &middot; command card &middot; two lines: the s5b login command, wrapped after a space, no marker added</div>
+<div class="term"><div class="cmd"><span class="p">$ </span>curl -s -c /tmp/s5b4401 -o /dev/null -X POST &quot;http://127.0.0.1:4401/login&quot; -d </div><div class="cmd">  &#x27;email=bob@globex.test&amp;password=bob123&#x27;</div>
+<div class="out">200</div></div>
+<div class="meta">117 chars &middot; 1338 px at 19px &middot; 2 lines &middot; frame fits 95 chars per line</div>
+</div></div>
+<div class="frame"><div class="stage"><div class="kicker">s7 &middot; command card &middot; worst case: the longest command in either card set</div>
+<div class="term"><div class="cmd"><span class="p">$ </span>curl -s -c /tmp/s5a4401 -o /dev/null -X POST &quot;http://127.0.0.1:4401/login&quot; -d </div><div class="cmd">  &#x27;email=alice@acme.test&amp;password=alice123&#x27;</div>
+<div class="out"></div></div>
+<div class="meta">119 chars &middot; 1361 px at 19px &middot; 2 lines &middot; frame fits 95 chars per line</div>
+</div></div>
+</body></html>

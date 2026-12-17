@@ -1,5 +1,7 @@
 # The run, made here, with a tree id that can be recomputed
 
+**This run replaces the measurement that cited ef76c52 / a765ad0.** Those ids are unreachable because they were never committed: no object with either name exists in any of the 105 repositories the account can see, and GitHub will not serve a fetch by object id. Where the two references disagree, this one is real and the other is a citation of something nobody can produce.
+
 s7 and s5b were held because their command cards name a run on tree `a765ad0` at commit `ef76c52`, and
 that object exists nowhere. Checked on 17 Dec: every one of the 105 repositories the account can see was
 cloned with full history, the ten plausible ones with every ref (`+refs/*`), and the largest (106,830

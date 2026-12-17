@@ -1,0 +1,64 @@
+{
+  "summary": {
+    "drawn": 5,
+    "generated": 24,
+    "counts": {
+      "no_twin": 5
+    },
+    "rows_named": [],
+    "rows_unnamed": [
+      "s5b-b7-1",
+      "s5b-b7-2",
+      "s5b-b7-3",
+      "s5b-b7-4",
+      "s5b-b7-5"
+    ]
+  },
+  "cards": [
+    {
+      "row": "s5b-b7-1",
+      "t": null,
+      "drawn": "$ curl -s -b 'sid=bob' localhost:4401/orders/1001",
+      "verdict": "no_twin",
+      "generated_command": null,
+      "generated_column": null,
+      "port": null
+    },
+    {
+      "row": "s5b-b7-2",
+      "t": null,
+      "drawn": "$ curl -s -b 'sid=bob' localhost:4401/orders/1001",
+      "verdict": "no_twin",
+      "generated_command": null,
+      "generated_column": null,
+      "port": null
+    },
+    {
+      "row": "s5b-b7-3",
+      "t": null,
+      "drawn": "$ curl -s -b 'sid=bob' localhost:4401/api/orders/1001",
+      "verdict": "no_twin",
+      "generated_command": null,
+      "generated_column": null,
+      "port": null
+    },
+    {
+      "row": "s5b-b7-4",
+      "t": null,
+      "drawn": "$ curl -s -b 'sid=bob' localhost:4401/api/orders/1001",
+      "verdict": "no_twin",
+      "generated_command": null,
+      "generated_column": null,
+      "port": null
+    },
+    {
+      "row": "s5b-b7-5",
+      "t": null,
+      "drawn": "$ curl -s -b 'sid=bob' localhost:4401/api/orders/1001",
+      "verdict": "no_twin",
+      "generated_command": null,
+      "generated_column": null,
+      "port": null
+    }
+  ]
+}

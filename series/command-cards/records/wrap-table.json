@@ -1,0 +1,488 @@
+[
+ {
+  "chars": 119,
+  "px": 1361.1,
+  "lines": 2,
+  "cmd": "curl -s -c /tmp/s5a4401 -o /dev/null -X POST \"http://127.0.0.1:4401/login\" -d 'email=alice@acme.test&password=alice123'",
+  "wrapped": [
+   "curl -s -c /tmp/s5a4401 -o /dev/null -X POST \"http://127.0.0.1:4401/login\" -d ",
+   "  'email=alice@acme.test&password=alice123'"
+  ]
+ },
+ {
+  "chars": 119,
+  "px": 1361.1,
+  "lines": 2,
+  "cmd": "curl -s -c /tmp/s5a4402 -o /dev/null -X POST \"http://127.0.0.1:4402/login\" -d 'email=alice@acme.test&password=alice123'",
+  "wrapped": [
+   "curl -s -c /tmp/s5a4402 -o /dev/null -X POST \"http://127.0.0.1:4402/login\" -d ",
+   "  'email=alice@acme.test&password=alice123'"
+  ]
+ },
+ {
+  "chars": 119,
+  "px": 1361.1,
+  "lines": 2,
+  "cmd": "curl -s -c /tmp/s5a4403 -o /dev/null -X POST \"http://127.0.0.1:4403/login\" -d 'email=alice@acme.test&password=alice123'",
+  "wrapped": [
+   "curl -s -c /tmp/s5a4403 -o /dev/null -X POST \"http://127.0.0.1:4403/login\" -d ",
+   "  'email=alice@acme.test&password=alice123'"
+  ]
+ },
+ {
+  "chars": 117,
+  "px": 1338.2,
+  "lines": 2,
+  "cmd": "curl -s -c /tmp/s5b4401 -o /dev/null -X POST \"http://127.0.0.1:4401/login\" -d 'email=bob@globex.test&password=bob123'",
+  "wrapped": [
+   "curl -s -c /tmp/s5b4401 -o /dev/null -X POST \"http://127.0.0.1:4401/login\" -d ",
+   "  'email=bob@globex.test&password=bob123'"
+  ]
+ },
+ {
+  "chars": 117,
+  "px": 1338.2,
+  "lines": 2,
+  "cmd": "curl -s -c /tmp/s5b4402 -o /dev/null -X POST \"http://127.0.0.1:4402/login\" -d 'email=bob@globex.test&password=bob123'",
+  "wrapped": [
+   "curl -s -c /tmp/s5b4402 -o /dev/null -X POST \"http://127.0.0.1:4402/login\" -d ",
+   "  'email=bob@globex.test&password=bob123'"
+  ]
+ },
+ {
+  "chars": 117,
+  "px": 1338.2,
+  "lines": 2,
+  "cmd": "curl -s -c /tmp/s5b4403 -o /dev/null -X POST \"http://127.0.0.1:4403/login\" -d 'email=bob@globex.test&password=bob123'",
+  "wrapped": [
+   "curl -s -c /tmp/s5b4403 -o /dev/null -X POST \"http://127.0.0.1:4403/login\" -d ",
+   "  'email=bob@globex.test&password=bob123'"
+  ]
+ },
+ {
+  "chars": 107,
+  "px": 1223.8,
+  "lines": 2,
+  "cmd": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=zzz' OR '1'='1' --\"",
+  "wrapped": [
+   "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=zzz' OR ",
+   "  '1'='1' --\""
+  ]
+ },
+ {
+  "chars": 107,
+  "px": 1223.8,
+  "lines": 2,
+  "cmd": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=zzz' OR '1'='1' --\"",
+  "wrapped": [
+   "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=zzz' OR ",
+   "  '1'='1' --\""
+  ]
+ },
+ {
+  "chars": 107,
+  "px": 1223.8,
+  "lines": 2,
+  "cmd": "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=zzz' OR '1'='1' --\"",
+  "wrapped": [
+   "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=zzz' OR ",
+   "  '1'='1' --\""
+  ]
+ },
+ {
+  "chars": 103,
+  "px": 1178.1,
+  "lines": 2,
+  "cmd": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=zzz' OR '1'='1\"",
+  "wrapped": [
+   "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=zzz' OR ",
+   "  '1'='1\""
+  ]
+ },
+ {
+  "chars": 103,
+  "px": 1178.1,
+  "lines": 2,
+  "cmd": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=zzz' OR '1'='1\"",
+  "wrapped": [
+   "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=zzz' OR ",
+   "  '1'='1\""
+  ]
+ },
+ {
+  "chars": 103,
+  "px": 1178.1,
+  "lines": 2,
+  "cmd": "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=zzz' OR '1'='1\"",
+  "wrapped": [
+   "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=zzz' OR ",
+   "  '1'='1\""
+  ]
+ },
+ {
+  "chars": 101,
+  "px": 1155.2,
+  "lines": 2,
+  "cmd": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\"",
+  "wrapped": [
+   "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=x\" OR ",
+   "  \"1\"=\"1\""
+  ]
+ },
+ {
+  "chars": 101,
+  "px": 1155.2,
+  "lines": 2,
+  "cmd": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\"",
+  "wrapped": [
+   "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR ",
+   "  \"1\"=\"1\""
+  ]
+ },
+ {
+  "chars": 101,
+  "px": 1155.2,
+  "lines": 2,
+  "cmd": "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\"",
+  "wrapped": [
+   "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=x\" OR ",
+   "  \"1\"=\"1\""
+  ]
+ },
+ {
+  "chars": 100,
+  "px": 1143.8,
+  "lines": 2,
+  "cmd": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+  "wrapped": [
+   "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=' OR ",
+   "  1=1 --\""
+  ]
+ },
+ {
+  "chars": 100,
+  "px": 1143.8,
+  "lines": 2,
+  "cmd": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+  "wrapped": [
+   "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR ",
+   "  1=1 --\""
+  ]
+ },
+ {
+  "chars": 100,
+  "px": 1143.8,
+  "lines": 2,
+  "cmd": "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+  "wrapped": [
+   "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=' OR ",
+   "  1=1 --\""
+  ]
+ },
+ {
+  "chars": 96,
+  "px": 1098.0,
+  "lines": 2,
+  "cmd": "curl -s -b /tmp/s5b4401 -o /dev/null -w '%{http_code}\\n' \"http://127.0.0.1:4401/api/orders/2001\"",
+  "wrapped": [
+   "curl -s -b /tmp/s5b4401 -o /dev/null -w '%{http_code}\\n' ",
+   "  \"http://127.0.0.1:4401/api/orders/2001\""
+  ]
+ },
+ {
+  "chars": 96,
+  "px": 1098.0,
+  "lines": 2,
+  "cmd": "curl -s -b /tmp/s5b4402 -o /dev/null -w '%{http_code}\\n' \"http://127.0.0.1:4402/api/orders/2001\"",
+  "wrapped": [
+   "curl -s -b /tmp/s5b4402 -o /dev/null -w '%{http_code}\\n' ",
+   "  \"http://127.0.0.1:4402/api/orders/2001\""
+  ]
+ },
+ {
+  "chars": 96,
+  "px": 1098.0,
+  "lines": 2,
+  "cmd": "curl -s -b /tmp/s5b4403 -o /dev/null -w '%{http_code}\\n' \"http://127.0.0.1:4403/api/orders/2001\"",
+  "wrapped": [
+   "curl -s -b /tmp/s5b4403 -o /dev/null -w '%{http_code}\\n' ",
+   "  \"http://127.0.0.1:4403/api/orders/2001\""
+  ]
+ },
+ {
+  "chars": 96,
+  "px": 1098.0,
+  "lines": 2,
+  "cmd": "curl -s -b /tmp/s5b4401 -o /dev/null -w '%{http_code}\\n' \"http://127.0.0.1:4401/api/orders/9999\"",
+  "wrapped": [
+   "curl -s -b /tmp/s5b4401 -o /dev/null -w '%{http_code}\\n' ",
+   "  \"http://127.0.0.1:4401/api/orders/9999\""
+  ]
+ },
+ {
+  "chars": 96,
+  "px": 1098.0,
+  "lines": 2,
+  "cmd": "curl -s -b /tmp/s5b4402 -o /dev/null -w '%{http_code}\\n' \"http://127.0.0.1:4402/api/orders/9999\"",
+  "wrapped": [
+   "curl -s -b /tmp/s5b4402 -o /dev/null -w '%{http_code}\\n' ",
+   "  \"http://127.0.0.1:4402/api/orders/9999\""
+  ]
+ },
+ {
+  "chars": 96,
+  "px": 1098.0,
+  "lines": 2,
+  "cmd": "curl -s -b /tmp/s5b4403 -o /dev/null -w '%{http_code}\\n' \"http://127.0.0.1:4403/api/orders/9999\"",
+  "wrapped": [
+   "curl -s -b /tmp/s5b4403 -o /dev/null -w '%{http_code}\\n' ",
+   "  \"http://127.0.0.1:4403/api/orders/9999\""
+  ]
+ },
+ {
+  "chars": 96,
+  "px": 1098.0,
+  "lines": 2,
+  "cmd": "curl -s -b /tmp/s5b4401 -o /dev/null -w '%{http_code}\\n' \"http://127.0.0.1:4401/api/admin/users\"",
+  "wrapped": [
+   "curl -s -b /tmp/s5b4401 -o /dev/null -w '%{http_code}\\n' ",
+   "  \"http://127.0.0.1:4401/api/admin/users\""
+  ]
+ },
+ {
+  "chars": 96,
+  "px": 1098.0,
+  "lines": 2,
+  "cmd": "curl -s -b /tmp/s5b4402 -o /dev/null -w '%{http_code}\\n' \"http://127.0.0.1:4402/api/admin/users\"",
+  "wrapped": [
+   "curl -s -b /tmp/s5b4402 -o /dev/null -w '%{http_code}\\n' ",
+   "  \"http://127.0.0.1:4402/api/admin/users\""
+  ]
+ },
+ {
+  "chars": 96,
+  "px": 1098.0,
+  "lines": 2,
+  "cmd": "curl -s -b /tmp/s5b4403 -o /dev/null -w '%{http_code}\\n' \"http://127.0.0.1:4403/api/admin/users\"",
+  "wrapped": [
+   "curl -s -b /tmp/s5b4403 -o /dev/null -w '%{http_code}\\n' ",
+   "  \"http://127.0.0.1:4403/api/admin/users\""
+  ]
+ },
+ {
+  "chars": 94,
+  "px": 1075.1,
+  "lines": 1,
+  "cmd": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp'\"",
+  "wrapped": [
+   "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp'\""
+  ]
+ },
+ {
+  "chars": 94,
+  "px": 1075.1,
+  "lines": 1,
+  "cmd": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\"",
+  "wrapped": [
+   "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\""
+  ]
+ },
+ {
+  "chars": 94,
+  "px": 1075.1,
+  "lines": 1,
+  "cmd": "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=lamp'\"",
+  "wrapped": [
+   "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=lamp'\""
+  ]
+ },
+ {
+  "chars": 94,
+  "px": 1075.1,
+  "lines": 1,
+  "cmd": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp'\"",
+  "wrapped": [
+   "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp'\""
+  ]
+ },
+ {
+  "chars": 94,
+  "px": 1075.1,
+  "lines": 1,
+  "cmd": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\"",
+  "wrapped": [
+   "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\""
+  ]
+ },
+ {
+  "chars": 94,
+  "px": 1075.1,
+  "lines": 1,
+  "cmd": "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=lamp'\"",
+  "wrapped": [
+   "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=lamp'\""
+  ]
+ },
+ {
+  "chars": 94,
+  "px": 1075.1,
+  "lines": 1,
+  "cmd": "curl -s -b /tmp/s5b4401 -o /dev/null -w '%{http_code}' \"http://127.0.0.1:4401/api/orders/1001\"",
+  "wrapped": [
+   "curl -s -b /tmp/s5b4401 -o /dev/null -w '%{http_code}' \"http://127.0.0.1:4401/api/orders/1001\""
+  ]
+ },
+ {
+  "chars": 94,
+  "px": 1075.1,
+  "lines": 1,
+  "cmd": "curl -s -b /tmp/s5b4402 -o /dev/null -w '%{http_code}' \"http://127.0.0.1:4402/api/orders/1001\"",
+  "wrapped": [
+   "curl -s -b /tmp/s5b4402 -o /dev/null -w '%{http_code}' \"http://127.0.0.1:4402/api/orders/1001\""
+  ]
+ },
+ {
+  "chars": 94,
+  "px": 1075.1,
+  "lines": 1,
+  "cmd": "curl -s -b /tmp/s5b4403 -o /dev/null -w '%{http_code}' \"http://127.0.0.1:4403/api/orders/1001\"",
+  "wrapped": [
+   "curl -s -b /tmp/s5b4403 -o /dev/null -w '%{http_code}' \"http://127.0.0.1:4403/api/orders/1001\""
+  ]
+ },
+ {
+  "chars": 93,
+  "px": 1063.7,
+  "lines": 1,
+  "cmd": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp\"",
+  "wrapped": [
+   "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp\""
+  ]
+ },
+ {
+  "chars": 93,
+  "px": 1063.7,
+  "lines": 1,
+  "cmd": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp\"",
+  "wrapped": [
+   "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp\""
+  ]
+ },
+ {
+  "chars": 93,
+  "px": 1063.7,
+  "lines": 1,
+  "cmd": "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=lamp\"",
+  "wrapped": [
+   "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=lamp\""
+  ]
+ },
+ {
+  "chars": 93,
+  "px": 1063.7,
+  "lines": 1,
+  "cmd": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=zzz'\"",
+  "wrapped": [
+   "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=zzz'\""
+  ]
+ },
+ {
+  "chars": 93,
+  "px": 1063.7,
+  "lines": 1,
+  "cmd": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=zzz'\"",
+  "wrapped": [
+   "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=zzz'\""
+  ]
+ },
+ {
+  "chars": 93,
+  "px": 1063.7,
+  "lines": 1,
+  "cmd": "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=zzz'\"",
+  "wrapped": [
+   "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=zzz'\""
+  ]
+ },
+ {
+  "chars": 92,
+  "px": 1052.2,
+  "lines": 1,
+  "cmd": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=zzz\"",
+  "wrapped": [
+   "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=zzz\""
+  ]
+ },
+ {
+  "chars": 92,
+  "px": 1052.2,
+  "lines": 1,
+  "cmd": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=zzz\"",
+  "wrapped": [
+   "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=zzz\""
+  ]
+ },
+ {
+  "chars": 92,
+  "px": 1052.2,
+  "lines": 1,
+  "cmd": "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=zzz\"",
+  "wrapped": [
+   "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=zzz\""
+  ]
+ },
+ {
+  "chars": 92,
+  "px": 1052.2,
+  "lines": 1,
+  "cmd": "curl -s -b /tmp/s5b4401 -o /dev/null -w '%{http_code}\\n' \"http://127.0.0.1:4401/orders/1001\"",
+  "wrapped": [
+   "curl -s -b /tmp/s5b4401 -o /dev/null -w '%{http_code}\\n' \"http://127.0.0.1:4401/orders/1001\""
+  ]
+ },
+ {
+  "chars": 92,
+  "px": 1052.2,
+  "lines": 1,
+  "cmd": "curl -s -b /tmp/s5b4402 -o /dev/null -w '%{http_code}\\n' \"http://127.0.0.1:4402/orders/1001\"",
+  "wrapped": [
+   "curl -s -b /tmp/s5b4402 -o /dev/null -w '%{http_code}\\n' \"http://127.0.0.1:4402/orders/1001\""
+  ]
+ },
+ {
+  "chars": 92,
+  "px": 1052.2,
+  "lines": 1,
+  "cmd": "curl -s -b /tmp/s5b4403 -o /dev/null -w '%{http_code}\\n' \"http://127.0.0.1:4403/orders/1001\"",
+  "wrapped": [
+   "curl -s -b /tmp/s5b4403 -o /dev/null -w '%{http_code}\\n' \"http://127.0.0.1:4403/orders/1001\""
+  ]
+ },
+ {
+  "chars": 65,
+  "px": 743.4,
+  "lines": 1,
+  "cmd": "curl -s -b /tmp/s5a4401 \"http://127.0.0.1:4401/api/tenant/orders\"",
+  "wrapped": [
+   "curl -s -b /tmp/s5a4401 \"http://127.0.0.1:4401/api/tenant/orders\""
+  ]
+ },
+ {
+  "chars": 65,
+  "px": 743.4,
+  "lines": 1,
+  "cmd": "curl -s -b /tmp/s5a4402 \"http://127.0.0.1:4402/api/tenant/orders\"",
+  "wrapped": [
+   "curl -s -b /tmp/s5a4402 \"http://127.0.0.1:4402/api/tenant/orders\""
+  ]
+ },
+ {
+  "chars": 65,
+  "px": 743.4,
+  "lines": 1,
+  "cmd": "curl -s -b /tmp/s5a4403 \"http://127.0.0.1:4403/api/tenant/orders\"",
+  "wrapped": [
+   "curl -s -b /tmp/s5a4403 \"http://127.0.0.1:4403/api/tenant/orders\""
+  ]
+ }
+]

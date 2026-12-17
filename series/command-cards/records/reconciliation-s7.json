@@ -1,0 +1,266 @@
+{
+  "summary": {
+    "drawn": 27,
+    "generated": 27,
+    "counts": {
+      "normalised": 14,
+      "no_twin": 13
+    },
+    "rows_named": [
+      "s7-b2",
+      "s7-b6",
+      "s7-b9"
+    ],
+    "rows_unnamed": [
+      "s7-b13",
+      "s7-b14",
+      "s7-b5",
+      "s7-b7"
+    ]
+  },
+  "cards": [
+    {
+      "row": "s7-b2",
+      "t": 11.567,
+      "drawn": "$ curl -sG localhost:3811/api/products/search --data-urlencode 'q=lamp'",
+      "verdict": "normalised",
+      "generated_command": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp\"",
+      "generated_column": "rows=1",
+      "port": 3811
+    },
+    {
+      "row": "s7-b2",
+      "t": 14.751,
+      "drawn": "$ curl -sG localhost:3811/api/products/search --data-urlencode 'q=lamp'",
+      "verdict": "normalised",
+      "generated_command": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp\"",
+      "generated_column": "rows=1",
+      "port": 3811
+    },
+    {
+      "row": "s7-b2",
+      "t": 17.934,
+      "drawn": "$ curl -sG localhost:3811/api/products/search --data-urlencode 'q=lamp'",
+      "verdict": "normalised",
+      "generated_command": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp\"",
+      "generated_column": "rows=1",
+      "port": 3811
+    },
+    {
+      "row": "s7-b5",
+      "t": 35.35,
+      "drawn": "$ curl -sG localhost:3812/api/products/search --data-urlencode 'q=x\" OR \"1\"=\"1'",
+      "verdict": "no_twin",
+      "generated_command": null,
+      "generated_column": null,
+      "port": null
+    },
+    {
+      "row": "s7-b5",
+      "t": 38.334,
+      "drawn": "$ curl -sG localhost:3812/api/products/search --data-urlencode 'q=x\" OR \"1\"=\"1'",
+      "verdict": "no_twin",
+      "generated_command": null,
+      "generated_column": null,
+      "port": null
+    },
+    {
+      "row": "s7-b5",
+      "t": 41.317,
+      "drawn": "$ curl -sG localhost:3812/api/products/search --data-urlencode 'q=x\" OR \"1\"=\"1'",
+      "verdict": "no_twin",
+      "generated_command": null,
+      "generated_column": null,
+      "port": null
+    },
+    {
+      "row": "s7-b6",
+      "t": 44.483,
+      "drawn": "$ curl -sG localhost:3812/api/products/search --data-urlencode \"q=' OR 1=1 --\"",
+      "verdict": "normalised",
+      "generated_command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+      "generated_column": "rows=3",
+      "port": 3812
+    },
+    {
+      "row": "s7-b6",
+      "t": 47.833,
+      "drawn": "$ curl -sG localhost:3812/api/products/search --data-urlencode \"q=' OR 1=1 --\"",
+      "verdict": "normalised",
+      "generated_command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+      "generated_column": "rows=3",
+      "port": 3812
+    },
+    {
+      "row": "s7-b6",
+      "t": 51.183,
+      "drawn": "$ curl -sG localhost:3812/api/products/search --data-urlencode \"q=' OR 1=1 --\"",
+      "verdict": "normalised",
+      "generated_command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+      "generated_column": "rows=3",
+      "port": 3812
+    },
+    {
+      "row": "s7-b7",
+      "t": 54.417,
+      "drawn": "$ curl -sG localhost:3812/api/products/search --data-urlencode 'q=x\" OR \"1\"=\"1'",
+      "verdict": "no_twin",
+      "generated_command": null,
+      "generated_column": null,
+      "port": null
+    },
+    {
+      "row": "s7-b7",
+      "t": 57.517,
+      "drawn": "$ curl -sG localhost:3812/api/products/search --data-urlencode 'q=x\" OR \"1\"=\"1'",
+      "verdict": "no_twin",
+      "generated_command": null,
+      "generated_column": null,
+      "port": null
+    },
+    {
+      "row": "s7-b7",
+      "t": 60.617,
+      "drawn": "$ curl -sG localhost:3812/api/products/search --data-urlencode \"q=' OR 1=1 --\"",
+      "verdict": "normalised",
+      "generated_command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+      "generated_column": "rows=3",
+      "port": 3812
+    },
+    {
+      "row": "s7-b7",
+      "t": 63.717,
+      "drawn": "$ curl -sG localhost:3812/api/products/search --data-urlencode \"q=' OR 1=1 --\"",
+      "verdict": "normalised",
+      "generated_command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+      "generated_column": "rows=3",
+      "port": 3812
+    },
+    {
+      "row": "s7-b9",
+      "t": 88.767,
+      "drawn": "$ curl -sG localhost:3812/api/products/search --data-urlencode \"q=' OR 1=1 --\"",
+      "verdict": "normalised",
+      "generated_command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+      "generated_column": "rows=3",
+      "port": 3812
+    },
+    {
+      "row": "s7-b9",
+      "t": 91.567,
+      "drawn": "$ curl -sG localhost:3812/api/products/search --data-urlencode \"q=' OR 1=1 --\"",
+      "verdict": "normalised",
+      "generated_command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+      "generated_column": "rows=3",
+      "port": 3812
+    },
+    {
+      "row": "s7-b9",
+      "t": 94.383,
+      "drawn": "$ curl -sG localhost:3812/api/products/search --data-urlencode \"q=lamp'\"",
+      "verdict": "normalised",
+      "generated_command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\"",
+      "generated_column": "rows=0 \"error\": \"unrecognized token: \\\"",
+      "port": 3812
+    },
+    {
+      "row": "s7-b9",
+      "t": 97.2,
+      "drawn": "$ curl -sG localhost:3812/api/products/search --data-urlencode \"q=lamp'\"",
+      "verdict": "normalised",
+      "generated_command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\"",
+      "generated_column": "rows=0 \"error\": \"unrecognized token: \\\"",
+      "port": 3812
+    },
+    {
+      "row": "s7-b13",
+      "t": 132.101,
+      "drawn": "$ curl -sG localhost:3812/api/products/search --data-urlencode \"q=lamp'\"",
+      "verdict": "normalised",
+      "generated_command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\"",
+      "generated_column": "rows=0 \"error\": \"unrecognized token: \\\"",
+      "port": 3812
+    },
+    {
+      "row": "s7-b13",
+      "t": 134.767,
+      "drawn": "$ curl -sG localhost:3812/api/products/search --data-urlencode \"q=lamp'\"",
+      "verdict": "normalised",
+      "generated_command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\"",
+      "generated_column": "rows=0 \"error\": \"unrecognized token: \\\"",
+      "port": 3812
+    },
+    {
+      "row": "s7-b13",
+      "t": 137.418,
+      "drawn": "$ curl -sG localhost:3812/api/products/search --data-urlencode 'q=lamp%'",
+      "verdict": "no_twin",
+      "generated_command": null,
+      "generated_column": null,
+      "port": null
+    },
+    {
+      "row": "s7-b13",
+      "t": 140.067,
+      "drawn": "$ curl -sG localhost:3812/api/products/search --data-urlencode 'q=lamp_'",
+      "verdict": "no_twin",
+      "generated_command": null,
+      "generated_column": null,
+      "port": null
+    },
+    {
+      "row": "s7-b14",
+      "t": 143.0,
+      "drawn": "$ curl -s localhost:3812/api/admin/users -b alice.txt",
+      "verdict": "no_twin",
+      "generated_command": null,
+      "generated_column": null,
+      "port": null
+    },
+    {
+      "row": "s7-b14",
+      "t": 146.216,
+      "drawn": "$ curl -s localhost:3812/api/admin/users -b alice.txt",
+      "verdict": "no_twin",
+      "generated_command": null,
+      "generated_column": null,
+      "port": null
+    },
+    {
+      "row": "s7-b14",
+      "t": 149.433,
+      "drawn": "$ curl -s localhost:3812/api/orders/1001 -b bob.txt",
+      "verdict": "no_twin",
+      "generated_command": null,
+      "generated_column": null,
+      "port": null
+    },
+    {
+      "row": "s7-b14",
+      "t": 152.633,
+      "drawn": "$ curl -s localhost:3812/api/orders/1001 -b bob.txt",
+      "verdict": "no_twin",
+      "generated_command": null,
+      "generated_column": null,
+      "port": null
+    },
+    {
+      "row": "s7-b14",
+      "t": 155.833,
+      "drawn": "$ curl -s localhost:3812/api/admin/users -b bob.txt",
+      "verdict": "no_twin",
+      "generated_command": null,
+      "generated_column": null,
+      "port": null
+    },
+    {
+      "row": "s7-b14",
+      "t": 159.049,
+      "drawn": "\u200e$ curl -s localhost:3812/api/admin/users -b bob.txt",
+      "verdict": "no_twin",
+      "generated_command": null,
+      "generated_column": null,
+      "port": null
+    }
+  ]
+}
