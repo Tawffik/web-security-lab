@@ -88,3 +88,23 @@ cards is bound to anything.
    card shows.
 3. **The 1.2.9 sheet**, on a machine that can hold a 220 s process, or after the gate checkpoints
    its hold passes. Until then `s1-gate-v7.json` is s1's record.
+
+## Where episode content comes from (rule from the owner, 17 December)
+
+Tips-and-tricks content is drawn from the verified corpus being built in the experiences lane, and
+that corpus has three separate buckets that are never mixed:
+
+1. the owner's own tips, credited to him and unchanged;
+2. the bypass / 403 / dorking material, which stays in its own file and its own episode - it is a
+   different kind of claim and does not belong in a general tips corpus;
+3. the researched corpus, every entry opened, tried or traced to a source that shows it working,
+   with the source recorded beside it.
+
+**Nothing enters an episode from memory.** If a deck needs a tip that is not in the corpus, the tip
+is named for verification rather than written - the same disposition as a command card with no run
+behind it.
+
+Checked against this lane's four decks on 17 December: s1, s14, s5b and s7 narration carry no
+bypass, 403 or dorking content at all (0 rows in each), so the separation rule is satisfied by
+construction here and no episode needs splitting. When s7 and s5b are regenerated, any tip they
+carry is checked against the corpus first.
