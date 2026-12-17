@@ -3,67 +3,250 @@
  "deck": "s7",
  "lab": {
   "commit": null,
-  "tree_hash": null,
-  "note": "the tree the episode was measured on is ef76c52 / a765ad0; it is not held, so this field is empty rather than guessed"
+  "tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
+  "note": "the run made on 17 Dec on lab-e5d0f3b, tree digest recomputable from the archive; it replaces the ef76c52/a765ad0 citation, which was never committed"
  },
- "entries": {},
- "needs": {
-  "s7-b13": {
+ "entries": {
+  "s7-s7-b2-1": {
    "probe": "probe-s7.sh",
-   "label": null,
-   "port": null,
-   "capture": null,
-   "capture_tree_hash": null,
-   "gap": "no authoring source records which run this card shows; the probe is known, the run is not"
+   "label": "lamp",
+   "port": 3811,
+   "build": "vuln",
+   "capture": "records/s7-capture-17dec.txt",
+   "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp\"",
+   "output": "rows=1"
   },
-  "s7-b14": {
+  "s7-s7-b2-2": {
    "probe": "probe-s7.sh",
-   "label": null,
-   "port": null,
-   "capture": null,
-   "capture_tree_hash": null,
-   "gap": "no authoring source records which run this card shows; the probe is known, the run is not"
+   "label": "lamp",
+   "port": 3811,
+   "build": "vuln",
+   "capture": "records/s7-capture-17dec.txt",
+   "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp\"",
+   "output": "rows=1"
   },
-  "s7-b2": {
+  "s7-s7-b5-1": {
    "probe": "probe-s7.sh",
-   "label": null,
-   "port": null,
-   "capture": null,
-   "capture_tree_hash": null,
-   "gap": "no authoring source records which run this card shows; the probe is known, the run is not"
+   "label": "x\" OR \"1\"=\"1",
+   "port": 3812,
+   "build": "naive",
+   "capture": "records/s7-capture-17dec.txt",
+   "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\"",
+   "output": "rows=0"
   },
-  "s7-b5": {
+  "s7-s7-b5-2": {
    "probe": "probe-s7.sh",
-   "label": null,
-   "port": null,
-   "capture": null,
-   "capture_tree_hash": null,
-   "gap": "no authoring source records which run this card shows; the probe is known, the run is not"
+   "label": "x\" OR \"1\"=\"1",
+   "port": 3812,
+   "build": "naive",
+   "capture": "records/s7-capture-17dec.txt",
+   "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\"",
+   "output": "rows=0"
   },
-  "s7-b6": {
+  "s7-s7-b6-1": {
    "probe": "probe-s7.sh",
-   "label": null,
-   "port": null,
-   "capture": null,
-   "capture_tree_hash": null,
-   "gap": "no authoring source records which run this card shows; the probe is known, the run is not"
+   "label": "' OR 1=1 --",
+   "port": 3812,
+   "build": "naive",
+   "capture": "records/s7-capture-17dec.txt",
+   "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+   "output": "rows=3"
   },
-  "s7-b7": {
+  "s7-s7-b6-2": {
    "probe": "probe-s7.sh",
-   "label": null,
-   "port": null,
-   "capture": null,
-   "capture_tree_hash": null,
-   "gap": "no authoring source records which run this card shows; the probe is known, the run is not"
+   "label": "' OR 1=1 --",
+   "port": 3812,
+   "build": "naive",
+   "capture": "records/s7-capture-17dec.txt",
+   "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+   "output": "rows=3"
   },
-  "s7-b9": {
+  "s7-s7-b7-1": {
    "probe": "probe-s7.sh",
-   "label": null,
-   "port": null,
-   "capture": null,
-   "capture_tree_hash": null,
-   "gap": "no authoring source records which run this card shows; the probe is known, the run is not"
+   "label": "x\" OR \"1\"=\"1",
+   "port": 3812,
+   "build": "naive",
+   "capture": "records/s7-capture-17dec.txt",
+   "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\"",
+   "output": "rows=0"
+  },
+  "s7-s7-b7-2": {
+   "probe": "probe-s7.sh",
+   "label": "x\" OR \"1\"=\"1",
+   "port": 3812,
+   "build": "naive",
+   "capture": "records/s7-capture-17dec.txt",
+   "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\"",
+   "output": "rows=0"
+  },
+  "s7-s7-b7-3": {
+   "probe": "probe-s7.sh",
+   "label": "' OR 1=1 --",
+   "port": 3812,
+   "build": "naive",
+   "capture": "records/s7-capture-17dec.txt",
+   "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+   "output": "rows=3"
+  },
+  "s7-s7-b7-4": {
+   "probe": "probe-s7.sh",
+   "label": "' OR 1=1 --",
+   "port": 3812,
+   "build": "naive",
+   "capture": "records/s7-capture-17dec.txt",
+   "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+   "output": "rows=3"
+  },
+  "s7-s7-b9-1": {
+   "probe": "probe-s7.sh",
+   "label": "' OR 1=1 --",
+   "port": 3812,
+   "build": "naive",
+   "capture": "records/s7-capture-17dec.txt",
+   "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+   "output": "rows=3"
+  },
+  "s7-s7-b9-2": {
+   "probe": "probe-s7.sh",
+   "label": "' OR 1=1 --",
+   "port": 3812,
+   "build": "naive",
+   "capture": "records/s7-capture-17dec.txt",
+   "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+   "output": "rows=3"
+  },
+  "s7-s7-b9-3": {
+   "probe": "probe-s7.sh",
+   "label": "lamp'",
+   "port": 3812,
+   "build": "naive",
+   "capture": "records/s7-capture-17dec.txt",
+   "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\"",
+   "output": "rows=0 \"error\": \"unrecognized token: \\\""
+  },
+  "s7-s7-b9-4": {
+   "probe": "probe-s7.sh",
+   "label": "lamp'",
+   "port": 3812,
+   "build": "naive",
+   "capture": "records/s7-capture-17dec.txt",
+   "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\"",
+   "output": "rows=0 \"error\": \"unrecognized token: \\\""
+  },
+  "s7-s7-b13-1": {
+   "probe": "probe-s7.sh",
+   "label": "lamp'",
+   "port": 3812,
+   "build": "naive",
+   "capture": "records/s7-capture-17dec.txt",
+   "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\"",
+   "output": "rows=0 \"error\": \"unrecognized token: \\\""
+  },
+  "s7-s7-b13-2": {
+   "probe": "probe-s7.sh",
+   "label": "lamp'",
+   "port": 3812,
+   "build": "naive",
+   "capture": "records/s7-capture-17dec.txt",
+   "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\"",
+   "output": "rows=0 \"error\": \"unrecognized token: \\\""
+  },
+  "s7-s7-b13-3": {
+   "probe": "probe-s7.sh",
+   "label": "lamp%",
+   "port": 3812,
+   "build": "naive",
+   "capture": "records/s7-capture-17dec.txt",
+   "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp%\"",
+   "output": "rows=1"
+  },
+  "s7-s7-b13-4": {
+   "probe": "probe-s7.sh",
+   "label": "lamp_",
+   "port": 3812,
+   "build": "naive",
+   "capture": "records/s7-capture-17dec.txt",
+   "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp_\"",
+   "output": "rows=0"
+  },
+  "s7-s7-b14-1": {
+   "probe": "probe-s7.sh",
+   "label": "alice admin",
+   "port": 3813,
+   "build": "fixed",
+   "capture": "records/s7-capture-17dec.txt",
+   "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
+   "command": "curl -s -b /tmp/alice3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/admin/users\")\"",
+   "output": "200"
+  },
+  "s7-s7-b14-2": {
+   "probe": "probe-s7.sh",
+   "label": "alice admin",
+   "port": 3811,
+   "build": "vuln",
+   "capture": "records/s7-capture-17dec.txt",
+   "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
+   "command": "curl -s -b /tmp/alice3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/admin/users\")\"",
+   "output": "200"
+  },
+  "s7-s7-b14-3": {
+   "probe": "probe-s7.sh",
+   "label": "bob order 1001",
+   "port": 3811,
+   "build": "vuln",
+   "capture": "records/s7-capture-17dec.txt",
+   "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
+   "command": "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/orders/1001\")\"",
+   "output": "200"
+  },
+  "s7-s7-b14-4": {
+   "probe": "probe-s7.sh",
+   "label": "bob order 1001",
+   "port": 3813,
+   "build": "fixed",
+   "capture": "records/s7-capture-17dec.txt",
+   "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
+   "command": "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/orders/1001\")\"",
+   "output": "404"
+  },
+  "s7-s7-b14-5": {
+   "probe": "probe-s7.sh",
+   "label": "bob admin",
+   "port": 3811,
+   "build": "vuln",
+   "capture": "records/s7-capture-17dec.txt",
+   "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
+   "command": "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/admin/users\")\"",
+   "output": "200"
+  },
+  "s7-s7-b14-6": {
+   "probe": "probe-s7.sh",
+   "label": "bob admin",
+   "port": 3813,
+   "build": "fixed",
+   "capture": "records/s7-capture-17dec.txt",
+   "capture_tree_hash": "59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73",
+   "command": "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/admin/users\")\"",
+   "output": "403"
   }
  },
- "note": "A skeleton, not a binding file: every card is named and every field it needs is empty. check-bindings.py refuses each one as UNBOUND, which is the point - the file exists so the refusal is specific rather than 'no bindings at all'."
+ "needs": {}
 }

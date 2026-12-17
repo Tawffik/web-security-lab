@@ -8,10 +8,21 @@ the headline. A frame whose declared values match no run keeps its title and get
 
     split-card-fields.py --spec spec-s7.json --cards s7-cards-17dec.json --out spec-s7-runs.json
 """
-import argparse, json, re
+import argparse, json, re, sys
+sys.path.insert(0, __file__.rsplit('/',1)[0])
+from importlib import import_module
 
 TERM = re.compile(r"--data-urlencode\s+(?:'([^']*)'|\"([^\"]*)\"|(\S+))")
 PORT = re.compile(r"localhost:(\d+)")
+
+def _wrap(cmd):
+    """The layout split: at a space, never mid-token, and the join gives the command back exactly."""
+    try:
+        wrap = import_module("card-command-wrap").wrap
+    except Exception:
+        return [cmd]
+    return wrap(cmd)
+
 
 def split_frame(f, index, build_port):
     h = f.get("headline", "")
@@ -24,7 +35,8 @@ def split_frame(f, index, build_port):
         key = (int(m_p.group(1)), term)
         card = index.get(key)
         if card:
-            out.update({"command": card["command"], "output": card["column"],
+            out.update({"command": card["command"], "command_lines": _wrap(card["command"]),
+                        "output": card["column"],
                         "run": {"port": card["port"], "build": card["build"], "term": term},
                         "replaces": {"typed_in_headline": h[len(title):].strip()}})
             return out
@@ -58,7 +70,8 @@ def split_frame(f, index, build_port):
                                    "port_is": card.get("build"),
                                    "why": "the capture's line for this build does not carry this read"}
                 return out
-            out.update({"command": card["command"], "output": card["column"],
+            out.update({"command": card["command"], "command_lines": _wrap(card["command"]),
+                        "output": card["column"],
                         "run": {"port": port, "build": card["build"], "label": label},
                         "replaces": {"typed_in_headline": h[len(title):].strip()}})
             return out
