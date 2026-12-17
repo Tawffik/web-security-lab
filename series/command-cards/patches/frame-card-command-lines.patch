@@ -1,0 +1,17 @@
+diff --git a/downloads/frame-r47-l-4e4e49c5.html b/frame2.html
+index 3562975..7b8d56c 100644
+--- a/downloads/frame-r47-l-4e4e49c5.html
++++ b/frame2.html
+@@ -641,7 +641,11 @@ const bodies = {
+   terminal: () => `<div class="stage">
+       <div class="kicker ltr">${F.kicker || 'what the server returned'}</div>
+       ${F.headline ? `<h2>${F.headline}</h2>` : ''}
+-      <div class="term">${F.lines.map((l) => `<div class="${l.cls || 'out'}">${l.cls === 'cmd' ? '<span class="p">$ </span>' : ''}${esc(l.t)}</div>`).join('')}</div>
++      <div class="term">${(F.command_lines
++        ? [...F.command_lines.map((l, i) => `<div class="cmd">${i === 0 ? '<span class="p">$ </span>' : ''}${esc(l)}</div>`),
++           ...(F.output ? [`<div class="out">${esc(F.output)}</div>`] : [])]
++        : F.lines.map((l) => `<div class="${l.cls || 'out'}">${l.cls === 'cmd' ? '<span class="p">$ </span>' : ''}${esc(l.t)}</div>`)
++      ).join('')}</div>
+       ${F.cap ? `<div class="tblcap">${F.cap}</div>` : ''}
+       ${F.say ? `<div class="annot"><span class="tag ltr">${F.tag || 'note'}</span><span class="say">${ltrin(F.say)}</span></div>` : ''}
+     </div>`,

@@ -22,6 +22,9 @@
    "id": "s7-s7-b2-1",
    "title": "the request",
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp\"",
+   "command_lines": [
+    "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp\""
+   ],
    "output": "rows=1",
    "run": {
     "port": 3811,
@@ -36,6 +39,9 @@
    "id": "s7-s7-b2-2",
    "title": "the request",
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp\"",
+   "command_lines": [
+    "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp\""
+   ],
    "output": "rows=1",
    "run": {
     "port": 3811,
@@ -85,6 +91,10 @@
    "id": "s7-s7-b5-1",
    "title": "the payload the patch was written for",
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\"",
+   "command_lines": [
+    "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR ",
+    "  \"1\"=\"1\""
+   ],
    "output": "rows=0",
    "run": {
     "port": 3812,
@@ -99,6 +109,10 @@
    "id": "s7-s7-b5-2",
    "title": "the payload the patch was written for",
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\"",
+   "command_lines": [
+    "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR ",
+    "  \"1\"=\"1\""
+   ],
    "output": "rows=0",
    "run": {
     "port": 3812,
@@ -118,6 +132,10 @@
    "id": "s7-s7-b6-1",
    "title": "the payload nobody tried",
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+   "command_lines": [
+    "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR ",
+    "  1=1 --\""
+   ],
    "output": "rows=3",
    "run": {
     "port": 3812,
@@ -132,6 +150,10 @@
    "id": "s7-s7-b6-2",
    "title": "the payload nobody tried",
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+   "command_lines": [
+    "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR ",
+    "  1=1 --\""
+   ],
    "output": "rows=3",
    "run": {
     "port": 3812,
@@ -151,6 +173,10 @@
    "id": "s7-s7-b7-1",
    "title": "GET /api/products/search · build vuln",
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\"",
+   "command_lines": [
+    "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR ",
+    "  \"1\"=\"1\""
+   ],
    "output": "rows=0",
    "run": {
     "port": 3812,
@@ -165,6 +191,10 @@
    "id": "s7-s7-b7-2",
    "title": "GET /api/products/search · build fixed",
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\"",
+   "command_lines": [
+    "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR ",
+    "  \"1\"=\"1\""
+   ],
    "output": "rows=0",
    "run": {
     "port": 3812,
@@ -179,6 +209,10 @@
    "id": "s7-s7-b7-3",
    "title": "GET /api/products/search · build vuln",
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+   "command_lines": [
+    "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR ",
+    "  1=1 --\""
+   ],
    "output": "rows=3",
    "run": {
     "port": 3812,
@@ -193,6 +227,10 @@
    "id": "s7-s7-b7-4",
    "title": "GET /api/products/search · build fixed",
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+   "command_lines": [
+    "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR ",
+    "  1=1 --\""
+   ],
    "output": "rows=3",
    "run": {
     "port": 3812,
@@ -242,6 +280,10 @@
    "id": "s7-s7-b9-1",
    "title": "GET /api/products/search · build vuln",
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+   "command_lines": [
+    "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR ",
+    "  1=1 --\""
+   ],
    "output": "rows=3",
    "run": {
     "port": 3812,
@@ -256,6 +298,10 @@
    "id": "s7-s7-b9-2",
    "title": "GET /api/products/search · build fixed",
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+   "command_lines": [
+    "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR ",
+    "  1=1 --\""
+   ],
    "output": "rows=3",
    "run": {
     "port": 3812,
@@ -270,6 +316,9 @@
    "id": "s7-s7-b9-3",
    "title": "GET /api/products/search · build vuln",
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\"",
+   "command_lines": [
+    "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\""
+   ],
    "output": "rows=0 \"error\": \"unrecognized token: \\\"",
    "run": {
     "port": 3812,
@@ -284,6 +333,9 @@
    "id": "s7-s7-b9-4",
    "title": "GET /api/products/search · build fixed",
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\"",
+   "command_lines": [
+    "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\""
+   ],
    "output": "rows=0 \"error\": \"unrecognized token: \\\"",
    "run": {
     "port": 3812,
@@ -353,6 +405,9 @@
    "id": "s7-s7-b13-1",
    "title": "GET /api/products/search · build fixed",
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\"",
+   "command_lines": [
+    "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\""
+   ],
    "output": "rows=0 \"error\": \"unrecognized token: \\\"",
    "run": {
     "port": 3812,
@@ -367,6 +422,9 @@
    "id": "s7-s7-b13-2",
    "title": "GET /api/products/search · build vuln",
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\"",
+   "command_lines": [
+    "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\""
+   ],
    "output": "rows=0 \"error\": \"unrecognized token: \\\"",
    "run": {
     "port": 3812,
@@ -381,6 +439,9 @@
    "id": "s7-s7-b13-3",
    "title": "GET /api/products/search · build fixed",
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp%\"",
+   "command_lines": [
+    "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp%\""
+   ],
    "output": "rows=1",
    "run": {
     "port": 3812,
@@ -395,6 +456,9 @@
    "id": "s7-s7-b13-4",
    "title": "GET /api/products/search · build fixed",
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp_\"",
+   "command_lines": [
+    "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp_\""
+   ],
    "output": "rows=0",
    "run": {
     "port": 3812,
@@ -409,6 +473,10 @@
    "id": "s7-s7-b14-1",
    "title": "GET /api/admin/users · alice, admin of tenant 1 · fixed",
    "command": "curl -s -b /tmp/alice3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/admin/users\")\"",
+   "command_lines": [
+    "curl -s -b /tmp/alice3813.txt -o /dev/null -w '%{http_code}' ",
+    "  \"http://127.0.0.1:3813/api/admin/users\")\""
+   ],
    "output": "200",
    "run": {
     "port": 3813,
@@ -423,6 +491,10 @@
    "id": "s7-s7-b14-2",
    "title": "GET /api/admin/users · alice · vuln",
    "command": "curl -s -b /tmp/alice3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/admin/users\")\"",
+   "command_lines": [
+    "curl -s -b /tmp/alice3811.txt -o /dev/null -w '%{http_code}' ",
+    "  \"http://127.0.0.1:3811/api/admin/users\")\""
+   ],
    "output": "200",
    "run": {
     "port": 3811,
@@ -437,6 +509,10 @@
    "id": "s7-s7-b14-3",
    "title": "GET /api/orders/1001 · bob · vuln",
    "command": "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/orders/1001\")\"",
+   "command_lines": [
+    "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' ",
+    "  \"http://127.0.0.1:3811/api/orders/1001\")\""
+   ],
    "output": "200",
    "run": {
     "port": 3811,
@@ -451,6 +527,10 @@
    "id": "s7-s7-b14-4",
    "title": "GET /api/orders/1001 · bob · fixed",
    "command": "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/orders/1001\")\"",
+   "command_lines": [
+    "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' ",
+    "  \"http://127.0.0.1:3813/api/orders/1001\")\""
+   ],
    "output": "404",
    "run": {
     "port": 3813,
@@ -465,6 +545,10 @@
    "id": "s7-s7-b14-5",
    "title": "GET /api/admin/users · bob · vuln",
    "command": "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/admin/users\")\"",
+   "command_lines": [
+    "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' ",
+    "  \"http://127.0.0.1:3811/api/admin/users\")\""
+   ],
    "output": "200",
    "run": {
     "port": 3811,
@@ -479,6 +563,10 @@
    "id": "s7-s7-b14-6",
    "title": "GET /api/admin/users · bob · fixed",
    "command": "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/admin/users\")\"",
+   "command_lines": [
+    "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' ",
+    "  \"http://127.0.0.1:3813/api/admin/users\")\""
+   ],
    "output": "403",
    "run": {
     "port": 3813,
