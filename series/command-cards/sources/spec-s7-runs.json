@@ -1,7 +1,7 @@
 {
  "schema": "card-frames/2",
- "source_spec": "sources/spec-s7.json",
- "cards": "records/s7-cards-17dec.json",
+ "source_spec": "series/command-cards/sources/spec-s7.json",
+ "cards": "series/command-cards/records/s7-cards-17dec.json",
  "frames": [
   {
    "id": "s7-s7-b1-1",
@@ -472,10 +472,10 @@
   {
    "id": "s7-s7-b14-1",
    "title": "GET /api/admin/users · alice, admin of tenant 1 · fixed",
-   "command": "curl -s -b /tmp/alice3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/admin/users\")\"",
+   "command": "curl -s -b /tmp/alice3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/admin/users\"",
    "command_lines": [
     "curl -s -b /tmp/alice3813.txt -o /dev/null -w '%{http_code}' ",
-    "  \"http://127.0.0.1:3813/api/admin/users\")\""
+    "  \"http://127.0.0.1:3813/api/admin/users\""
    ],
    "output": "200",
    "run": {
@@ -490,10 +490,10 @@
   {
    "id": "s7-s7-b14-2",
    "title": "GET /api/admin/users · alice · vuln",
-   "command": "curl -s -b /tmp/alice3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/admin/users\")\"",
+   "command": "curl -s -b /tmp/alice3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/admin/users\"",
    "command_lines": [
     "curl -s -b /tmp/alice3811.txt -o /dev/null -w '%{http_code}' ",
-    "  \"http://127.0.0.1:3811/api/admin/users\")\""
+    "  \"http://127.0.0.1:3811/api/admin/users\""
    ],
    "output": "200",
    "run": {
@@ -508,10 +508,10 @@
   {
    "id": "s7-s7-b14-3",
    "title": "GET /api/orders/1001 · bob · vuln",
-   "command": "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/orders/1001\")\"",
+   "command": "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/orders/1001\"",
    "command_lines": [
     "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' ",
-    "  \"http://127.0.0.1:3811/api/orders/1001\")\""
+    "  \"http://127.0.0.1:3811/api/orders/1001\""
    ],
    "output": "200",
    "run": {
@@ -526,10 +526,10 @@
   {
    "id": "s7-s7-b14-4",
    "title": "GET /api/orders/1001 · bob · fixed",
-   "command": "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/orders/1001\")\"",
+   "command": "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/orders/1001\"",
    "command_lines": [
     "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' ",
-    "  \"http://127.0.0.1:3813/api/orders/1001\")\""
+    "  \"http://127.0.0.1:3813/api/orders/1001\""
    ],
    "output": "404",
    "run": {
@@ -544,10 +544,10 @@
   {
    "id": "s7-s7-b14-5",
    "title": "GET /api/admin/users · bob · vuln",
-   "command": "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/admin/users\")\"",
+   "command": "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/admin/users\"",
    "command_lines": [
     "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' ",
-    "  \"http://127.0.0.1:3811/api/admin/users\")\""
+    "  \"http://127.0.0.1:3811/api/admin/users\""
    ],
    "output": "200",
    "run": {
@@ -562,10 +562,10 @@
   {
    "id": "s7-s7-b14-6",
    "title": "GET /api/admin/users · bob · fixed",
-   "command": "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/admin/users\")\"",
+   "command": "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/admin/users\"",
    "command_lines": [
     "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' ",
-    "  \"http://127.0.0.1:3813/api/admin/users\")\""
+    "  \"http://127.0.0.1:3813/api/admin/users\""
    ],
    "output": "403",
    "run": {

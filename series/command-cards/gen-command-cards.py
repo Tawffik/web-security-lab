@@ -44,6 +44,47 @@ def parse_runs(text):
     return runs
 
 
+def unwrap_substitution(cmd):
+    """A command captured inside `"$( ... )"` is a fragment: the tail carries the closing paren.
+
+    The card shows a command, not a fragment, so both ends come off at the source. 17 Dec: the b14
+    cards printed `... /api/admin/users")"` - a reader could not paste what was on screen.
+    """
+    c = cmd.strip()
+    if c.endswith(')"') or c.endswith(')'):
+        c = c.rstrip('"').rstrip(')')
+    return c.strip()
+
+
+def balanced(cmd):
+    """Parentheses, quotes and braces in pairs - the cheap check that catches every fragment."""
+    depth = {"(": 0, "{": 0}
+    pairs = {")": "(", "}": "{"}
+    q = None
+    i = 0
+    while i < len(cmd):
+        ch = cmd[i]
+        if q:
+            if ch == "\\":
+                i += 2
+                continue
+            if ch == q:
+                q = None
+        elif ch in "'\"":
+            q = ch
+        elif ch in depth:
+            depth[ch] += 1
+        elif ch in pairs:
+            depth[pairs[ch]] -= 1
+            if depth[pairs[ch]] < 0:
+                return False, "unmatched %s" % ch
+        i += 1
+    if q:
+        return False, "unclosed %s" % q
+    bad = [k for k, v in depth.items() if v]
+    return (not bad), ("unclosed %s" % bad[0] if bad else "")
+
+
 def parse_commands(text):
     """Every curl invocation in the script, as written, with its variable names kept."""
     out = []
@@ -71,7 +112,7 @@ def substitute(cmd, port, term=None, label=None):
         c = c.replace("$term", term)
     if label is not None:
         c = c.replace("$label", label)
-    return c
+    return unwrap_substitution(c)
 
 
 def parse_capture(path):

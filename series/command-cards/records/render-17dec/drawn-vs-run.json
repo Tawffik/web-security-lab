@@ -1,0 +1,175 @@
+{
+ "counts": {
+  "exact": 24
+ },
+ "frames": [
+  {
+   "frame": "s7-s7-b13-1",
+   "row": "s7-b13",
+   "verdict": "exact",
+   "drawn": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\"",
+   "expected": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\""
+  },
+  {
+   "frame": "s7-s7-b13-2",
+   "row": "s7-b13",
+   "verdict": "exact",
+   "drawn": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\"",
+   "expected": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\""
+  },
+  {
+   "frame": "s7-s7-b13-3",
+   "row": "s7-b13",
+   "verdict": "exact",
+   "drawn": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp%\"",
+   "expected": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp%\""
+  },
+  {
+   "frame": "s7-s7-b13-4",
+   "row": "s7-b13",
+   "verdict": "exact",
+   "drawn": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp_\"",
+   "expected": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp_\""
+  },
+  {
+   "frame": "s7-s7-b14-1",
+   "row": "s7-b14",
+   "verdict": "exact",
+   "drawn": "curl -s -b /tmp/alice3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/admin/users\")\"",
+   "expected": "curl -s -b /tmp/alice3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/admin/users\")\""
+  },
+  {
+   "frame": "s7-s7-b14-2",
+   "row": "s7-b14",
+   "verdict": "exact",
+   "drawn": "curl -s -b /tmp/alice3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/admin/users\")\"",
+   "expected": "curl -s -b /tmp/alice3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/admin/users\")\""
+  },
+  {
+   "frame": "s7-s7-b14-3",
+   "row": "s7-b14",
+   "verdict": "exact",
+   "drawn": "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/orders/1001\")\"",
+   "expected": "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/orders/1001\")\""
+  },
+  {
+   "frame": "s7-s7-b14-4",
+   "row": "s7-b14",
+   "verdict": "exact",
+   "drawn": "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/orders/1001\")\"",
+   "expected": "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/orders/1001\")\""
+  },
+  {
+   "frame": "s7-s7-b14-5",
+   "row": "s7-b14",
+   "verdict": "exact",
+   "drawn": "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/admin/users\")\"",
+   "expected": "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/admin/users\")\""
+  },
+  {
+   "frame": "s7-s7-b14-6",
+   "row": "s7-b14",
+   "verdict": "exact",
+   "drawn": "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/admin/users\")\"",
+   "expected": "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/admin/users\")\""
+  },
+  {
+   "frame": "s7-s7-b2-1",
+   "row": "s7-b2",
+   "verdict": "exact",
+   "drawn": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp\"",
+   "expected": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp\""
+  },
+  {
+   "frame": "s7-s7-b2-2",
+   "row": "s7-b2",
+   "verdict": "exact",
+   "drawn": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp\"",
+   "expected": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp\""
+  },
+  {
+   "frame": "s7-s7-b5-1",
+   "row": "s7-b5",
+   "verdict": "exact",
+   "drawn": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\"",
+   "expected": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\""
+  },
+  {
+   "frame": "s7-s7-b5-2",
+   "row": "s7-b5",
+   "verdict": "exact",
+   "drawn": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\"",
+   "expected": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\""
+  },
+  {
+   "frame": "s7-s7-b6-1",
+   "row": "s7-b6",
+   "verdict": "exact",
+   "drawn": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+   "expected": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\""
+  },
+  {
+   "frame": "s7-s7-b6-2",
+   "row": "s7-b6",
+   "verdict": "exact",
+   "drawn": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+   "expected": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\""
+  },
+  {
+   "frame": "s7-s7-b7-1",
+   "row": "s7-b7",
+   "verdict": "exact",
+   "drawn": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\"",
+   "expected": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\""
+  },
+  {
+   "frame": "s7-s7-b7-2",
+   "row": "s7-b7",
+   "verdict": "exact",
+   "drawn": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\"",
+   "expected": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=x\" OR \"1\"=\"1\""
+  },
+  {
+   "frame": "s7-s7-b7-3",
+   "row": "s7-b7",
+   "verdict": "exact",
+   "drawn": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+   "expected": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\""
+  },
+  {
+   "frame": "s7-s7-b7-4",
+   "row": "s7-b7",
+   "verdict": "exact",
+   "drawn": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+   "expected": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\""
+  },
+  {
+   "frame": "s7-s7-b9-1",
+   "row": "s7-b9",
+   "verdict": "exact",
+   "drawn": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+   "expected": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\""
+  },
+  {
+   "frame": "s7-s7-b9-2",
+   "row": "s7-b9",
+   "verdict": "exact",
+   "drawn": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\"",
+   "expected": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=' OR 1=1 --\""
+  },
+  {
+   "frame": "s7-s7-b9-3",
+   "row": "s7-b9",
+   "verdict": "exact",
+   "drawn": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\"",
+   "expected": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\""
+  },
+  {
+   "frame": "s7-s7-b9-4",
+   "row": "s7-b9",
+   "verdict": "exact",
+   "drawn": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\"",
+   "expected": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp'\""
+  }
+ ]
+}
