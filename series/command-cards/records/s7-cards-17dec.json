@@ -16,10 +16,16 @@
    "port": 3813
   }
  ],
- "runs": 8,
+ "runs": 10,
  "commands_in_script": [
   "curl -s --max-time 3 -G \"http://127.0.0.1:$p/api/products/search\" --data-urlencode \"q=$term\"",
-  "curl -s --max-time 3 -G \"http://127.0.0.1:$p/api/products/search\" --data-urlencode \"q=lamp'\""
+  "curl -s --max-time 3 -G \"http://127.0.0.1:$p/api/products/search\" --data-urlencode \"q=lamp'\"",
+  "curl -s -c /tmp/bob$p.txt -o /dev/null -X POST \"http://127.0.0.1:$p/login\" -d 'email=bob@globex.test&password=bob123'",
+  "curl -s -c /tmp/alice$p.txt -o /dev/null -X POST \"http://127.0.0.1:$p/login\" -d 'email=alice@acme.test&password=alice123'",
+  "curl -s -b /tmp/alice$p.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:$p/api/admin/users\")\"",
+  "curl -s -b /tmp/bob$p.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:$p/api/admin/users\")\"",
+  "curl -s -b /tmp/bob$p.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:$p/api/orders/1001\")\"",
+  "curl -s -b /tmp/alice$p.txt \"http://127.0.0.1:$p/api/admin/users\""
  ],
  "generated": [
   {
@@ -264,6 +270,66 @@
   },
   {
    "deck": "s7",
+   "label": "underscore",
+   "term": "lamp_",
+   "build": "vuln",
+   "port": 3811,
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp_\"",
+   "output_line": "underscore                     | rows=0  | rows=0  | rows=0 ",
+   "column": "rows=0"
+  },
+  {
+   "deck": "s7",
+   "label": "underscore",
+   "term": "lamp_",
+   "build": "naive",
+   "port": 3812,
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp_\"",
+   "output_line": "underscore                     | rows=0  | rows=0  | rows=0 ",
+   "column": "rows=0"
+  },
+  {
+   "deck": "s7",
+   "label": "underscore",
+   "term": "lamp_",
+   "build": "fixed",
+   "port": 3813,
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=lamp_\"",
+   "output_line": "underscore                     | rows=0  | rows=0  | rows=0 ",
+   "column": "rows=0"
+  },
+  {
+   "deck": "s7",
+   "label": "percent",
+   "term": "lamp%",
+   "build": "vuln",
+   "port": 3811,
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3811/api/products/search\" --data-urlencode \"q=lamp%\"",
+   "output_line": "percent                        | rows=1  | rows=1  | rows=1 ",
+   "column": "rows=1"
+  },
+  {
+   "deck": "s7",
+   "label": "percent",
+   "term": "lamp%",
+   "build": "naive",
+   "port": 3812,
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3812/api/products/search\" --data-urlencode \"q=lamp%\"",
+   "output_line": "percent                        | rows=1  | rows=1  | rows=1 ",
+   "column": "rows=1"
+  },
+  {
+   "deck": "s7",
+   "label": "percent",
+   "term": "lamp%",
+   "build": "fixed",
+   "port": 3813,
+   "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=lamp%\"",
+   "output_line": "percent                        | rows=1  | rows=1  | rows=1 ",
+   "column": "rows=1"
+  },
+  {
+   "deck": "s7",
    "label": "literal",
    "term": null,
    "build": "vuln",
@@ -289,6 +355,186 @@
    "build": "fixed",
    "port": 3813,
    "command": "curl -s --max-time 3 -G \"http://127.0.0.1:3813/api/products/search\" --data-urlencode \"q=lamp'\"",
+   "output_line": "3813: ",
+   "column": ""
+  },
+  {
+   "deck": "s7",
+   "label": "literal",
+   "term": null,
+   "build": "vuln",
+   "port": 3811,
+   "command": "curl -s -c /tmp/bob3811.txt -o /dev/null -X POST \"http://127.0.0.1:3811/login\" -d 'email=bob@globex.test&password=bob123'",
+   "output_line": "3811: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
+   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'"
+  },
+  {
+   "deck": "s7",
+   "label": "literal",
+   "term": null,
+   "build": "naive",
+   "port": 3812,
+   "command": "curl -s -c /tmp/bob3812.txt -o /dev/null -X POST \"http://127.0.0.1:3812/login\" -d 'email=bob@globex.test&password=bob123'",
+   "output_line": "3812: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
+   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'"
+  },
+  {
+   "deck": "s7",
+   "label": "literal",
+   "term": null,
+   "build": "fixed",
+   "port": 3813,
+   "command": "curl -s -c /tmp/bob3813.txt -o /dev/null -X POST \"http://127.0.0.1:3813/login\" -d 'email=bob@globex.test&password=bob123'",
+   "output_line": "3813: ",
+   "column": ""
+  },
+  {
+   "deck": "s7",
+   "label": "literal",
+   "term": null,
+   "build": "vuln",
+   "port": 3811,
+   "command": "curl -s -c /tmp/alice3811.txt -o /dev/null -X POST \"http://127.0.0.1:3811/login\" -d 'email=alice@acme.test&password=alice123'",
+   "output_line": "3811: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
+   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'"
+  },
+  {
+   "deck": "s7",
+   "label": "literal",
+   "term": null,
+   "build": "naive",
+   "port": 3812,
+   "command": "curl -s -c /tmp/alice3812.txt -o /dev/null -X POST \"http://127.0.0.1:3812/login\" -d 'email=alice@acme.test&password=alice123'",
+   "output_line": "3812: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
+   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'"
+  },
+  {
+   "deck": "s7",
+   "label": "literal",
+   "term": null,
+   "build": "fixed",
+   "port": 3813,
+   "command": "curl -s -c /tmp/alice3813.txt -o /dev/null -X POST \"http://127.0.0.1:3813/login\" -d 'email=alice@acme.test&password=alice123'",
+   "output_line": "3813: ",
+   "column": ""
+  },
+  {
+   "deck": "s7",
+   "label": "literal",
+   "term": null,
+   "build": "vuln",
+   "port": 3811,
+   "command": "curl -s -b /tmp/alice3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/admin/users\")\"",
+   "output_line": "3811: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
+   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'"
+  },
+  {
+   "deck": "s7",
+   "label": "literal",
+   "term": null,
+   "build": "naive",
+   "port": 3812,
+   "command": "curl -s -b /tmp/alice3812.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3812/api/admin/users\")\"",
+   "output_line": "3812: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
+   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'"
+  },
+  {
+   "deck": "s7",
+   "label": "literal",
+   "term": null,
+   "build": "fixed",
+   "port": 3813,
+   "command": "curl -s -b /tmp/alice3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/admin/users\")\"",
+   "output_line": "3813: ",
+   "column": ""
+  },
+  {
+   "deck": "s7",
+   "label": "literal",
+   "term": null,
+   "build": "vuln",
+   "port": 3811,
+   "command": "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/admin/users\")\"",
+   "output_line": "3811: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
+   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'"
+  },
+  {
+   "deck": "s7",
+   "label": "literal",
+   "term": null,
+   "build": "naive",
+   "port": 3812,
+   "command": "curl -s -b /tmp/bob3812.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3812/api/admin/users\")\"",
+   "output_line": "3812: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
+   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'"
+  },
+  {
+   "deck": "s7",
+   "label": "literal",
+   "term": null,
+   "build": "fixed",
+   "port": 3813,
+   "command": "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/admin/users\")\"",
+   "output_line": "3813: ",
+   "column": ""
+  },
+  {
+   "deck": "s7",
+   "label": "literal",
+   "term": null,
+   "build": "vuln",
+   "port": 3811,
+   "command": "curl -s -b /tmp/bob3811.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3811/api/orders/1001\")\"",
+   "output_line": "3811: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
+   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'"
+  },
+  {
+   "deck": "s7",
+   "label": "literal",
+   "term": null,
+   "build": "naive",
+   "port": 3812,
+   "command": "curl -s -b /tmp/bob3812.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3812/api/orders/1001\")\"",
+   "output_line": "3812: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
+   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'"
+  },
+  {
+   "deck": "s7",
+   "label": "literal",
+   "term": null,
+   "build": "fixed",
+   "port": 3813,
+   "command": "curl -s -b /tmp/bob3813.txt -o /dev/null -w '%{http_code}' \"http://127.0.0.1:3813/api/orders/1001\")\"",
+   "output_line": "3813: ",
+   "column": ""
+  },
+  {
+   "deck": "s7",
+   "label": "literal",
+   "term": null,
+   "build": "vuln",
+   "port": 3811,
+   "command": "curl -s -b /tmp/alice3811.txt \"http://127.0.0.1:3811/api/admin/users\"",
+   "output_line": "3811: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
+   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'"
+  },
+  {
+   "deck": "s7",
+   "label": "literal",
+   "term": null,
+   "build": "naive",
+   "port": 3812,
+   "command": "curl -s -b /tmp/alice3812.txt \"http://127.0.0.1:3812/api/admin/users\"",
+   "output_line": "3812: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'",
+   "column": "SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'"
+  },
+  {
+   "deck": "s7",
+   "label": "literal",
+   "term": null,
+   "build": "fixed",
+   "port": 3813,
+   "command": "curl -s -b /tmp/alice3813.txt \"http://127.0.0.1:3813/api/admin/users\"",
    "output_line": "3813: ",
    "column": ""
   }

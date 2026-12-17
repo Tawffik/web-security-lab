@@ -1,8 +1,7 @@
 # capture s7-capture-17dec
-# lab source: /downloads/lab/lab, extracted from lab-e5d0f3b.tar-6f996285.gz (archive sha256 0bb0749831a45070105c035e4dd328563702068e6b011501d6ccebe5b42c71ad)
-# tree digest 59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73 over 77 files (sorted path + file sha256, node_modules and data/probe-* excluded)
-# reproduction: tar -xzf lab-e5d0f3b.tar-6f996285.gz && cd lab && node --version  # v22.24.0
-# run at 2026-12-17T08:42:20Z
+# lab source: /downloads/lab/lab, from lab-e5d0f3b.tar-6f996285.gz (archive sha256 0bb0749831a45070105c035e4dd328563702068e6b011501d6ccebe5b42c71ad)
+# tree digest 59f4847b9c982e1aba09da338daba6fa02569c315dcecc15342b3fd8d10e1d73 over 77 files
+# node v22.24.0, run at 2026-12-17T08:44:56Z
 
 commit   tree 
 lamp                           | rows=1  | rows=1  | rows=1 
@@ -13,6 +12,8 @@ lamp quote                     | rows=0 "error": "unrecognized token: \" | rows=
 zzz quote                      | rows=0 "error": "unrecognized token: \" | rows=0 "error": "unrecognized token: \" | rows=0 
 zzz or                         | rows=0  | rows=0  | rows=0 
 zzz or --                      | rows=3  | rows=3  | rows=0 
+underscore                     | rows=0  | rows=0  | rows=0 
+percent                        | rows=1  | rows=1  | rows=1 
 
 the statement built, for the quote payload:
 3811: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'
@@ -20,3 +21,11 @@ the statement built, for the quote payload:
 3812: SELECT id, name, price_cents FROM products WHERE name LIKE '%lamp'%'
 
 3813: 
+--- b14: bob and alice logged in, then the two reads the deck shows
+3811 alice admin: 200  bob admin: 200  bob order 1001: 200
+3812 alice admin: 200  bob admin: 200  bob order 1001: 200
+3813 alice admin: 200  bob admin: 403  bob order 1001: 404
+--- b14: the body each build returns to alice on the admin list
+3811: {  "users": [    {      "id": 1,      "tenant_id": 1,      "email": "alice@acme.test",      "role": "admin"    },    {      "id": 2,      "tenant_id": 2,      "email": "bob@globex.
+3812: {  "users": [    {      "id": 1,      "tenant_id": 1,      "email": "alice@acme.test",      "role": "admin"    },    {      "id": 2,      "tenant_id": 2,      "email": "bob@globex.
+3813: {  "users": [    {      "id": 1,      "tenant_id": 1,      "email": "alice@acme.test",      "role": "admin"    },    {      "id": 2,      "tenant_id": 2,      "email": "bob@globex.
