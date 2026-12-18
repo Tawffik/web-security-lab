@@ -79,6 +79,10 @@ function seed(db) {
   // Bob does not, so the other demos can log in with one request.
   user.run(1, 1, 'alice@acme.test', hashPassword('alice123'), 'admin', 1);
   user.run(2, 2, 'bob@globex.test', hashPassword('bob123'), 'user', 0);
+  // Carol: a plain user of tenant 1 with no MFA. Added 2026-12-18 because a session class cannot be decided on an
+  // account whose login stops at /mfa - Alice has MFA on purpose for station 4, and every session row was failing on
+  // that rather than on the app. Lab-only password, printed in the README with the others.
+  user.run(3, 1, 'carol@acme.test', hashPassword('carol123'), 'user', 0);
 
   const product = db.prepare('INSERT INTO products (id, tenant_id, name, price_cents) VALUES (?, ?, ?, ?)');
   product.run(1, 1, 'Acme Desk Lamp', 12000);

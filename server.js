@@ -44,6 +44,7 @@ router.get('/', (ctx) => {
     <ul>
       <li><code>alice@acme.test</code> / <code>alice123</code> — tenant acme, role admin, owns order 1001</li>
       <li><code>bob@globex.test</code> / <code>bob123</code> — tenant globex, role user, owns order 2001</li>
+      <li><code>carol@acme.test</code> / <code>carol123</code> — tenant acme, role user, no MFA: a login that completes in one request</li>
     </ul>
     <p>Nothing here talks to the internet. No accounts, no keys, no analytics.</p>`, ctx.user));
 });
