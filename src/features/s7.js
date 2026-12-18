@@ -119,6 +119,27 @@ module.exports = function register(router, { db, lab }) {
   });
 
   // ---- 3. Path traversal --------------------------------------------------
+  // The write half of the same surface: a name that escapes the public root and a body that lands
+  // wherever the name points. The read proves the app will serve a file outside the root; this
+  // proves it will put one there.
+  router.post('/files/write', (ctx) => {
+    const name = String(ctx.body.name || '');
+    const content = String(ctx.body.content || '');
+    if (!name) return json(ctx.res, 400, { error: 'name required' });
+    const base = path.join(FILES_DIR, 'public');
+    const mode = lab.mode('s7', ctx.req);
+    const target = mode === 'fixed' ? path.resolve(base, name) : path.join(base, name);
+    if (mode === 'fixed' && !target.startsWith(path.resolve(base) + path.sep)) {
+      return json(ctx.res, 400, { error: 'that path is not public' });
+    }
+    try {
+      fs.writeFileSync(target, content);
+    } catch (err) {
+      return json(ctx.res, 500, { error: err.message });
+    }
+    json(ctx.res, 201, { wrote: path.relative(path.join(FILES_DIR, '..'), target), build: mode });
+  });
+
   router.get('/files', (ctx) => {
     const name = String(ctx.query.get('name') || 'welcome.txt');
     const base = path.join(FILES_DIR, 'public');
