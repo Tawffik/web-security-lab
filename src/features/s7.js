@@ -77,6 +77,31 @@ module.exports = function register(router, { db, lab }) {
     text(ctx.res, 200, 'INTERNAL_TOKEN=lab-secret-9f2\nDB_DSN=postgres://nileshop@db:5432/orders\n');
   });
 
+  // An internal maintenance route: it trusts the socket, checks the internal header, and rotates the
+  // key. It takes GET because that is how the internal scheduler calls it, which is also why it is
+  // reachable by anything the server itself fetches - the whole point of the SSRF row that asks
+  // whether a fetch can change state rather than only read a page. Planted 2026-12-18: until then
+  // the SSRF surface could only read /internal/metadata, so the class could not go past a chain.
+  const keyState = { value: 'k1', rotatedAt: null };
+  router.get('/internal/rotate', (ctx) => {
+    const remote = ctx.req.socket.remoteAddress;
+    const fromInside = ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(remote);
+    if (!fromInside || ctx.req.headers['x-internal'] !== '1') return text(ctx.res, 403, 'internal only');
+    keyState.value = 'k' + (Number(keyState.value.slice(1)) + 1);
+    keyState.rotatedAt = new Date().toISOString();
+    text(ctx.res, 200, 'rotated to ' + keyState.value + '\n');
+  });
+  // The legitimate way to rotate: an admin, from the panel. It is the control for the row above,
+  // so a build that simply cannot rotate cannot look defended.
+  router.post('/lab/rotate', (ctx) => {
+    if (!ctx.user || ctx.user.role !== 'admin') return json(ctx.res, 403, { error: 'admin only' });
+    keyState.value = 'k' + (Number(keyState.value.slice(1)) + 1);
+    keyState.rotatedAt = new Date().toISOString();
+    json(ctx.res, 200, { rotated: keyState.value, at: keyState.rotatedAt });
+  });
+  // What the key is now. Public on purpose: the rotation is the state, and the row reads it back.
+  router.get('/api/key-state', (ctx) => json(ctx.res, 200, { ...keyState }));
+
   router.get('/api/import', (ctx) => {
     const target = String(ctx.query.get('url') || '');
     if (!target) return json(ctx.res, 400, { error: 'url is required' });
