@@ -53,7 +53,9 @@ module.exports = function register(router, { db, lab, outbox }) {
     const next = String(ctx.body.next || '/dashboard');
 
     if (!user.mfa_enabled) {
-      ctx.startSession(user.id);
+      // "Remember me" is offered on the form. The vulnerable build issues a 30-day token and
+      // the fixed build revokes it at sign-out; the token itself is the same in both.
+      ctx.startSession(user.id, { remember: ctx.body.remember === 'on' });
       return redirect(ctx.res, 303, '/go?next=' + encodeURIComponent(next));
     }
 
@@ -99,6 +101,11 @@ module.exports = function register(router, { db, lab, outbox }) {
   });
 
   router.post('/logout', (ctx) => {
+    // Signing out ends the session. The question this surface exists for is whether it also
+    // ends the remember token: the vulnerable build leaves it live, so the next request with
+    // only that cookie is signed in again. The fixed build deletes it.
+    const rmb = (String(ctx.req.headers.cookie || '').match(/(?:^|;\s*)rmb=([^;]+)/) || [])[1];
+    if (rmb && lab.mode('s4', ctx.req) === 'fixed') ctx.rememberTokens.delete(rmb);
     ctx.endSession();
     redirect(ctx.res, 303, '/');
   });

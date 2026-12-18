@@ -30,6 +30,11 @@ const sessions = new Map();
 // The fake inbox. Reset links and OTP codes are "delivered" here instead of by email,
 // because this lab has no external accounts and nothing leaves the machine.
 const outbox = [];
+// Remember-me tokens: token -> userId. A remember token is a second credential that lives
+// for 30 days, and the question station 4 asks with it is whether signing out revokes it.
+// Until 2026-12-18 the lab had no remember-me surface at all, so the row that asks that
+// question had nothing to run against.
+const rememberTokens = new Map();
 
 const router = createRouter();
 
@@ -147,9 +152,20 @@ router.get('/tasks/:id', (ctx) => {
 // ---------------------------------------------------------------- request cycle
 
 function sessionFor(req) {
-  const sid = parseCookies(req.headers.cookie).sid;
-  if (!sid) return { sid: null, session: null };
-  return { sid, session: sessions.get(sid) || null };
+  const cookies = parseCookies(req.headers.cookie);
+  const sid = cookies.sid;
+  const live = sid ? sessions.get(sid) : null;
+  if (live) return { sid, session: live, remembered: false };
+  // No live session, but a remember token: the app signs the holder back in. Whether the
+  // token still exists after a sign-out is the whole of the row this surface is for.
+  const rmb = cookies.rmb;
+  const userId = rmb ? rememberTokens.get(rmb) : null;
+  if (userId) {
+    const fresh = newSessionId();
+    sessions.set(fresh, { userId, authenticated: true, mfaPending: false, remembered: true });
+    return { sid: fresh, session: sessions.get(fresh), remembered: true };
+  }
+  return { sid: sid || null, session: null, remembered: false };
 }
 
 // The session cookie. Station 4 owns its flags: the vulnerable build leaves
@@ -158,7 +174,13 @@ function startSession(res, req, userId, extra = {}) {
   const sid = newSessionId();
   const httpOnly = lab.mode('s4', req) === 'fixed';
   sessions.set(sid, { userId, authenticated: true, mfaPending: false, ...extra });
-  res.setHeader('Set-Cookie', cookie('sid', sid, { httpOnly, sameSite: 'Lax', maxAge: 3600 }));
+  const cookies = [cookie('sid', sid, { httpOnly, sameSite: 'Lax', maxAge: 3600 })];
+  if (extra.remember) {
+    const token = newSessionId() + newSessionId();
+    rememberTokens.set(token, userId);
+    cookies.push(cookie('rmb', token, { httpOnly: true, sameSite: 'Lax', maxAge: 30 * 24 * 3600 }));
+  }
+  res.setHeader('Set-Cookie', cookies.length === 1 ? cookies[0] : cookies);
   return sid;
 }
 
@@ -193,6 +215,8 @@ function buildContext(req, res, body, raw) {
     body: body || {},
     raw: raw || null,          // the bytes, for multipart uploads (station 10)
     sid, session, user,
+    remembered: Boolean(session && session.remembered),
+    rememberTokens,
     pendingFactor: owesFactor,   // true while the session owes its second factor
     pendingUser: owesFactor ? row : null,  // who it will be, once it has paid
     db, lab, outbox, sessions,
