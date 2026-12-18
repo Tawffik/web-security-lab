@@ -42,6 +42,14 @@ CREATE TABLE reviews (
   author TEXT NOT NULL,
   body TEXT NOT NULL            -- rendered into HTML. See s8 for why that matters.
 );
+CREATE TABLE redeem_tokens (
+  id INTEGER PRIMARY KEY,
+  tenant_id INTEGER NOT NULL,
+  token TEXT NOT NULL UNIQUE,
+  used INTEGER NOT NULL DEFAULT 0,
+  credits INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE wallets (user_id INTEGER PRIMARY KEY, balance_cents INTEGER NOT NULL DEFAULT 0);
 CREATE TABLE notes (id INTEGER PRIMARY KEY, tenant_id INTEGER NOT NULL, owner_id INTEGER NOT NULL, body TEXT NOT NULL);
 `;
 
@@ -86,6 +94,17 @@ function seed(db) {
 
   const review = db.prepare('INSERT INTO reviews (id, tenant_id, product_id, author, body) VALUES (?, ?, ?, ?, ?)');
   review.run(1, 1, 1, 'alice', 'Good lamp, arrived in two days.');
+
+  // Two single-use tokens, and an empty wallet for each user: the reward is the thing a double
+  // redeem doubles, so the balance has to start somewhere known.
+  const redeem = db.prepare('INSERT INTO redeem_tokens (id, tenant_id, token, used) VALUES (?, ?, ?, 0)');
+  // One token per trial: the race rig needs a fresh single-use token in every trial, or the
+  // second trial would be measuring a token the first one already spent.
+  // The race rig numbers its trials from 0, so the seed does too: a token per trial index.
+  for (let i = 0; i <= 8; i += 1) redeem.run(i + 1, 1, 'NILE-T' + i + '-2026');
+  const wallet = db.prepare('INSERT INTO wallets (user_id, balance_cents) VALUES (?, 0)');
+  wallet.run(1);
+  wallet.run(2);
 
   const note = db.prepare('INSERT INTO notes (id, tenant_id, owner_id, body) VALUES (?, ?, ?, ?)');
   note.run(1, 1, 1, 'Alice private note: Q1 supplier price is 8000 cents.');
