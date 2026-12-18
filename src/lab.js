@@ -18,7 +18,7 @@ const CONFIG_PATH = path.join(__dirname, '..', 'lab.config.json');
 // The fourteen stations, in the order the series adds them.
 // The stations with a "fix that fails" build. On the others, asking for naive
 // gets you the vulnerable build, because there is nothing in between.
-const NAIVE = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 's11', 's13', 's14', 's15'];
+const NAIVE = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 's11', 's13', 's14', 's15', 's16'];
 
 class NoSuchBuild extends Error {
   constructor(id, mode) {
@@ -44,7 +44,8 @@ const FEATURES = [
   { id: 's12', name: 'GraphQL', attack: 'Object access by id, field-level over-exposure' },
   { id: 's13', name: 'JWT', attack: 'alg:none, missing signature, no expiry' },
   { id: 's14', name: 'Agent tool surface (MCP)', attack: 'Tool takes its identity from the arguments' },
-  { id: 's15', name: 'Single-use token', attack: 'Double redeem: check and use are two steps' }
+  { id: 's15', name: 'Single-use token', attack: 'Double redeem: check and use are two steps' },
+  { id: 's16', name: 'Cross-origin trust', attack: 'Origin reflected with credentials allowed' }
 ];
 
 function readConfig() {
