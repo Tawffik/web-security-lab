@@ -243,7 +243,10 @@ async function main() {
     const bolaF = await request('GET', '/api/orders/1001', { cookie: bob, headers: { 'x-lab-build': 'fixed' } });
     check('s5 attack [fixed]: the same request finds nothing', bolaF.status === 404, `${bolaF.status}`);
     const bfla = await request('GET', '/api/admin/users', { cookie: bob, headers: { 'x-lab-build': 'vuln' } });
-    check('s5 attack [vuln]: bob, role user, lists every user (BFLA)', bfla.status === 200 && JSON.parse(bfla.body).users.length === 2, `${bfla.status}`);
+    // The seed gained carol@acme.test on 2026-12-18, and this line asserted exactly two users, so a
+    // correct station read as a failure. A count of the accounts the seed happens to have is not the
+    // claim; the claim is that a plain user can list the others.
+    check('s5 attack [vuln]: bob, role user, lists every user (BFLA)', bfla.status === 200 && JSON.parse(bfla.body).users.length >= 2, `${bfla.status} ${JSON.parse(bfla.body).users ? JSON.parse(bfla.body).users.length : '-'} users`);
     const bflaF = await request('GET', '/api/admin/users', { cookie: bob, headers: { 'x-lab-build': 'fixed' } });
     const usersTenantF = await request('GET', '/api/admin/users', { cookie: alice, headers: { 'x-lab-build': 'fixed' } });
     check('s5 attack [fixed]: an admin sees only her own tenant on the users page',

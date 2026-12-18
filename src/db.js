@@ -49,7 +49,8 @@ CREATE TABLE redeem_tokens (
   used INTEGER NOT NULL DEFAULT 0,
   credits INTEGER NOT NULL DEFAULT 0
 );
-CREATE TABLE wallets (user_id INTEGER PRIMARY KEY, balance_cents INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE wallets (user_id INTEGER PRIMARY KEY, balance_cents INTEGER NOT NULL DEFAULT 0,
+  currency TEXT NOT NULL DEFAULT 'EGP');
 CREATE TABLE notes (id INTEGER PRIMARY KEY, tenant_id INTEGER NOT NULL, owner_id INTEGER NOT NULL, body TEXT NOT NULL);
 `;
 
@@ -106,9 +107,12 @@ function seed(db) {
   // second trial would be measuring a token the first one already spent.
   // The race rig numbers its trials from 0, so the seed does too: a token per trial index.
   for (let i = 0; i <= 8; i += 1) redeem.run(i + 1, 1, 'NILE-T' + i + '-2026');
-  const wallet = db.prepare('INSERT INTO wallets (user_id, balance_cents) VALUES (?, 0)');
-  wallet.run(1);
-  wallet.run(2);
+  // The two wallets carry money, not zero: station 14's transfer test needs a balance it can
+  // move and read back, and until 2026-12-18 it read 0 -> 0 and failed for a reason that had
+  // nothing to do with the tool. The fixture is the schema's job, so the amounts live here.
+  const wallet = db.prepare('INSERT INTO wallets (user_id, balance_cents) VALUES (?, ?)');
+  wallet.run(1, 480000);
+  wallet.run(2, 120000);
 
   const note = db.prepare('INSERT INTO notes (id, tenant_id, owner_id, body) VALUES (?, ?, ?, ?)');
   note.run(1, 1, 1, 'Alice private note: Q1 supplier price is 8000 cents.');
