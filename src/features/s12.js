@@ -129,6 +129,24 @@ module.exports = function register(router, { db, lab }) {
       return row;   // VULNERABLE: the whole row, password hash included
     };
 
+    // Introspection. The vulnerable build answers __schema, which is what a GraphQL endpoint does by
+    // default and what a schema-discovering client relies on: every type, every field, every argument,
+    // to anyone with a session. The fixed build refuses it, because the schema is the map of the API
+    // and there is no reason to hand it out. Without this resolver the lab had no introspection
+    // surface at all, and the class could not be decided here.
+    if (/__schema/.test(source)) {
+      if (mode === 'fixed') {
+        return json(ctx.res, 200, { errors: [{ message: 'introspection is disabled' }], build: mode });
+      }
+      return json(ctx.res, 200, {
+        data: { __schema: { types: [
+          { name: 'User', fields: [{ name: 'id' }, { name: 'email' }, { name: 'role' },
+                                   { name: 'password_hash' }, { name: 'mfa_secret' }] },
+          { name: 'Order', fields: [{ name: 'id' }, { name: 'user_id' }, { name: 'status' }] },
+          { name: 'Product', fields: [{ name: 'id' }, { name: 'name' }, { name: 'price_cents' }] }
+        ] } }, build: mode });
+    }
+
     const resolvers = {
       viewer: () => shape(db.prepare('SELECT * FROM users WHERE id = ?').get(ctx.user.id)),
       user: ({ id }) => {
