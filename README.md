@@ -368,4 +368,4 @@ that reads it together.
 - Uploads land in `data/<run>/uploads`. `npm run reset` clears them with the
   rest of the data.
 
-- [METHOD-OPERATOR.md](METHOD-OPERATOR.md) - his operating method, in Arabic: the one question, the eight steps, the hard rules and the three-number test. It is his document, not ours: do not edit it in place, corrections go to main.
+- [METHOD-OPERATOR.md](METHOD-OPERATOR.md) - his operating method, in Arabic: the one question, the eight steps, the hard rules and the three-number test. It is his document, not ours: do not edit it in place, corrections go to main. One approved addition (2026-12-19): in section 6, «ادرس الحاجز اللي وقفك» - his text plus one paragraph he approved; everything else is his.
