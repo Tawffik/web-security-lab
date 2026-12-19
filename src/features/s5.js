@@ -108,7 +108,7 @@ module.exports = function register(router, { db, lab }) {
     const users = lab.mode('s5', ctx.req) === 'fixed'
       ? db.prepare('SELECT id, tenant_id, email, role FROM users WHERE tenant_id = ? ORDER BY id').all(ctx.user.tenant_id)
       : db.prepare('SELECT id, tenant_id, email, role FROM users ORDER BY id').all();
-    json(ctx.res, 200, { users });
+    json(ctx.res, 200, { users, build: lab.mode('s5', ctx.req) });
   });
 
   // ---- tenant level -------------------------------------------------------

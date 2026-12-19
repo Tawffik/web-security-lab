@@ -4,7 +4,11 @@ const { escapeHtml } = require('./util');
 
 function send(res, status, body, headers = {}) {
   const buf = Buffer.isBuffer(body) ? body : Buffer.from(String(body));
-  res.writeHead(status, { 'Content-Length': buf.length, ...headers });
+  // Every answer states which build answered it, including the pages. A receipt that cannot say what it measured is a
+  // note, and the estate's rigs refuse a note as a verdict - the HTML pages carried no build at all until 2026-12-19, so
+  // a hop that landed on /dashboard could not be receipted.
+  const declared = { 'X-Lab-Build': process.env.LAB_MODE || 'vuln' };
+  res.writeHead(status, { ...declared, 'Content-Length': buf.length, ...headers });
   res.end(buf);
 }
 
