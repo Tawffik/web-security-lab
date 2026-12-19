@@ -367,3 +367,5 @@ that reads it together.
   accepts `localhost` and `127.0.0.1` on the port the server was started with.
 - Uploads land in `data/<run>/uploads`. `npm run reset` clears them with the
   rest of the data.
+
+- [METHOD-OPERATOR.md](METHOD-OPERATOR.md) - his operating method, in Arabic: the one question, the eight steps, the hard rules and the three-number test. It is his document, not ours: do not edit it in place, corrections go to main.
